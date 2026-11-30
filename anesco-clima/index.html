@@ -42,10 +42,9 @@
     setTimeout(function () { if (!window.ANESCO) { d.classList.remove('anima', 'anim-atlas'); d.classList.add('quieto'); } }, 4000);
   })(document.documentElement);
 </script>
-<link rel="preload" href="assets/fonts/big-shoulders-display.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="assets/fonts/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js" crossorigin>
-<link rel="stylesheet" href="assets/css/home.css?v=3">
+<link rel="preload" href="assets/fonts/plus-jakarta-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" as="image" href="assets/img/h-aerotermia-1024.webp">
+<link rel="stylesheet" href="assets/css/home.css?v=4">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -183,28 +182,36 @@
 
   <!-- ============ HERO: ATLAS DE SISTEMAS (su «Comparativa de Sistemas de Calefacción») ============ -->
   <section class="atlas" id="atlas" data-hero aria-label="Comparativa de Sistemas de Calefacción">
-    <div class="atlas__escena" id="atlas-escena" aria-hidden="true"></div>
+    <span class="atlas__luz" aria-hidden="true"></span>
+    <div class="atlas__escena" id="atlas-escena" data-carril>
+      <figure class="mundo" data-mundo data-d="2" aria-hidden="true"><img src="assets/img/h-solar-1024.webp" srcset="assets/img/h-solar-560.webp 560w, assets/img/h-solar-1024.webp 1024w" sizes="(max-aspect-ratio: 4/5) 84vw, 48vw" width="1024" height="700" alt="Técnicos instalando paneles solares en un tejado" style="object-position:50% 40%" loading="lazy"></figure>
+      <figure class="mundo" data-mundo data-d="3" aria-hidden="true"><img src="assets/img/h-calderas-1024.webp" srcset="assets/img/h-calderas-560.webp 560w, assets/img/h-calderas-1024.webp 1024w" sizes="(max-aspect-ratio: 4/5) 84vw, 48vw" width="1024" height="683" alt="Técnico revisando una caldera en una vivienda" style="object-position:40% 30%" loading="lazy"></figure>
+      <figure class="mundo" data-mundo data-d="-3" aria-hidden="true"><img src="assets/img/h-pellets-1024.webp" srcset="assets/img/h-pellets-560.webp 560w, assets/img/h-pellets-1024.webp 1024w" sizes="(max-aspect-ratio: 4/5) 84vw, 48vw" width="1024" height="683" alt="Pellets de madera junto a un cabezal termostático" style="object-position:45% 55%" loading="lazy"></figure>
+      <figure class="mundo" data-mundo data-d="-2" aria-hidden="true"><img src="assets/img/h-radiadores-1024.webp" srcset="assets/img/h-radiadores-560.webp 560w, assets/img/h-radiadores-1024.webp 1024w" sizes="(max-aspect-ratio: 4/5) 84vw, 48vw" width="1024" height="683" alt="Mando de temperatura de un radiador" style="object-position:55% 50%" loading="lazy"></figure>
+      <figure class="mundo" data-mundo data-d="-1" aria-hidden="true"><img src="assets/img/h-suelo-1024.webp" srcset="assets/img/h-suelo-560.webp 560w, assets/img/h-suelo-1024.webp 1024w" sizes="(max-aspect-ratio: 4/5) 84vw, 48vw" width="1024" height="885" alt="Colector y tuberías de suelo radiante" style="object-position:50% 55%"></figure>
+      <figure class="mundo" data-mundo data-d="0" aria-hidden="false"><img src="assets/img/h-aerotermia-1024.webp" srcset="assets/img/h-aerotermia-560.webp 560w, assets/img/h-aerotermia-1024.webp 1024w" sizes="(max-aspect-ratio: 4/5) 84vw, 48vw" width="1024" height="683" alt="Hombre en el sofá encendiendo el aire con el mando" style="object-position:55% 40%"></figure>
+      <figure class="mundo" data-mundo data-d="1" aria-hidden="true"><img src="assets/img/h-bomba-1024.webp" srcset="assets/img/h-bomba-560.webp 560w, assets/img/h-bomba-1024.webp 1024w" sizes="(max-aspect-ratio: 4/5) 84vw, 48vw" width="1024" height="768" alt="Bomba de calor instalada en la fachada de una vivienda" style="object-position:40% 50%"></figure>
+    </div>
     <div class="atlas__velo" aria-hidden="true"></div>
 
     <div class="atlas__cabeza">
-      <h2 class="atlas__titulo" id="atlas-titulo" aria-label="Aerotermia"><span class="atlas__linea" aria-hidden="true"><span data-l>A</span><span data-l>E</span><span data-l>R</span><span data-l>O</span><span data-l>T</span><span data-l>E</span><span data-l>R</span><span data-l>M</span><span data-l>I</span><span data-l>A</span></span></h2>
+      <h2 class="atlas__titulo" id="atlas-titulo" aria-label="Aerotermia"><span class="atlas__linea" aria-hidden="true"><span data-l>A</span><span data-l>e</span><span data-l>r</span><span data-l>o</span><span data-l>t</span><span data-l>e</span><span data-l>r</span><span data-l>m</span><span data-l>i</span><span data-l>a</span></span></h2>
     </div>
 
-    <button type="button" class="atlas__lado atlas__lado--prev" id="atlas-prev" aria-label="Sistema anterior: Suelo Radiante">
-      <span class="atlas__num" id="atlas-prev-num">← 05</span>
-      <span class="atlas__nombre" id="atlas-prev-nombre">Suelo Radiante</span>
-    </button>
-    <button type="button" class="atlas__lado atlas__lado--next" id="atlas-next" aria-label="Sistema siguiente: Bombas de Calor">
-      <span class="atlas__num" id="atlas-next-num">07 →</span>
-      <span class="atlas__nombre" id="atlas-next-nombre">Bombas de Calor</span>
-    </button>
-    <button type="button" class="atlas__orbe atlas__orbe--prev" id="atlas-orb-prev" aria-label="Sistema anterior"><svg aria-hidden="true"><use href="#i-flecha"/></svg></button>
-    <button type="button" class="atlas__orbe atlas__orbe--next" id="atlas-orb-next" aria-label="Sistema siguiente"><svg aria-hidden="true"><use href="#i-flecha"/></svg></button>
-
     <div class="atlas__dock">
-      <div class="atlas__ctas">
-        <a class="atlas__cta" id="atlas-cta" href="https://www.anescoclima.com/calefaccion/aerotermia/"><span data-cta>Info Aerotermia</span><svg aria-hidden="true"><use href="#i-flecha"/></svg></a>
-        <a class="atlas__cta atlas__cta--sec" href="#contacto"><span>Pedir información</span><svg aria-hidden="true"><use href="#i-flecha"/></svg></a>
+      <div class="atlas__fila">
+        <button type="button" class="atlas__lado atlas__lado--prev" id="atlas-prev" aria-label="Sistema anterior: Suelo Radiante">
+          <span class="atlas__orbe" aria-hidden="true"><svg><use href="#i-flecha"/></svg></span>
+          <span class="atlas__txt"><span class="atlas__num" id="atlas-prev-num">05</span><span class="atlas__nombre" id="atlas-prev-nombre">Suelo Radiante</span></span>
+        </button>
+        <div class="atlas__ctas">
+          <a class="atlas__cta" id="atlas-cta" href="https://www.anescoclima.com/calefaccion/aerotermia/"><span data-cta>Info Aerotermia</span><svg aria-hidden="true"><use href="#i-flecha"/></svg></a>
+          <a class="atlas__cta atlas__cta--sec" href="#contacto"><span>Pedir información</span><svg aria-hidden="true"><use href="#i-flecha"/></svg></a>
+        </div>
+        <button type="button" class="atlas__lado atlas__lado--next" id="atlas-next" aria-label="Sistema siguiente: Bombas de Calor">
+          <span class="atlas__txt"><span class="atlas__num" id="atlas-next-num">07</span><span class="atlas__nombre" id="atlas-next-nombre">Bombas de Calor</span></span>
+          <span class="atlas__orbe" aria-hidden="true"><svg><use href="#i-flecha"/></svg></span>
+        </button>
       </div>
       <div class="atlas__panel" id="atlas-panel">
         <div class="dato">
@@ -246,7 +253,7 @@
   <!-- ============ SU INTRODUCCIÓN: el H1 con fotos dentro de la línea ============ -->
   <section class="intro" aria-labelledby="h1">
     <div class="caja">
-      <h1 id="h1" class="intro__h1" data-revela>Aerotermia <span class="pastilla" aria-hidden="true"><img src="assets/img/sofa-640.webp" width="640" height="427" alt="" loading="lazy"></span> para proyectos de construcción y arquitectura <span class="pastilla pastilla--b" aria-hidden="true"><img src="assets/img/menu-calefaccion-480.webp" width="480" height="320" alt="" loading="lazy"></span> en Comunidad de Madrid</h1>
+      <h1 id="h1" class="intro__h1" data-revela>Aerotermia para proyectos de construcción y arquitectura en Comunidad de Madrid</h1>
       <div class="intro__pie" data-revela>
         <div class="intro__subs">
           <h2 class="intro__h2">Climatización y Calefacción</h2>
@@ -332,7 +339,7 @@
     </div>
   </section>
 
-  <!-- ============ INSTALADOR Y MANTENIMIENTO: modo calor / modo frío ============ -->
+  <!-- ============ INSTALADOR Y MANTENIMIENTO: calor | frío, en espejo ============ -->
   <section class="servicios" id="servicios" aria-labelledby="serv-t">
     <div class="caja">
       <header class="cabeza">
@@ -340,57 +347,30 @@
         <p class="subtitulo">Calefacción y climatización, doméstico e industrial</p>
       </header>
 
-      <div class="modo" data-modo data-activo="0">
-        <div class="modo__capa es-activa" data-capa aria-hidden="true"><video muted loop playsinline preload="metadata" poster="assets/video/calor.webp" aria-hidden="true"><source src="assets/video/calor.mp4" type="video/mp4"></video></div>
-        <div class="modo__capa" data-capa aria-hidden="true"><video muted loop playsinline preload="metadata" poster="assets/video/frio.webp" aria-hidden="true"><source src="assets/video/frio.mp4" type="video/mp4"></video></div>
-        <span class="modo__velo" aria-hidden="true"></span>
-
-        <div class="modo__in">
-          <div class="modo__switch" role="tablist" aria-label="Calefacción o climatización">
-            <span class="modo__perilla" aria-hidden="true"></span>
-            <button type="button" role="tab" id="mt-calor" aria-selected="true" aria-controls="mp-calor" data-modo-tab><svg aria-hidden="true"><use href="#i-llama"/></svg>Calefacción</button>
-            <button type="button" role="tab" id="mt-frio" aria-selected="false" aria-controls="mp-frio" tabindex="-1" data-modo-tab><svg aria-hidden="true"><use href="#i-copo"/></svg>Climatización</button>
+      <div class="espejo" data-espejo>
+        <article class="lado lado--calor" data-revela>
+          <div class="lado__disco">
+            <span class="lado__aro" aria-hidden="true"></span>
+            <div class="lado__video"><video muted loop playsinline preload="metadata" poster="assets/video/calor.webp" aria-hidden="true" data-video><source src="assets/video/calor.mp4" type="video/mp4"></video></div>
+            <span class="lado__icono" aria-hidden="true"><svg><use href="#i-llama"/></svg></span>
           </div>
-
-          <div class="modo__paneles">
-            <article class="modo__panel es-activo" id="mp-calor" role="tabpanel" aria-labelledby="mt-calor" data-modo-panel>
-              <div class="modo__texto">
-                <h3 class="modo__t">Calefacción</h3>
-                <p class="modo__frase">El calor de tu hogar, la calidez de estar juntos</p>
-                <p class="modo__p">Confort sostenible en tu hogar: instala calefacción renovable para cuidar del planeta mientras ahorras y disfrutas del calor que necesitas.</p>
-                <div class="botones">
-                  <a class="boton boton--claro boton--lima" href="https://www.anescoclima.com/calefaccion/" data-boton><span>Tipos de calefacciones</span><svg class="boton__i boton__i--flecha" aria-hidden="true"><use href="#i-flecha"/></svg></a>
-                  <a class="boton boton--claro" href="#contacto" data-boton><span>Pedir información</span></a>
-                </div>
-              </div>
-              <ul class="fichas">
-                <li><a href="https://www.anescoclima.com/calefaccion/aerotermia/"><img src="assets/img/aerotermia-160.webp" width="160" height="108" alt="" loading="lazy"><span>Aerotermia</span><svg aria-hidden="true"><use href="#i-flecha"/></svg></a></li>
-                <li><a href="https://www.anescoclima.com/calefaccion/bombas-de-calor/"><img src="assets/img/bomba-calor-mini.webp" width="120" height="120" alt="" loading="lazy"><span>Bombas de calor</span><svg aria-hidden="true"><use href="#i-flecha"/></svg></a></li>
-                <li><a href="https://www.anescoclima.com/calefaccion/calderas/"><img src="assets/img/calderas-mini.webp" width="120" height="120" alt="" loading="lazy"><span>Calderas</span><svg aria-hidden="true"><use href="#i-flecha"/></svg></a></li>
-                <li><a href="https://www.anescoclima.com/calefaccion/energia-solar-termica/"><img src="assets/img/solar-termica-mini.webp" width="120" height="120" alt="" loading="lazy"><span>Energía Solar Térmica</span><svg aria-hidden="true"><use href="#i-flecha"/></svg></a></li>
-                <li><a href="https://www.anescoclima.com/calefaccion/estufas-de-pellets/"><img src="assets/img/pellets-mini.webp" width="120" height="120" alt="" loading="lazy"><span>Estufas de Pellets y Chimeneas de Biomasa</span><svg aria-hidden="true"><use href="#i-flecha"/></svg></a></li>
-                <li><a href="https://www.anescoclima.com/calefaccion/radiadores-electricos/"><img src="assets/img/radiadores-mini.webp" width="120" height="120" alt="" loading="lazy"><span>Radiadores Eléctricos</span><svg aria-hidden="true"><use href="#i-flecha"/></svg></a></li>
-                <li><a href="https://www.anescoclima.com/calefaccion/suelo-radiante/"><img src="assets/img/suelo-radiante-mini.webp" width="120" height="120" alt="" loading="lazy"><span>Suelo Radiante</span><svg aria-hidden="true"><use href="#i-flecha"/></svg></a></li>
-              </ul>
-            </article>
-            <article class="modo__panel" id="mp-frio" role="tabpanel" aria-labelledby="mt-frio" aria-hidden="true" data-modo-panel>
-              <div class="modo__texto">
-                <h3 class="modo__t">Climatización</h3>
-                <p class="modo__frase">Aire fresco, la tranquilidad de disfrutar cada momento</p>
-                <p class="modo__p">Disfruta de un ambiente fresco y confortable: instala un sistema de climatización eficiente para cuidar del planeta, ahorrar energía y vivir con la máxima comodidad en cualquier estación.</p>
-                <div class="botones">
-                  <a class="boton boton--claro boton--azul" href="https://www.anescoclima.com/climatizacion/" data-boton><span>Tipos de climatización</span><svg class="boton__i boton__i--flecha" aria-hidden="true"><use href="#i-flecha"/></svg></a>
-                  <a class="boton boton--claro" href="#contacto" data-boton><span>Pedir información</span></a>
-                </div>
-              </div>
-              <ul class="fichas fichas--dos">
-                <li><a href="https://www.anescoclima.com/climatizacion/climatizacion-domestico/"><img src="assets/img/aire-acondicionado-mini.webp" width="120" height="120" alt="" loading="lazy"><span>Climatización Doméstica</span><small>Confort y Eficiencia en tu Hogar</small><svg aria-hidden="true"><use href="#i-flecha"/></svg></a></li>
-                <li><a href="https://www.anescoclima.com/climatizacion/climatizacion-industrial/"><img src="assets/img/industrial-mini.webp" width="120" height="120" alt="" loading="lazy"><span>Climatización Industrial</span><small>Soluciones Eficientes para Grandes Espacios</small><svg aria-hidden="true"><use href="#i-flecha"/></svg></a></li>
-              </ul>
-            </article>
+          <h3 class="lado__t">Calefacción</h3>
+          <p class="lado__frase">El calor de tu hogar, la calidez de estar juntos</p>
+          <p class="lado__p">Confort sostenible en tu hogar: instala calefacción renovable para cuidar del planeta mientras ahorras y disfrutas del calor que necesitas.</p>
+          <div class="lado__boton"><a class="boton boton--prim boton--lima" href="https://www.anescoclima.com/calefaccion/" data-boton><span>Tipos de calefacciones</span><svg class="boton__i boton__i--flecha" aria-hidden="true"><use href="#i-flecha"/></svg></a></div>
+        </article>
+        <div class="espejo__eje" aria-hidden="true"><span class="espejo__luz"></span></div>
+        <article class="lado lado--frio" data-revela>
+          <div class="lado__disco">
+            <span class="lado__aro" aria-hidden="true"></span>
+            <div class="lado__video"><video muted loop playsinline preload="metadata" poster="assets/video/frio.webp" aria-hidden="true" data-video><source src="assets/video/frio.mp4" type="video/mp4"></video></div>
+            <span class="lado__icono" aria-hidden="true"><svg><use href="#i-copo"/></svg></span>
           </div>
-        </div>
-        <span class="modo__tiempo" aria-hidden="true"><i></i></span>
+          <h3 class="lado__t">Climatización</h3>
+          <p class="lado__frase">Aire fresco, la tranquilidad de disfrutar cada momento</p>
+          <p class="lado__p">Disfruta de un ambiente fresco y confortable: instala un sistema de climatización eficiente para cuidar del planeta, ahorrar energía y vivir con la máxima comodidad en cualquier estación.</p>
+          <div class="lado__boton"><a class="boton boton--prim boton--azul" href="https://www.anescoclima.com/climatizacion/" data-boton><span>Tipos de climatización</span><svg class="boton__i boton__i--flecha" aria-hidden="true"><use href="#i-flecha"/></svg></a></div>
+        </article>
       </div>
 
       <details class="leer">
@@ -440,42 +420,54 @@
         </article>
 
         <article class="bloque bloque--dato bloque--verde-claro" data-revela tabindex="0">
+          <div class="bloque__in">
           <svg class="bloque__i" aria-hidden="true"><use href="#i-casa"/></svg>
           <h3>Tamaño del espacio</h3>
           <p>Los sistemas como el suelo radiante y la aerotermia son ideales para áreas amplias, mientras que los radiadores eléctricos o las estufas de pellets funcionan mejor en estancias pequeñas.</p>
+          </div>
           <span class="bloque__mas" aria-hidden="true"><svg><use href="#i-mas"/></svg></span>
         </article>
         <article class="bloque bloque--dato bloque--verde-claro" data-revela tabindex="0">
+          <div class="bloque__in">
           <svg class="bloque__i" aria-hidden="true"><use href="#i-sol"/></svg>
           <h3>Eficiencia energética y sostenibilidad</h3>
           <p>Las opciones como la aerotermia, la biomasa y la energía solar ofrecen calefacción respetuosa con el medio ambiente y un importante ahorro a largo plazo.</p>
+          </div>
           <span class="bloque__mas" aria-hidden="true"><svg><use href="#i-mas"/></svg></span>
         </article>
         <article class="bloque bloque--dato bloque--azul-claro" data-revela tabindex="0">
+          <div class="bloque__in">
           <svg class="bloque__i" aria-hidden="true"><use href="#i-inverter"/></svg>
           <h3>Tecnología Inverter</h3>
           <p>Mejora la eficiencia de los sistemas de aire acondicionado y bombas de calor, adaptando automáticamente la potencia necesaria.</p>
+          </div>
           <span class="bloque__mas" aria-hidden="true"><svg><use href="#i-mas"/></svg></span>
         </article>
         <article class="bloque bloque--dato bloque--azul-claro" data-revela tabindex="0">
+          <div class="bloque__in">
           <svg class="bloque__i" aria-hidden="true"><use href="#i-mando"/></svg>
           <h3>Sistemas de Gestión Inteligente</h3>
           <p>Permiten el control remoto y la optimización del consumo energético a través de aplicaciones y dispositivos conectados.</p>
+          </div>
           <span class="bloque__mas" aria-hidden="true"><svg><use href="#i-mas"/></svg></span>
         </article>
 
         <article class="bloque bloque--dato bloque--verde-claro" data-revela tabindex="0">
+          <div class="bloque__in">
           <svg class="bloque__i" aria-hidden="true"><use href="#i-mando"/></svg>
           <h3>Versatilidad y control</h3>
           <p>Los sistemas con opciones de gestión inteligente permiten controlar la temperatura remotamente y ajustar el consumo.</p>
+          </div>
           <span class="bloque__mas" aria-hidden="true"><svg><use href="#i-mas"/></svg></span>
         </article>
         <figure class="bloque bloque--foto" data-revela><img src="assets/img/radiador-640.webp" srcset="assets/img/radiador-640.webp 640w, assets/img/radiador-1100.webp 1100w" sizes="(max-width: 899px) 46vw, 23vw" width="1584" height="1056" alt="Válvula termostática de un radiador blanco" loading="lazy" style="object-position: 40% 78%"></figure>
         <figure class="bloque bloque--foto" data-revela><img src="assets/img/control-640.webp" srcset="assets/img/control-640.webp 640w, assets/img/control-1100.webp 1100w" sizes="(max-width: 899px) 46vw, 23vw" width="1244" height="829" alt="Mano ajustando el panel digital de control de la calefacción" loading="lazy"></figure>
         <article class="bloque bloque--dato bloque--azul-claro" data-revela tabindex="0">
+          <div class="bloque__in">
           <svg class="bloque__i" aria-hidden="true"><use href="#i-red"/></svg>
           <h3>Integración de Energías Renovables</h3>
           <p>Muchas nuevas instalaciones buscan combinar diferentes fuentes de energía renovable para maximizar la eficiencia y minimizar el impacto ambiental.</p>
+          </div>
           <span class="bloque__mas" aria-hidden="true"><svg><use href="#i-mas"/></svg></span>
         </article>
       </div>
@@ -507,6 +499,11 @@
             <div class="arco__texto" id="ap-2" role="tabpanel" aria-labelledby="at-2" aria-hidden="true"><p class="arco__grande">Ayuda con Subvenciones y Financiación</p><p>Te acompañamos en el proceso de gestión de subvenciones y ayudas estatales disponibles para proyectos de energía renovable, facilitándote acceso a financiamiento y reduciendo los costos de instalación.</p></div>
             <div class="arco__texto" id="ap-3" role="tabpanel" aria-labelledby="at-3" aria-hidden="true"><p class="arco__grande">Instalación Profesional y Eficiente</p><p>Nos ocupamos de la instalación completa del sistema elegido, asegurando que todo funcione a la perfección desde el primer día. Utilizamos tecnología avanzada y materiales de calidad para que tu inversión tenga la durabilidad y el rendimiento que esperas.</p></div>
             <div class="arco__texto" id="ap-4" role="tabpanel" aria-labelledby="at-4" aria-hidden="true"><p class="arco__grande">Mantenimiento Integral</p><p>Nuestro compromiso no termina con la instalación. Ofrecemos servicios de mantenimiento periódico para garantizar que tu sistema de calefacción o climatización se mantenga en óptimas condiciones, maximizando su eficiencia y prolongando su vida útil.</p></div>
+          </div>
+          <div class="arco__mandos">
+            <button class="flecha" type="button" data-arco-prev aria-label="Paso anterior"><svg aria-hidden="true"><use href="#i-flecha"/></svg></button>
+            <span class="cuenta"><b data-arco-n>1</b> de 4</span>
+            <button class="flecha" type="button" data-arco-next aria-label="Paso siguiente"><svg aria-hidden="true"><use href="#i-flecha"/></svg></button>
           </div>
         </div>
       </div>
@@ -540,9 +537,9 @@
       <div class="conste" data-conste data-revela>
         <div class="conste__orbita" aria-hidden="true"><span class="conste__anillo"></span><span class="conste__anillo conste__anillo--b"></span></div>
         <div class="conste__caras" role="tablist" aria-label="Opiniones">
-          <button class="conste__cara es-activa" type="button" role="tab" aria-selected="true" aria-controls="op-1" style="--a:-90deg" data-cara><span>F</span></button>
-          <button class="conste__cara" type="button" role="tab" aria-selected="false" aria-controls="op-2" tabindex="-1" style="--a:30deg" data-cara><span>M</span></button>
-          <button class="conste__cara" type="button" role="tab" aria-selected="false" aria-controls="op-3" tabindex="-1" style="--a:150deg" data-cara><span>D</span></button>
+          <button class="conste__cara es-activa" type="button" role="tab" aria-selected="true" aria-controls="op-1" style="--a:-90deg" data-cara><span><b>F</b><small>Fabrizzio</small></span></button>
+          <button class="conste__cara" type="button" role="tab" aria-selected="false" aria-controls="op-2" tabindex="-1" style="--a:30deg" data-cara><span><b>M</b><small>Maria Luisa</small></span></button>
+          <button class="conste__cara" type="button" role="tab" aria-selected="false" aria-controls="op-3" tabindex="-1" style="--a:150deg" data-cara><span><b>D</b><small>Diego</small></span></button>
         </div>
         <div class="conste__centro">
           <p class="nota"><span class="nota__x">Excelente</span><span class="estrellas" aria-hidden="true"><svg><use href="#i-estrella"/></svg><svg><use href="#i-estrella"/></svg><svg><use href="#i-estrella"/></svg><svg><use href="#i-estrella"/></svg><svg><use href="#i-estrella"/></svg></span><span class="nota__g">en Google</span></p>
@@ -550,6 +547,11 @@
             <figure class="cita es-activa" id="op-1" role="tabpanel"><blockquote><p>Excelente servicio 👏 Me instalaron una caldera y quede muy satisfecho y el personal A1 se los recomiendo</p></blockquote><figcaption>fabrizzio ramos lara<small>Publicado en Google</small></figcaption></figure>
             <figure class="cita" id="op-2" role="tabpanel" aria-hidden="true"><blockquote><p>Me han arreglado el suelo radiante y todo muy bien, no me calentaba y me lo han dejado todo funcionando.</p></blockquote><figcaption>Maria Luisa Matheus<small>Publicado en Google</small></figcaption></figure>
             <figure class="cita" id="op-3" role="tabpanel" aria-hidden="true"><blockquote><p>Me han cambiado la caldera y la experiencia fue estupenda, chicos altamente cualificados y me han resuelto todas mis dudas, mil gracias!!</p></blockquote><figcaption>Diego Sánchez<small>Publicado en Google</small></figcaption></figure>
+          </div>
+          <div class="conste__mandos">
+            <button class="flecha" type="button" data-op-prev aria-label="Opinión anterior"><svg aria-hidden="true"><use href="#i-flecha"/></svg></button>
+            <span class="cuenta"><b data-op-n>1</b> de 3</span>
+            <button class="flecha" type="button" data-op-next aria-label="Opinión siguiente"><svg aria-hidden="true"><use href="#i-flecha"/></svg></button>
           </div>
         </div>
       </div>
@@ -569,31 +571,50 @@
     </div>
   </section>
 
-  <!-- ============ PREGUNTAS FRECUENTES: un mazo de tarjetas ============ -->
+  <!-- ============ PREGUNTAS FRECUENTES: seis tarjetas iguales; la respuesta se abre centrada ============ -->
   <section class="faq" aria-labelledby="faq-t">
-    <div class="caja faq__duo">
-      <div class="faq__lado">
-        <h2 id="faq-t" class="titulo titulo--izq" data-eje>Preguntas frecuentes sobre Climatización y Calefacción Renovable</h2>
-        <p class="faq__sub">Resuelve tus dudas sobre la instalación, eficiencia y mantenimiento de sistemas de calefacción y climatización renovables, y descubre los beneficios y ahorros que estos pueden ofrecerte.</p>
-        <ol class="faq__indice" role="tablist" aria-label="Preguntas" data-indice>
-          <li><button type="button" role="tab" aria-selected="true" aria-controls="carta-1" data-ir="0"><span>¿Qué tipo de sistema de calefacción o climatización renovable es más eficiente?</span></button></li>
-          <li><button type="button" role="tab" aria-selected="false" aria-controls="carta-2" data-ir="1" tabindex="-1"><span>¿Cómo es el proceso de instalación de estos sistemas de energía renovable?</span></button></li>
-          <li><button type="button" role="tab" aria-selected="false" aria-controls="carta-3" data-ir="2" tabindex="-1"><span>¿Cuáles son los costos y beneficios a largo plazo de los sistemas de calefacción y climatización renovables?</span></button></li>
-          <li><button type="button" role="tab" aria-selected="false" aria-controls="carta-4" data-ir="3" tabindex="-1"><span>¿Qué tipo de mantenimiento requieren estos sistemas?</span></button></li>
-          <li><button type="button" role="tab" aria-selected="false" aria-controls="carta-5" data-ir="4" tabindex="-1"><span>¿Cómo sé cuál es el sistema más adecuado para mi hogar o negocio?</span></button></li>
-          <li><button type="button" role="tab" aria-selected="false" aria-controls="carta-6" data-ir="5" tabindex="-1"><span>¿Cómo contribuye la calefacción o climatización renovable al cuidado del medio ambiente?</span></button></li>
-        </ol>
-      </div>
-      <div class="mazo" data-mazo data-revela>
-        <article class="carta" id="carta-1" role="tabpanel"><div class="carta__in"><div class="carta__cara carta__cara--frente"><span class="carta__n">01</span><h3>¿Qué tipo de sistema de calefacción o climatización renovable es más eficiente?</h3></div><div class="carta__cara carta__cara--dorso"><p>La aerotermia y los sistemas de biomasa suelen ser de las opciones más eficientes, ya que aprovechan el calor ambiental o fuentes renovables como pellets o astillas, respectivamente. La aerotermia es ideal para climas moderados y ofrece ahorro energético significativo en consumo y mantenimiento. Además, la energía solar para climatización o calefacción de agua es una opción efectiva, especialmente en áreas con buena exposición solar.</p></div></div></article>
-        <article class="carta" id="carta-2" role="tabpanel"><div class="carta__in"><div class="carta__cara carta__cara--frente"><span class="carta__n">02</span><h3>¿Cómo es el proceso de instalación de estos sistemas de energía renovable?</h3></div><div class="carta__cara carta__cara--dorso"><p>La instalación de sistemas renovables implica un análisis previo del espacio para determinar el tipo y tamaño adecuados del sistema. En instalaciones como la aerotermia, por ejemplo, se requiere una unidad exterior e interior conectada al sistema de distribución de calor o frío, como suelo radiante o radiadores. Un equipo especializado se encarga de cada fase para asegurar que funcione de manera óptima desde el primer día.</p></div></div></article>
-        <article class="carta" id="carta-3" role="tabpanel"><div class="carta__in"><div class="carta__cara carta__cara--frente"><span class="carta__n">03</span><h3>¿Cuáles son los costos y beneficios a largo plazo de los sistemas de calefacción y climatización renovables?</h3></div><div class="carta__cara carta__cara--dorso"><p>Aunque la inversión inicial en sistemas renovables como aerotermia o biomasa puede ser mayor que en sistemas tradicionales, los beneficios de ahorro a largo plazo compensan el costo inicial. Los usuarios suelen ver una reducción de hasta un 60% en los costos de energía y, además, pueden beneficiarse de subvenciones y deducciones fiscales para proyectos de energía sostenible.</p></div></div></article>
-        <article class="carta" id="carta-4" role="tabpanel"><div class="carta__in"><div class="carta__cara carta__cara--frente"><span class="carta__n">04</span><h3>¿Qué tipo de mantenimiento requieren estos sistemas?</h3></div><div class="carta__cara carta__cara--dorso"><p>Los sistemas de climatización y calefacción renovable requieren menos mantenimiento que los tradicionales. En aerotermia, por ejemplo, es importante revisar periódicamente el nivel de refrigerante y los filtros para mantener la eficiencia. En los sistemas de biomasa, el mantenimiento consiste en limpiar la cámara de combustión y retirar las cenizas para que funcione sin problemas.</p></div></div></article>
-        <article class="carta" id="carta-5" role="tabpanel"><div class="carta__in"><div class="carta__cara carta__cara--frente"><span class="carta__n">05</span><h3>¿Cómo sé cuál es el sistema más adecuado para mi hogar o negocio?</h3></div><div class="carta__cara carta__cara--dorso"><p>Depende de factores como el tamaño del espacio, la ubicación, el presupuesto y las necesidades energéticas. Los expertos en energía renovable pueden analizar estos aspectos y ofrecer asesoría personalizada, considerando tanto el ahorro energético como el confort deseado. También se pueden considerar sistemas híbridos para combinar ventajas de distintas tecnologías.</p></div></div></article>
-        <article class="carta" id="carta-6" role="tabpanel"><div class="carta__in"><div class="carta__cara carta__cara--frente"><span class="carta__n">06</span><h3>¿Cómo contribuye la calefacción o climatización renovable al cuidado del medio ambiente?</h3></div><div class="carta__cara carta__cara--dorso"><p>Los sistemas renovables reducen significativamente las emisiones de CO₂ y la dependencia de combustibles fósiles, lo que contribuye a la sostenibilidad y a la reducción de la huella de carbono. Opciones como la aerotermia y los paneles solares aprovechan fuentes naturales de energía, generando un impacto positivo en el medio ambiente al reducir el consumo de energía no renovable.</p></div></div></article>
-        <div class="mazo__mandos">
-          <button class="boton boton--mini" type="button" data-girar><svg class="boton__i" aria-hidden="true"><use href="#i-gira"/></svg><span>Ver respuesta</span></button>
-          <button class="boton boton--mini" type="button" data-siguiente><span>Siguiente pregunta</span><svg class="boton__i boton__i--flecha" aria-hidden="true"><use href="#i-flecha"/></svg></button>
+    <div class="caja">
+      <header class="cabeza">
+        <h2 id="faq-t" class="titulo" data-eje>Preguntas frecuentes sobre Climatización y Calefacción Renovable</h2>
+        <p class="subtitulo">Resuelve tus dudas sobre la instalación, eficiencia y mantenimiento de sistemas de calefacción y climatización renovables, y descubre los beneficios y ahorros que estos pueden ofrecerte.</p>
+      </header>
+      <div class="dudas" data-dudas>
+        <div class="duda" data-revela>
+          <button class="duda__b" type="button" aria-expanded="false" aria-controls="respuesta" data-duda="0"><span class="duda__n">01</span><span class="duda__q">¿Qué tipo de sistema de calefacción o climatización renovable es más eficiente?</span><span class="duda__mas" aria-hidden="true"><svg><use href="#i-mas"/></svg></span></button>
+          <p class="duda__r" hidden="until-found">La aerotermia y los sistemas de biomasa suelen ser de las opciones más eficientes, ya que aprovechan el calor ambiental o fuentes renovables como pellets o astillas, respectivamente. La aerotermia es ideal para climas moderados y ofrece ahorro energético significativo en consumo y mantenimiento. Además, la energía solar para climatización o calefacción de agua es una opción efectiva, especialmente en áreas con buena exposición solar.</p>
+        </div>
+        <div class="duda" data-revela>
+          <button class="duda__b" type="button" aria-expanded="false" aria-controls="respuesta" data-duda="1"><span class="duda__n">02</span><span class="duda__q">¿Cómo es el proceso de instalación de estos sistemas de energía renovable?</span><span class="duda__mas" aria-hidden="true"><svg><use href="#i-mas"/></svg></span></button>
+          <p class="duda__r" hidden="until-found">La instalación de sistemas renovables implica un análisis previo del espacio para determinar el tipo y tamaño adecuados del sistema. En instalaciones como la aerotermia, por ejemplo, se requiere una unidad exterior e interior conectada al sistema de distribución de calor o frío, como suelo radiante o radiadores. Un equipo especializado se encarga de cada fase para asegurar que funcione de manera óptima desde el primer día.</p>
+        </div>
+        <div class="duda" data-revela>
+          <button class="duda__b" type="button" aria-expanded="false" aria-controls="respuesta" data-duda="2"><span class="duda__n">03</span><span class="duda__q">¿Cuáles son los costos y beneficios a largo plazo de los sistemas de calefacción y climatización renovables?</span><span class="duda__mas" aria-hidden="true"><svg><use href="#i-mas"/></svg></span></button>
+          <p class="duda__r" hidden="until-found">Aunque la inversión inicial en sistemas renovables como aerotermia o biomasa puede ser mayor que en sistemas tradicionales, los beneficios de ahorro a largo plazo compensan el costo inicial. Los usuarios suelen ver una reducción de hasta un 60% en los costos de energía y, además, pueden beneficiarse de subvenciones y deducciones fiscales para proyectos de energía sostenible.</p>
+        </div>
+        <div class="duda" data-revela>
+          <button class="duda__b" type="button" aria-expanded="false" aria-controls="respuesta" data-duda="3"><span class="duda__n">04</span><span class="duda__q">¿Qué tipo de mantenimiento requieren estos sistemas?</span><span class="duda__mas" aria-hidden="true"><svg><use href="#i-mas"/></svg></span></button>
+          <p class="duda__r" hidden="until-found">Los sistemas de climatización y calefacción renovable requieren menos mantenimiento que los tradicionales. En aerotermia, por ejemplo, es importante revisar periódicamente el nivel de refrigerante y los filtros para mantener la eficiencia. En los sistemas de biomasa, el mantenimiento consiste en limpiar la cámara de combustión y retirar las cenizas para que funcione sin problemas.</p>
+        </div>
+        <div class="duda" data-revela>
+          <button class="duda__b" type="button" aria-expanded="false" aria-controls="respuesta" data-duda="4"><span class="duda__n">05</span><span class="duda__q">¿Cómo sé cuál es el sistema más adecuado para mi hogar o negocio?</span><span class="duda__mas" aria-hidden="true"><svg><use href="#i-mas"/></svg></span></button>
+          <p class="duda__r" hidden="until-found">Depende de factores como el tamaño del espacio, la ubicación, el presupuesto y las necesidades energéticas. Los expertos en energía renovable pueden analizar estos aspectos y ofrecer asesoría personalizada, considerando tanto el ahorro energético como el confort deseado. También se pueden considerar sistemas híbridos para combinar ventajas de distintas tecnologías.</p>
+        </div>
+        <div class="duda" data-revela>
+          <button class="duda__b" type="button" aria-expanded="false" aria-controls="respuesta" data-duda="5"><span class="duda__n">06</span><span class="duda__q">¿Cómo contribuye la calefacción o climatización renovable al cuidado del medio ambiente?</span><span class="duda__mas" aria-hidden="true"><svg><use href="#i-mas"/></svg></span></button>
+          <p class="duda__r" hidden="until-found">Los sistemas renovables reducen significativamente las emisiones de CO₂ y la dependencia de combustibles fósiles, lo que contribuye a la sostenibilidad y a la reducción de la huella de carbono. Opciones como la aerotermia y los paneles solares aprovechan fuentes naturales de energía, generando un impacto positivo en el medio ambiente al reducir el consumo de energía no renovable.</p>
+        </div>
+        <div class="respuesta" id="respuesta" role="region" aria-live="polite" aria-labelledby="respuesta-t" data-respuesta hidden>
+          <div class="respuesta__in">
+            <button class="respuesta__cerrar" type="button" aria-label="Cerrar la respuesta" data-cerrar><svg aria-hidden="true"><use href="#i-cerrar"/></svg></button>
+            <span class="respuesta__n" data-resp-n>01</span>
+            <h3 class="respuesta__t" id="respuesta-t" data-resp-t></h3>
+            <p class="respuesta__p" data-resp-p></p>
+            <div class="respuesta__mandos">
+              <button class="flecha flecha--clara" type="button" data-resp-prev aria-label="Pregunta anterior"><svg aria-hidden="true"><use href="#i-flecha"/></svg></button>
+              <a class="boton boton--claro boton--lima" href="#contacto" data-boton><span>Solicita info</span><svg class="boton__i boton__i--flecha" aria-hidden="true"><use href="#i-flecha"/></svg></a>
+              <button class="flecha flecha--clara" type="button" data-resp-next aria-label="Pregunta siguiente"><svg aria-hidden="true"><use href="#i-flecha"/></svg></button>
+            </div>
+          </div>
         </div>
       </div>
     </div>
@@ -686,7 +707,7 @@
   </div>
 </div>
 
-<script src="assets/js/home.js?v=3" defer></script>
-<script type="module" src="assets/js/atlas.js?v=3"></script>
+<script src="assets/js/home.js?v=4" defer></script>
+<script type="module" src="assets/js/atlas.js?v=4"></script>
 </body>
 </html>

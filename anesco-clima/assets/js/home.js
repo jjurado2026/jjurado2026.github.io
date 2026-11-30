@@ -1,4 +1,4 @@
-/* Anesco Clima & Renovables — home (v3). Todo menos el atlas (atlas.js). JavaScript puro. */
+/* Anesco Clima & Renovables — home (v4). Todo menos el atlas (atlas.js). JavaScript puro. */
 (function () {
   'use strict';
   window.ANESCO = true;
@@ -54,7 +54,7 @@
   $$('[data-eje]').forEach(function (t) { partir(t, t.classList.contains('titulo--izq')); });
 
   /* ---------- Revelados que se repiten ---------- */
-  var revelables = $$('[data-revela], [data-eje], [data-giros], [data-arco]');
+  var revelables = $$('[data-revela], [data-eje], [data-giros], [data-arco], [data-espejo]');
   if (quieto || !IO) revelables.forEach(function (el) { el.classList.add('visto'); });
   else {
     var enciende = new IntersectionObserver(function (es) {
@@ -159,93 +159,66 @@
     giros.addEventListener('fuera', function () { demo.forEach(clearTimeout); demo = []; $$('.giro', giros).forEach(function (g) { g.classList.remove('auto'); }); });
   }
 
-  /* ---------- Círculo que se abre (vídeo siguiente, desde un punto) ---------- */
-  function abrirCirculo(caja, entra, sale, origen, listo) {
-    if (quieto) { sale.classList.remove('es-activa'); entra.classList.add('es-activa'); if (listo) listo(); return; }
-    var cr = caja.getBoundingClientRect(), o = origen.getBoundingClientRect();
-    var cx = o.left - cr.left + o.width / 2, cy = o.top - cr.top + o.height / 2;
-    var max = Math.hypot(Math.max(cx, cr.width - cx), Math.max(cy, cr.height - cy)) + 4, t0 = null, D = 1300;
-    entra.style.clipPath = 'circle(0px at ' + cx + 'px ' + cy + 'px)';
-    entra.classList.add('entra');
-    requestAnimationFrame(function paso(t) {
-      if (t0 === null) t0 = t;
-      var k = Math.min(1, (t - t0) / D), e = 1 - Math.pow(1 - k, 3);
-      entra.style.clipPath = 'circle(' + (max * e).toFixed(1) + 'px at ' + cx.toFixed(1) + 'px ' + cy.toFixed(1) + 'px)';
-      if (k < 1) requestAnimationFrame(paso);
-      else { sale.classList.remove('es-activa'); entra.classList.add('es-activa'); entra.classList.remove('entra'); entra.style.clipPath = ''; if (listo) listo(); }
+  /* ---------- Instalador y mantenimiento: sus dos vídeos, en espejo ---------- */
+  var espejo = $('[data-espejo]');
+  if (espejo) {
+    var vEsp = $$('video', espejo), eje = $('.espejo__eje', espejo);
+    var medirEje = function () { if (eje) eje.style.setProperty('--alto-eje', Math.max(0, eje.offsetHeight - 12) + 'px'); };
+    medirEje(); window.addEventListener('resize', medirEje);
+    aLaVista(espejo, function (v) {
+      vEsp.forEach(function (x) { if (v && !quieto) { var pr = x.play(); if (pr && pr.catch) pr.catch(function () {}); } else x.pause(); });
     });
   }
 
-  /* ---------- Instalador y mantenimiento: modo calor / modo frío ---------- */
-  var modo = $('[data-modo]');
-  if (modo) {
-    var capas = $$('[data-capa]', modo), tabs = $$('[data-modo-tab]', modo), paneles = $$('[data-modo-panel]', modo);
-    var vids = capas.map(function (c) { return $('video', c); });
-    var mActivo = 0, mReloj = null, mVisible = false, mEncima = false, mAbriendo = false, TM = 9000;
-    modo.style.setProperty('--turno', TM + 'ms');
-    $$('.fichas', modo).forEach(function (f) { $$('li', f).forEach(function (li, i) { li.style.setProperty('--i', i); }); });
-    var poner = function (i, enfocar) {
-      if (i === mActivo || mAbriendo) return;
-      var antes = mActivo; mActivo = i; mAbriendo = true;
-      modo.setAttribute('data-activo', i);
-      tabs.forEach(function (t, k) { t.setAttribute('aria-selected', k === i ? 'true' : 'false'); t.setAttribute('tabindex', k === i ? '0' : '-1'); });
-      paneles.forEach(function (p, k) { p.classList.toggle('es-activo', k === i); if (k === i) p.removeAttribute('aria-hidden'); else p.setAttribute('aria-hidden', 'true'); });
-      if (enfocar) tabs[i].focus();
-      var v = vids[i]; if (mVisible && !quieto) { var pr = v.play(); if (pr && pr.catch) pr.catch(function () {}); }
-      abrirCirculo(modo, capas[i], capas[antes], tabs[i], function () { mAbriendo = false; vids[antes].pause(); });
-      reiniciaBarra();
-    };
-    var reiniciaBarra = function () { modo.classList.remove('corre'); void modo.offsetWidth; if (mVisible && !mEncima && !quieto) modo.classList.add('corre'); };
-    var programa = function () {
-      clearTimeout(mReloj);
-      if (quieto || !mVisible || mEncima) { modo.classList.remove('corre'); return; }
-      reiniciaBarra();
-      mReloj = setTimeout(function () { poner(1 - mActivo); programa(); }, TM);
-    };
-    tabs.forEach(function (t, i) {
-      t.addEventListener('click', function () { poner(i); programa(); });
-      t.addEventListener('keydown', function (e) { if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); poner(1 - mActivo, true); programa(); } });
-    });
-    var zonaTexto = $('.modo__paneles', modo);
-    zonaTexto.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') { mEncima = true; programa(); } });
-    zonaTexto.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse') { mEncima = false; programa(); } });
-    aLaVista(modo, function (v) {
-      mVisible = v;
-      if (v && !quieto) { var pr = vids[mActivo].play(); if (pr && pr.catch) pr.catch(function () {}); }
-      else vids.forEach(function (x) { x.pause(); });
-      programa();
-    });
-  }
-
-  /* ---------- Las tarjetas de «Cómo elegir» e «Innovaciones»: el texto sube al pasar ---------- */
+  /* ---------- Mosaico: el título en el centro; al pasar, sube y aparece el texto ---------- */
   function medirBloques() {
-    $$('.bloque--dato').forEach(function (b) { var p = $('p', b); b.style.setProperty('--h', (p.offsetHeight + 14) + 'px'); });
+    $$('.bloque--dato').forEach(function (b) {
+      var p = $('p', b), inn = $('.bloque__in', b);
+      var gap = inn ? parseFloat(getComputedStyle(inn).rowGap) || 0 : 0;
+      b.style.setProperty('--h', (p.offsetHeight + gap) + 'px');
+    });
   }
 
-  /* ---------- Energía renovable: el sol recorre el arco por los cuatro pasos ---------- */
+  /* ---------- Energía renovable: el sol recorre el arco; flechas y contador ---------- */
   var arco = $('[data-arco]');
   if (arco) {
-    var pasos = $$('[data-paso]', arco), textos = $$('.arco__texto', arco), brazo = $('.arco__brazo', arco);
-    var aActivo = 0, aReloj = null, aVisible = false, aEncima = false, TA = 5500;
+    var pasos = $$('[data-paso]', arco), textos = $$('.arco__texto', arco), brazo = $('.arco__brazo', arco), aN = $('[data-arco-n]', arco);
+    var aActivo = 0, aReloj = null, aVisible = false, aEncima = false, TA = 6500, NP = pasos.length;
     var elegir = function (i, enfocar) {
-      aActivo = i;
-      pasos.forEach(function (p, k) { p.classList.toggle('es-activo', k === i); p.setAttribute('aria-selected', k === i ? 'true' : 'false'); p.setAttribute('tabindex', k === i ? '0' : '-1'); });
-      textos.forEach(function (t, k) { t.classList.toggle('es-activo', k === i); if (k === i) t.removeAttribute('aria-hidden'); else t.setAttribute('aria-hidden', 'true'); });
-      brazo.style.setProperty('--ang', getComputedStyle(pasos[i]).getPropertyValue('--a').trim());
-      if (enfocar) pasos[i].focus();
+      aActivo = (i + NP) % NP;
+      pasos.forEach(function (p, k) {
+        p.classList.toggle('es-activo', k === aActivo);
+        p.classList.toggle('siguiente', k === (aActivo + 1) % NP);
+        p.setAttribute('aria-selected', k === aActivo ? 'true' : 'false'); p.setAttribute('tabindex', k === aActivo ? '0' : '-1');
+      });
+      textos.forEach(function (t, k) { t.classList.toggle('es-activo', k === aActivo); if (k === aActivo) t.removeAttribute('aria-hidden'); else t.setAttribute('aria-hidden', 'true'); });
+      brazo.style.setProperty('--ang', getComputedStyle(pasos[aActivo]).getPropertyValue('--a').trim());
+      if (aN) aN.textContent = aActivo + 1;
+      if (enfocar) pasos[aActivo].focus();
     };
     var sigueArco = function () {
       clearTimeout(aReloj);
       if (quieto || !aVisible || aEncima) return;
-      aReloj = setTimeout(function () { elegir((aActivo + 1) % pasos.length); sigueArco(); }, TA);
+      aReloj = setTimeout(function () { elegir(aActivo + 1); sigueArco(); }, TA);
     };
     pasos.forEach(function (p, i) {
       p.addEventListener('click', function () { elegir(i); sigueArco(); });
       p.addEventListener('keydown', function (e) {
-        if (e.key === 'ArrowRight') { e.preventDefault(); elegir((aActivo + 1) % pasos.length, true); sigueArco(); }
-        if (e.key === 'ArrowLeft') { e.preventDefault(); elegir((aActivo + pasos.length - 1) % pasos.length, true); sigueArco(); }
+        if (e.key === 'ArrowRight') { e.preventDefault(); elegir(aActivo + 1, true); sigueArco(); }
+        if (e.key === 'ArrowLeft') { e.preventDefault(); elegir(aActivo - 1, true); sigueArco(); }
       });
     });
+    var aPrev = $('[data-arco-prev]', arco), aNext = $('[data-arco-next]', arco);
+    if (aPrev) aPrev.addEventListener('click', function () { elegir(aActivo - 1); sigueArco(); });
+    if (aNext) aNext.addEventListener('click', function () { elegir(aActivo + 1); sigueArco(); });
+    // Deslizar con el dedo también pasa de paso
+    var ax0 = null, ay0 = 0;
+    arco.addEventListener('touchstart', function (e) { ax0 = e.touches[0].clientX; ay0 = e.touches[0].clientY; }, { passive: true });
+    arco.addEventListener('touchend', function (e) {
+      if (ax0 === null) return;
+      var dx = e.changedTouches[0].clientX - ax0, dy = e.changedTouches[0].clientY - ay0; ax0 = null;
+      if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) { elegir(aActivo + (dx < 0 ? 1 : -1)); sigueArco(); }
+    }, { passive: true });
     arco.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') { aEncima = true; sigueArco(); } });
     arco.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse') { aEncima = false; sigueArco(); } });
     arco.addEventListener('visto', function () { aVisible = true; elegir(0); sigueArco(); });
@@ -253,80 +226,97 @@
     elegir(0);
   }
 
-  /* ---------- Opiniones: la cara elegida trae su cita al centro ---------- */
+  /* ---------- Opiniones: caras con su nombre; flechas y contador ---------- */
   var conste = $('[data-conste]');
   if (conste) {
-    var caras = $$('[data-cara]', conste), citas = $$('.cita', conste), oActiva = 0, oReloj = null, oVisible = false;
+    var caras = $$('[data-cara]', conste), citas = $$('.cita', conste), oN = $('[data-op-n]', conste), oActiva = 0, oReloj = null, oVisible = false, NC = caras.length;
     var ponerCita = function (i, enfocar) {
-      oActiva = i;
-      caras.forEach(function (c, k) { c.classList.toggle('es-activa', k === i); c.setAttribute('aria-selected', k === i ? 'true' : 'false'); c.setAttribute('tabindex', k === i ? '0' : '-1'); });
-      citas.forEach(function (c, k) { c.classList.toggle('es-activa', k === i); if (k === i) c.removeAttribute('aria-hidden'); else c.setAttribute('aria-hidden', 'true'); });
-      if (enfocar) caras[i].focus();
+      oActiva = (i + NC) % NC;
+      caras.forEach(function (c, k) { c.classList.toggle('es-activa', k === oActiva); c.setAttribute('aria-selected', k === oActiva ? 'true' : 'false'); c.setAttribute('tabindex', k === oActiva ? '0' : '-1'); });
+      citas.forEach(function (c, k) { c.classList.toggle('es-activa', k === oActiva); if (k === oActiva) c.removeAttribute('aria-hidden'); else c.setAttribute('aria-hidden', 'true'); });
+      if (oN) oN.textContent = oActiva + 1;
+      if (enfocar) caras[oActiva].focus();
     };
     var sigueCita = function () {
       clearTimeout(oReloj);
       if (quieto || !oVisible || conste.matches(':hover')) return;
-      oReloj = setTimeout(function () { ponerCita((oActiva + 1) % caras.length); sigueCita(); }, 6500);
+      oReloj = setTimeout(function () { ponerCita(oActiva + 1); sigueCita(); }, 7000);
     };
     caras.forEach(function (c, i) {
       c.addEventListener('click', function () { ponerCita(i); sigueCita(); });
       c.addEventListener('keydown', function (e) {
-        if (e.key === 'ArrowRight') { e.preventDefault(); ponerCita((oActiva + 1) % caras.length, true); }
-        if (e.key === 'ArrowLeft') { e.preventDefault(); ponerCita((oActiva + caras.length - 1) % caras.length, true); }
+        if (e.key === 'ArrowRight') { e.preventDefault(); ponerCita(oActiva + 1, true); }
+        if (e.key === 'ArrowLeft') { e.preventDefault(); ponerCita(oActiva - 1, true); }
       });
     });
+    var oPrev = $('[data-op-prev]', conste), oNext = $('[data-op-next]', conste);
+    if (oPrev) oPrev.addEventListener('click', function () { ponerCita(oActiva - 1); sigueCita(); });
+    if (oNext) oNext.addEventListener('click', function () { ponerCita(oActiva + 1); sigueCita(); });
+    var ox0 = null, oy0 = 0;
+    conste.addEventListener('touchstart', function (e) { ox0 = e.touches[0].clientX; oy0 = e.touches[0].clientY; }, { passive: true });
+    conste.addEventListener('touchend', function (e) {
+      if (ox0 === null) return;
+      var dx = e.changedTouches[0].clientX - ox0, dy = e.changedTouches[0].clientY - oy0; ox0 = null;
+      if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) { ponerCita(oActiva + (dx < 0 ? 1 : -1)); sigueCita(); }
+    }, { passive: true });
     conste.addEventListener('pointerleave', sigueCita);
     aLaVista(conste, function (v) { oVisible = v; sigueCita(); });
   }
 
-  /* ---------- Preguntas frecuentes: el mazo ---------- */
-  var mazo = $('[data-mazo]');
-  if (mazo) {
-    var cartas = $$('.carta', mazo), indice = $$('[data-ir]'), orden = cartas.map(function (c, i) { return i; });
-    var bGirar = $('[data-girar]', mazo), bSig = $('[data-siguiente]', mazo), ocupado = false;
-    var colocar = function () {
-      orden.forEach(function (ci, pos) {
-        var c = cartas[ci];
-        c.setAttribute('data-pos', pos);
-        if (pos === 0) c.removeAttribute('aria-hidden'); else { c.setAttribute('aria-hidden', 'true'); c.classList.remove('girada'); }
+  /* ---------- Preguntas frecuentes: la tarjeta abre su respuesta, centrada, desde donde está ---------- */
+  var dudas = $('[data-dudas]');
+  if (dudas) {
+    var bDudas = $$('[data-duda]', dudas), resp = $('[data-respuesta]', dudas), rIn = $('.respuesta__in', resp);
+    var rN = $('[data-resp-n]', resp), rT = $('[data-resp-t]', resp), rP = $('[data-resp-p]', resp), rCerrar = $('[data-cerrar]', resp);
+    var dActiva = -1, dCierre = null, ND = bDudas.length;
+    var esMovil = function () { return window.matchMedia('(max-width: 599px)').matches; };
+    var llenar = function (k) {
+      var b = bDudas[k];
+      rN.textContent = $('.duda__n', b).textContent;
+      rT.textContent = $('.duda__q', b).textContent;
+      rP.textContent = b.parentNode.querySelector('.duda__r').textContent;
+      bDudas.forEach(function (x, i) { x.setAttribute('aria-expanded', i === k ? 'true' : 'false'); });
+    };
+    var abrirDuda = function (k) {
+      clearTimeout(dCierre);
+      var b = bDudas[k], cr = dudas.getBoundingClientRect(), br = b.getBoundingClientRect();
+      dActiva = k; llenar(k);
+      if (esMovil()) { rIn.style.setProperty('--ox', '50%'); rIn.style.setProperty('--oy', '50%'); html.style.overflow = 'hidden'; }
+      else { rIn.style.setProperty('--ox', (br.left - cr.left + br.width / 2) + 'px'); rIn.style.setProperty('--oy', (br.top - cr.top + br.height / 2) + 'px'); }
+      resp.classList.remove('cierra'); resp.hidden = false; void resp.offsetWidth; resp.classList.add('abre');
+      dudas.classList.add('con-respuesta');
+      rCerrar.focus({ preventScroll: true });
+    };
+    var cerrarDuda = function () {
+      if (resp.hidden) return;
+      var k = dActiva; dActiva = -1;
+      bDudas.forEach(function (x) { x.setAttribute('aria-expanded', 'false'); });
+      dudas.classList.remove('con-respuesta');
+      html.style.overflow = '';
+      resp.classList.remove('abre'); resp.classList.add('cierra');
+      dCierre = setTimeout(function () { resp.hidden = true; resp.classList.remove('cierra'); }, quieto ? 0 : 340);
+      if (k > -1) bDudas[k].focus({ preventScroll: true });
+    };
+    var cambiar = function (paso) {
+      var k = (dActiva + paso + ND) % ND; dActiva = k; llenar(k);
+      if (!quieto && rIn.animate) [rN, rT, rP].forEach(function (el, i) {
+        el.animate([{ opacity: 0, transform: 'translateX(' + (paso * 28) + 'px)' }, { opacity: 1, transform: 'none' }], { duration: 520, delay: i * 50, easing: 'cubic-bezier(.16,1,.3,1)', fill: 'backwards' });
       });
-      var arriba = orden[0];
-      indice.forEach(function (b, k) { b.setAttribute('aria-selected', k === arriba ? 'true' : 'false'); b.setAttribute('tabindex', k === arriba ? '0' : '-1'); });
-      textoGirar();
     };
-    var textoGirar = function () {
-      var g = cartas[orden[0]].classList.contains('girada');
-      $$('.boton__cara span', bGirar).forEach(function (s) { s.textContent = g ? 'Ver pregunta' : 'Ver respuesta'; });
-    };
-    var girar = function () { cartas[orden[0]].classList.toggle('girada'); textoGirar(); };
-    var siguiente = function () {
-      if (ocupado) return;
-      var c = cartas[orden[0]];
-      if (quieto) { orden.push(orden.shift()); colocar(); return; }
-      ocupado = true;
-      c.classList.add('sale');
-      setTimeout(function () {
-        c.classList.remove('sale', 'girada');
-        orden.push(orden.shift());
-        colocar(); ocupado = false;
-      }, 620);
-    };
-    var irA = function (k) { if (orden[0] === k) return; orden = orden.filter(function (x) { return x !== k; }); orden.unshift(k); colocar(); };
-    cartas.forEach(function (c) { $('.carta__cara--frente', c).addEventListener('click', function () { if (c.getAttribute('data-pos') === '0') girar(); }); });
-    bGirar.addEventListener('click', girar);
-    bSig.addEventListener('click', siguiente);
-    indice.forEach(function (b, k) {
-      b.addEventListener('click', function () { irA(k); });
-      b.addEventListener('keydown', function (e) {
-        if (e.key === 'ArrowDown') { e.preventDefault(); irA((k + 1) % indice.length); indice[(k + 1) % indice.length].focus(); }
-        if (e.key === 'ArrowUp') { e.preventDefault(); irA((k + indice.length - 1) % indice.length); indice[(k + indice.length - 1) % indice.length].focus(); }
-      });
+    bDudas.forEach(function (b, k) { b.addEventListener('click', function () { if (dActiva === k) cerrarDuda(); else abrirDuda(k); }); });
+    rCerrar.addEventListener('click', cerrarDuda);
+    $('[data-resp-prev]', resp).addEventListener('click', function () { cambiar(-1); });
+    $('[data-resp-next]', resp).addEventListener('click', function () { cambiar(1); });
+    $('a', resp).addEventListener('click', cerrarDuda);
+    resp.addEventListener('click', function (e) { if (e.target === resp) cerrarDuda(); });
+    d.addEventListener('keydown', function (e) {
+      if (resp.hidden) return;
+      if (e.key === 'Escape') cerrarDuda();
+      else if (e.key === 'ArrowRight' && resp.contains(d.activeElement)) cambiar(1);
+      else if (e.key === 'ArrowLeft' && resp.contains(d.activeElement)) cambiar(-1);
     });
-    // Deslizar la tarjeta con el dedo pasa a la siguiente
-    var x0 = null;
-    mazo.addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; }, { passive: true });
-    mazo.addEventListener('touchend', function (e) { if (x0 === null) return; var dx = e.changedTouches[0].clientX - x0; x0 = null; if (Math.abs(dx) > 60) siguiente(); }, { passive: true });
-    colocar();
+    // Si el navegador encuentra el texto de una respuesta (Ctrl+F), se abre esa tarjeta
+    $$('.duda__r', dudas).forEach(function (r, k) { r.addEventListener('beforematch', function () { setTimeout(function () { r.hidden = 'until-found'; abrirDuda(k); }, 0); }); });
   }
 
   /* ---------- Zonas: los puntos del radar, en su posición real desde la sede ---------- */
