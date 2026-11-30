@@ -16,10 +16,10 @@
 <link rel="preload" href="assets/fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/fraunces-italic.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/global.css?v=9.1">
-<link rel="stylesheet" href="assets/css/home.css?v=9.1">
-<link rel="stylesheet" href="assets/css/secciones.css?v=9.1">
-<link rel="stylesheet" href="assets/css/paginas.css?v=9.1">
+<link rel="stylesheet" href="assets/css/global.css?v=10.6">
+<link rel="stylesheet" href="assets/css/home.css?v=10.6">
+<link rel="stylesheet" href="assets/css/secciones.css?v=10.6">
+<link rel="stylesheet" href="assets/css/paginas.css?v=10.6">
 <script>
   document.documentElement.classList.add('js');
   if (/[?&]ss\b/.test(location.search)) document.documentElement.classList.add('ss');
@@ -80,44 +80,43 @@
       <img class="marca__logo" src="assets/img/logo-120.webp" width="52" height="52" alt="Reggae School Madrid" decoding="async">
     </a>
 
-    <!-- Los apartados con páginas debajo (Cursos, La escuela) no llevan enlace: abren su desplegable -->
+    <!-- v10.5 (27-11-2026): sin fotos en los desplegables. «La escuela» lleva a su página y su flecha abre los
+         apartados; en Cursos, «Instrumento y canto», «Producción y mezcla» y «Grupal» también son enlaces. -->
     <nav class="nav nav--paginas" aria-label="Principal">
       <ul class="nav__lista">
         <li class="nav__item" data-desplegable>
           <button class="nav__padre" type="button" aria-expanded="false" aria-controls="sub-cursos">Cursos <svg class="nav__flecha" viewBox="0 0 10 10" width="10" height="10" aria-hidden="true"><path d="M1.5 3.5 5 7l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button>
           <div class="nav__sub nav__sub--cursos" id="sub-cursos">
-            <div class="nav__grupo">
-              <span class="nav__foto"><img data-src="assets/img/menu-instrumento-400.webp" width="400" height="250" alt=""></span>
-              <p class="nav__grupo-t">Instrumento y canto</p>
-              <ul>
-                <li><a href="instrumento-y-canto.html#guitarra" data-pronto="Esta página la veréis en las próximas semanas.">Guitarra Reggae</a></li>
-                <li><a href="instrumento-y-canto.html#bajo" data-pronto="Esta página la veréis en las próximas semanas.">Bajo Reggae</a></li>
-                <li><a href="instrumento-y-canto.html#bateria" data-pronto="Esta página la veréis en las próximas semanas.">Batería Reggae</a></li>
-                <li><a href="instrumento-y-canto.html#teclado" data-pronto="Esta página la veréis en las próximas semanas.">Teclado y Órgano</a></li>
-                <li><a href="instrumento-y-canto.html#saxo" data-pronto="Esta página la veréis en las próximas semanas.">Saxofón Alto / Tenor</a></li>
-                <li><a href="instrumento-y-canto.html#canto" data-pronto="Esta página la veréis en las próximas semanas.">Canto y Composición</a></li>
+            <div class="nav__grupo nav__grupo--ancho">
+              <a class="nav__grupo-t" href="instrumento-y-canto.html">Instrumento y canto <svg class="nav__ir" viewBox="0 0 20 20" width="14" height="14" aria-hidden="true"><path d="M4 10h11M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+              <ul class="nav__dos">
+                <li><a href="instrumento-y-canto.html#guitarra">Guitarra Reggae</a></li>
+                <li><a href="instrumento-y-canto.html#bajo">Bajo Reggae</a></li>
+                <li><a href="instrumento-y-canto.html#bateria">Batería Reggae</a></li>
+                <li><a href="instrumento-y-canto.html#teclado">Teclado y Órgano</a></li>
+                <li><a href="instrumento-y-canto.html#saxo">Saxofón Alto / Tenor</a></li>
+                <li><a href="instrumento-y-canto.html#canto">Canto y Composición</a></li>
               </ul>
             </div>
-            <div class="nav__grupo">
-              <span class="nav__foto"><img data-src="assets/img/menu-produccion-400.webp" width="400" height="250" alt=""></span>
-              <a class="nav__grupo-t nav__grupo-t--enlace" href="produccion-y-mezcla.html" data-pronto="Esta página la veréis en las próximas semanas.">Producción y mezcla</a>
-              <p class="nav__grupo-d">Haz que suene como quieres que suene.</p>
-            </div>
-            <div class="nav__grupo">
-              <span class="nav__foto"><img data-src="assets/img/menu-grupal-400.webp" width="400" height="250" alt=""></span>
-              <p class="nav__grupo-t">Grupal</p>
-              <ul>
-                <li><a href="grupal.html#combo-rsm" data-pronto="Esta página la veréis en las próximas semanas.">Combo RSM</a></li>
-                <li><a href="grupal.html#armonia-online" data-pronto="Esta página la veréis en las próximas semanas.">Curso de Armonía Online</a></li>
-              </ul>
+            <div class="nav__col">
+              <div class="nav__grupo">
+                <a class="nav__grupo-t" href="produccion-y-mezcla.html">Producción y mezcla <svg class="nav__ir" viewBox="0 0 20 20" width="14" height="14" aria-hidden="true"><path d="M4 10h11M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+                <p class="nav__grupo-d">Haz que suene como quieres que suene.</p>
+              </div>
+              <div class="nav__grupo">
+                <a class="nav__grupo-t" href="grupal.html">Grupal <svg class="nav__ir" viewBox="0 0 20 20" width="14" height="14" aria-hidden="true"><path d="M4 10h11M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+                <ul>
+                  <li><a href="grupal.html#combo-rsm">Combo RSM</a></li>
+                  <li><a href="grupal.html#armonia-online">Curso de Armonía Online</a></li>
+                </ul>
+              </div>
             </div>
           </div>
         </li>
         <li><a class="nav__enlace" href="talleres-y-eventos.html" data-pronto="Esta página la veréis en las próximas semanas.">Talleres y eventos</a></li>
-        <li class="nav__item" data-desplegable>
-          <button class="nav__padre" type="button" aria-expanded="false" aria-controls="sub-escuela">La escuela <svg class="nav__flecha" viewBox="0 0 10 10" width="10" height="10" aria-hidden="true"><path d="M1.5 3.5 5 7l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button>
+        <li class="nav__item nav__item--doble" data-desplegable>
+          <a class="nav__padre nav__padre--enlace" href="la-escuela.html" data-pronto="Esta página la veréis en las próximas semanas.">La escuela</a><button class="nav__abre" type="button" aria-expanded="false" aria-controls="sub-escuela" aria-label="Apartados de La escuela"><svg class="nav__flecha" viewBox="0 0 10 10" width="10" height="10" aria-hidden="true"><path d="M1.5 3.5 5 7l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button>
           <div class="nav__sub nav__sub--escuela" id="sub-escuela">
-            <span class="nav__foto"><img data-src="assets/img/menu-escuela-400.webp" width="400" height="250" alt=""></span>
             <ul>
               <li><a href="la-escuela.html#equipo-docente" data-pronto="Esta página la veréis en las próximas semanas.">Equipo docente</a></li>
               <li><a href="la-escuela.html#instalaciones-y-estudios" data-pronto="Esta página la veréis en las próximas semanas.">Instalaciones y estudios</a></li>
@@ -148,28 +147,31 @@
         <details class="menu__grupo">
           <summary class="menu__fila">Cursos <svg class="menu__ico menu__ico--abre" viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M5 7.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
           <ul class="menu__sub menu__sub--dos">
-          <li><a href="instrumento-y-canto.html#guitarra" data-menu-enlace data-pronto="Esta página la veréis en las próximas semanas.">Guitarra</a></li>
-          <li><a href="instrumento-y-canto.html#bajo" data-menu-enlace data-pronto="Esta página la veréis en las próximas semanas.">Bajo</a></li>
-          <li><a href="instrumento-y-canto.html#bateria" data-menu-enlace data-pronto="Esta página la veréis en las próximas semanas.">Batería</a></li>
-          <li><a href="instrumento-y-canto.html#teclado" data-menu-enlace data-pronto="Esta página la veréis en las próximas semanas.">Teclado y Órgano</a></li>
-          <li><a href="instrumento-y-canto.html#saxo" data-menu-enlace data-pronto="Esta página la veréis en las próximas semanas.">Saxofón Alto / Tenor</a></li>
-          <li><a href="instrumento-y-canto.html#canto" data-menu-enlace data-pronto="Esta página la veréis en las próximas semanas.">Canto y Composición</a></li>
-          <li><a href="produccion-y-mezcla.html" data-menu-enlace data-pronto="Esta página la veréis en las próximas semanas.">Producción y Mezcla</a></li>
-          <li><a href="grupal.html#combo-rsm" data-menu-enlace data-pronto="Esta página la veréis en las próximas semanas.">Combo RSM</a></li>
-          <li><a href="grupal.html#armonia-online" data-menu-enlace data-pronto="Esta página la veréis en las próximas semanas.">Armonía Online</a></li>
+          <li class="menu__sub-t"><a href="instrumento-y-canto.html" data-menu-enlace>Instrumento y canto</a></li>
+          <li><a href="instrumento-y-canto.html#guitarra" data-menu-enlace>Guitarra</a></li>
+          <li><a href="instrumento-y-canto.html#bajo" data-menu-enlace>Bajo</a></li>
+          <li><a href="instrumento-y-canto.html#bateria" data-menu-enlace>Batería</a></li>
+          <li><a href="instrumento-y-canto.html#teclado" data-menu-enlace>Teclado y Órgano</a></li>
+          <li><a href="instrumento-y-canto.html#saxo" data-menu-enlace>Saxofón Alto / Tenor</a></li>
+          <li><a href="instrumento-y-canto.html#canto" data-menu-enlace>Canto y Composición</a></li>
+          <li class="menu__sub-t"><a href="produccion-y-mezcla.html" data-menu-enlace>Producción y mezcla</a></li>
+          <li class="menu__sub-t"><a href="grupal.html" data-menu-enlace>Grupal</a></li>
+          <li><a href="grupal.html#combo-rsm" data-menu-enlace>Combo RSM</a></li>
+          <li><a href="grupal.html#armonia-online" data-menu-enlace>Armonía Online</a></li>
           </ul>
         </details>
       </li>
       <li style="--i:2"><a class="menu__fila" href="talleres-y-eventos.html" data-menu-enlace data-pronto="Esta página la veréis en las próximas semanas.">Talleres y eventos <svg class="menu__ico" viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M4 10h11M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
       <li style="--i:3">
-        <details class="menu__grupo">
-          <summary class="menu__fila">La escuela <svg class="menu__ico menu__ico--abre" viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M5 7.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
-          <ul class="menu__sub">
-            <li><a href="la-escuela.html#equipo-docente" data-menu-enlace data-pronto="Esta página la veréis en las próximas semanas.">Equipo docente</a></li>
-            <li><a href="la-escuela.html#instalaciones-y-estudios" data-menu-enlace data-pronto="Esta página la veréis en las próximas semanas.">Instalaciones y estudios</a></li>
-            <li><a href="la-escuela.html#tarifas-y-matricula" data-menu-enlace data-pronto="Esta página la veréis en las próximas semanas.">Tarifas y matrícula</a></li>
-          </ul>
-        </details>
+        <div class="menu__doble">
+          <a class="menu__fila" href="la-escuela.html" data-menu-enlace data-pronto="Esta página la veréis en las próximas semanas.">La escuela</a>
+          <button class="menu__abre" type="button" aria-expanded="false" aria-controls="m-escuela" aria-label="Apartados de La escuela" data-menu-abre><svg class="menu__ico menu__ico--abre" viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M5 7.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        </div>
+        <ul class="menu__sub" id="m-escuela" hidden>
+          <li><a href="la-escuela.html#equipo-docente" data-menu-enlace data-pronto="Esta página la veréis en las próximas semanas.">Equipo docente</a></li>
+          <li><a href="la-escuela.html#instalaciones-y-estudios" data-menu-enlace data-pronto="Esta página la veréis en las próximas semanas.">Instalaciones y estudios</a></li>
+          <li><a href="la-escuela.html#tarifas-y-matricula" data-menu-enlace data-pronto="Esta página la veréis en las próximas semanas.">Tarifas y matrícula</a></li>
+        </ul>
       </li>
       <li style="--i:4"><a class="menu__fila" href="noticias.html" data-menu-enlace data-pronto="Esta página la veréis en las próximas semanas.">Noticias <svg class="menu__ico" viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M4 10h11M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
       <li style="--i:5"><a class="menu__fila" href="tienda.html" data-menu-enlace data-pronto="Esta página la veréis en las próximas semanas.">Tienda <svg class="menu__ico" viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M4 10h11M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
@@ -294,7 +296,7 @@
       <p class="cabeza__guia" data-revela>
         Cursos online o presenciales <strong>estructurados en módulos temáticos</strong> que
         <strong>se adaptan</strong> perfectamente a tus <strong>horarios y a tu nivel</strong>,
-        para acompañarte hacia el músico que quieres llegar a ser. <a class="enlace" href="instrumento-y-canto.html" data-pronto="Esta página la veréis en las próximas semanas.">Ver todos los cursos</a>
+        para acompañarte hacia el músico que quieres llegar a ser. <a class="enlace" href="instrumento-y-canto.html">Ver todos los cursos</a>
       </p>
     </header>
 
@@ -380,8 +382,8 @@
 
         <div class="curso" id="curso-guitarra" role="tabpanel" aria-labelledby="tab-guitarra" data-curso="guitarra">
           <div class="curso__texto">
-            <p class="curso__canal mono">Canal 01 · <span>Online · Presencial en Madrid</span></p>
             <h3 class="curso__t">Guitarra</h3>
+            <p class="curso__canal mono">Canal 01 · <span>Online · Presencial en Madrid</span></p>
             <ul class="curso__profes" aria-label="Profesor">
               <li><img src="assets/img/prof-javier-280.webp" width="36" height="36" alt="" loading="lazy" decoding="async"> Javier Ochoa</li>
             </ul>
@@ -393,7 +395,7 @@
               efectos</strong> más comunes en reggae: <em>Delay, reverb, phaser, Wah wah</em>.
             </p>
             <a class="enlace curso__probar" href="#reserva" data-reserva data-instrumento="Guitarra">Prueba una clase de guitarra</a>
-            <a class="enlace curso__mas" href="instrumento-y-canto.html#guitarra" data-pronto="Esta página la veréis en las próximas semanas.">Ver el curso</a>
+            <a class="enlace curso__mas" href="instrumento-y-canto.html#guitarra">Ver el curso</a>
           </div>
           <figure class="curso__foto">
             <img src="assets/img/curso-guitarra-600.webp" srcset="assets/img/curso-guitarra-400.webp 400w, assets/img/curso-guitarra-600.webp 600w, assets/img/curso-guitarra-892.webp 892w" sizes="96px" width="600" height="800" alt="Guitarrista tocando una guitarra de caja en directo" loading="lazy" decoding="async">
@@ -402,8 +404,8 @@
 
         <div class="curso" id="curso-bajo" role="tabpanel" aria-labelledby="tab-bajo" data-curso="bajo">
           <div class="curso__texto">
-            <p class="curso__canal mono">Canal 02 · <span>Online · Presencial en Madrid</span></p>
             <h3 class="curso__t">Bajo</h3>
+            <p class="curso__canal mono">Canal 02 · <span>Online · Presencial en Madrid</span></p>
             <ul class="curso__profes" aria-label="Profesor">
               <li><span class="inicial" aria-hidden="true">PC</span> Pablo Cano</li>
             </ul>
@@ -414,7 +416,7 @@
               posibilidades.
             </p>
             <a class="enlace curso__probar" href="#reserva" data-reserva data-instrumento="Bajo">Prueba una clase de bajo</a>
-            <a class="enlace curso__mas" href="instrumento-y-canto.html#bajo" data-pronto="Esta página la veréis en las próximas semanas.">Ver el curso</a>
+            <a class="enlace curso__mas" href="instrumento-y-canto.html#bajo">Ver el curso</a>
           </div>
           <figure class="curso__foto">
             <img src="assets/img/curso-bajo-600.webp" srcset="assets/img/curso-bajo-400.webp 400w, assets/img/curso-bajo-600.webp 600w, assets/img/curso-bajo-900.webp 900w" sizes="96px" width="600" height="800" alt="Bajo eléctrico de cuatro cuerdas" loading="lazy" decoding="async">
@@ -423,8 +425,8 @@
 
         <div class="curso" id="curso-canto" role="tabpanel" aria-labelledby="tab-canto" data-curso="canto">
           <div class="curso__texto">
-            <p class="curso__canal mono">Canal 03 · <span>Online · Presencial en Madrid</span></p>
             <h3 class="curso__t">Canto</h3>
+            <p class="curso__canal mono">Canal 03 · <span>Online · Presencial en Madrid</span></p>
             <ul class="curso__profes" aria-label="Profesor">
               <li><img src="assets/img/prof-javier-280.webp" width="36" height="36" alt="" loading="lazy" decoding="async"> Javier Ochoa</li>
             </ul>
@@ -437,7 +439,7 @@
               recitadas. Aprende a usar el <strong>micrófono</strong> y <strong>efectos</strong> para voz.
             </p>
             <a class="enlace curso__probar" href="#reserva" data-reserva data-instrumento="Canto">Prueba una clase de canto</a>
-            <a class="enlace curso__mas" href="instrumento-y-canto.html#canto" data-pronto="Esta página la veréis en las próximas semanas.">Ver el curso</a>
+            <a class="enlace curso__mas" href="instrumento-y-canto.html#canto">Ver el curso</a>
           </div>
           <figure class="curso__foto">
             <img src="assets/img/curso-canto-600.webp" srcset="assets/img/curso-canto-400.webp 400w, assets/img/curso-canto-600.webp 600w, assets/img/curso-canto-900.webp 900w" sizes="96px" width="600" height="800" alt="Cantante con micrófono y guitarra en un concierto" loading="lazy" decoding="async">
@@ -446,8 +448,8 @@
 
         <div class="curso" id="curso-saxo" role="tabpanel" aria-labelledby="tab-saxo" data-curso="saxo">
           <div class="curso__texto">
-            <p class="curso__canal mono">Canal 04 · <span>Online · Presencial en Madrid y Barcelona</span></p>
             <h3 class="curso__t">Saxo</h3>
+            <p class="curso__canal mono">Canal 04 · <span>Online · Presencial en Madrid y Barcelona</span></p>
             <ul class="curso__profes" aria-label="Profesores">
               <li><img src="assets/img/prof-saxo-280.webp" width="36" height="36" alt="" loading="lazy" decoding="async"> Jorge Rodríguez <span class="mono">Madrid</span></li>
               <li><span class="inicial" aria-hidden="true">PP</span> Pol Prats <span class="mono">Barcelona</span></li>
@@ -459,7 +461,7 @@
               perfecciona tu nivel con este gran profesor y músico <strong>residente en Madrid</strong>.
             </p>
             <a class="enlace curso__probar" href="#reserva" data-reserva data-instrumento="Saxo">Prueba una clase de saxo</a>
-            <a class="enlace curso__mas" href="instrumento-y-canto.html#saxo" data-pronto="Esta página la veréis en las próximas semanas.">Ver el curso</a>
+            <a class="enlace curso__mas" href="instrumento-y-canto.html#saxo">Ver el curso</a>
           </div>
           <figure class="curso__foto">
             <img src="assets/img/curso-saxo-600.webp" srcset="assets/img/curso-saxo-400.webp 400w, assets/img/curso-saxo-600.webp 600w, assets/img/curso-saxo-900.webp 900w" sizes="96px" width="600" height="800" alt="Jorge Rodríguez tocando el saxofón en un escenario con luz roja" loading="lazy" decoding="async">
@@ -468,8 +470,8 @@
 
         <div class="curso" id="curso-teclado" role="tabpanel" aria-labelledby="tab-teclado" data-curso="teclado">
           <div class="curso__texto">
-            <p class="curso__canal mono">Canal 05 · <span>Online · Presencial en Madrid y Barcelona (piano)</span></p>
             <h3 class="curso__t">Teclado</h3>
+            <p class="curso__canal mono">Canal 05 · <span>Online · Presencial en Madrid y Barcelona (piano)</span></p>
             <ul class="curso__profes" aria-label="Profesor">
               <li><img src="assets/img/prof-david-280.webp" width="36" height="36" alt="" loading="lazy" decoding="async"> David Arribas</li>
             </ul>
@@ -482,7 +484,7 @@
               <strong>improvisación</strong>.
             </p>
             <a class="enlace curso__probar" href="#reserva" data-reserva data-instrumento="Teclado">Prueba una clase de teclado</a>
-            <a class="enlace curso__mas" href="instrumento-y-canto.html#teclado" data-pronto="Esta página la veréis en las próximas semanas.">Ver el curso</a>
+            <a class="enlace curso__mas" href="instrumento-y-canto.html#teclado">Ver el curso</a>
           </div>
           <figure class="curso__foto">
             <img src="assets/img/curso-teclado-600.webp" srcset="assets/img/curso-teclado-400.webp 400w, assets/img/curso-teclado-600.webp 600w, assets/img/curso-teclado-900.webp 900w" sizes="96px" width="600" height="800" alt="Teclado de un piano eléctrico con mueble de madera" loading="lazy" decoding="async">
@@ -491,8 +493,8 @@
 
         <div class="curso" id="curso-bateria" role="tabpanel" aria-labelledby="tab-bateria" data-curso="bateria">
           <div class="curso__texto">
-            <p class="curso__canal mono">Canal 06 · <span>Online · Presencial en Madrid</span></p>
             <h3 class="curso__t">Batería</h3>
+            <p class="curso__canal mono">Canal 06 · <span>Online · Presencial en Madrid</span></p>
             <ul class="curso__profes" aria-label="Profesores">
               <li><span class="inicial" aria-hidden="true">MV</span> Miguel Valenciano</li>
               <li><span class="inicial" aria-hidden="true">MM</span> Miguel Moreno</li>
@@ -504,7 +506,7 @@
               <strong>técnica</strong> del instrumento.
             </p>
             <a class="enlace curso__probar" href="#reserva" data-reserva data-instrumento="Batería">Prueba una clase de batería</a>
-            <a class="enlace curso__mas" href="instrumento-y-canto.html#bateria" data-pronto="Esta página la veréis en las próximas semanas.">Ver el curso</a>
+            <a class="enlace curso__mas" href="instrumento-y-canto.html#bateria">Ver el curso</a>
           </div>
           <figure class="curso__foto">
             <img src="assets/img/curso-bateria-600.webp" srcset="assets/img/curso-bateria-400.webp 400w, assets/img/curso-bateria-600.webp 600w" sizes="96px" width="600" height="800" alt="Baterista tocando en el estudio, en blanco y negro" loading="lazy" decoding="async">
@@ -513,8 +515,8 @@
 
         <div class="curso" id="curso-produccion" role="tabpanel" aria-labelledby="tab-produccion" data-curso="produccion">
           <div class="curso__texto">
-            <p class="curso__canal mono">Canal 07 · <span>Online · Presencial en Madrid</span></p>
             <h3 class="curso__t">Producción y mezcla</h3>
+            <p class="curso__canal mono">Canal 07 · <span>Online · Presencial en Madrid</span></p>
             <ul class="curso__profes" aria-label="Profesor">
               <li><img src="assets/img/prof-javier-280.webp" width="36" height="36" alt="" loading="lazy" decoding="async"> Javier Ochoa</li>
             </ul>
@@ -527,7 +529,7 @@
               Ableton, Reason, Reaper y Logic pro</em>.
             </p>
             <a class="enlace curso__probar" href="#reserva" data-reserva data-instrumento="Producción y mezcla">Prueba una clase de producción</a>
-            <a class="enlace curso__mas" href="produccion-y-mezcla.html" data-pronto="Esta página la veréis en las próximas semanas.">Ver el curso</a>
+            <a class="enlace curso__mas" href="produccion-y-mezcla.html">Ver el curso</a>
           </div>
           <figure class="curso__foto">
             <img src="assets/img/curso-produccion-512.webp" srcset="assets/img/curso-produccion-400.webp 400w, assets/img/curso-produccion-512.webp 512w" sizes="96px" width="512" height="683" alt="Productor trabajando en una mesa de mezclas durante un directo" loading="lazy" decoding="async">
@@ -536,8 +538,8 @@
 
         <div class="curso curso--combo" id="curso-combo" role="tabpanel" aria-labelledby="tab-combo" data-curso="combo">
           <div class="curso__texto">
-            <p class="curso__canal mono">Canal 08 · <span>Solo presencial · Centro de Madrid</span></p>
             <h3 class="curso__t">Combo RSM</h3>
+            <p class="curso__canal mono">Canal 08 · <span>Solo presencial · Centro de Madrid</span></p>
             <ul class="curso__profes" aria-label="Profesores">
               <li><img src="assets/img/prof-maga-280.webp" width="36" height="36" alt="" loading="lazy" decoding="async"> Maga Lion</li>
               <li><img src="assets/img/prof-david-280.webp" width="36" height="36" alt="" loading="lazy" decoding="async"> David Arribas</li>
@@ -564,7 +566,7 @@
               </ul>
             </div>
             <a class="enlace curso__probar" href="#reserva" data-reserva data-instrumento="Combo RSM">Quiero entrar en el Combo</a>
-            <a class="enlace curso__mas" href="grupal.html#combo-rsm" data-pronto="Esta página la veréis en las próximas semanas.">Ver el curso</a>
+            <a class="enlace curso__mas" href="grupal.html#combo-rsm">Ver el curso</a>
           </div>
           <figure class="curso__foto">
             <img src="assets/img/cartel-combo-560.webp" srcset="assets/img/cartel-combo-560.webp 560w, assets/img/cartel-combo-900.webp 900w" sizes="96px" width="560" height="579" alt="Cartel del Curso de Combo: impartido por Maga Lion y David Arribas, clase semanal de dos horas, centro de Madrid, backline incluido" loading="lazy" decoding="async">
@@ -593,8 +595,9 @@
 <!-- v9.1 (24-11-2026): cuatro cintas de créditos, más grandes, que pasan solas en sentidos alternos; cada artista
      lleva el nombre del profe que tocó con él, sin su cara (el JS lo saca del «Ha tocado con» de cada profe del
      carrusel, así en WordPress va solo). Se paran con el ratón encima. Sin JS, en captura o con movimiento reducido,
-     la lista quieta. Los tres cabezas, en oro. Con quién tocaron Swan Fyahbwoy e Iseo & Dodosound lo confirma Juan -->
-<section class="artistas seccion fondo-negro" id="con-quien" aria-labelledby="artistas-t" data-creditos>
+     la lista quieta. Los tres cabezas, en oro. v10.1 (25-11): fondo verde y por orden alfabético (lo ordena también
+     el JS, así en WordPress da igual en qué orden se escriban), de la A a la Z de la primera cinta a la cuarta. Con quién tocaron Swan Fyahbwoy e Iseo & Dodosound lo confirma Juan -->
+<section class="artistas seccion fondo-verde" id="con-quien" aria-labelledby="artistas-t" data-creditos>
   <div class="envoltura">
     <header class="cabeza cabeza--doble">
       <h2 class="t-seccion" id="artistas-t" data-revela>Artistas con los que <em>hemos tocado</em></h2>
@@ -603,32 +606,85 @@
   </div>
   <div class="creditos" data-revela>
     <ul class="creditos__lista" aria-label="Artistas y bandas con los que han tocado">
-      <li class="credito credito--top"><span class="credito__artista">Ky-Mani Marley</span></li>
-      <li class="credito credito--top"><span class="credito__artista">Ska-P</span></li>
-      <li class="credito credito--top"><span class="credito__artista">Morodo</span></li>
+      <li class="credito"><span class="credito__artista">Al Campbell</span></li>
+      <li class="credito"><span class="credito__artista">Alamedadosoulna</span></li>
+      <li class="credito"><span class="credito__artista">Alpheus</span></li>
       <li class="credito"><span class="credito__artista">Brian Travers (UB40)</span></li>
+      <li class="credito"><span class="credito__artista">Chalart 58</span></li>
       <li class="credito"><span class="credito__artista">Clinton Fearon</span></li>
+      <li class="credito"><span class="credito__artista">Downtown Beat</span></li>
+      <li class="credito"><span class="credito__artista">Echo Chamber Roots Hi-Fi</span></li>
+      <li class="credito"><span class="credito__artista">Emeterians</span></li>
+      <li class="credito"><span class="credito__artista">Freedonia</span></li>
+      <li class="credito"><span class="credito__artista">Hermano L</span></li>
+      <li class="credito"><span class="credito__artista">Iseo &amp; Dodosound</span></li>
+      <li class="credito"><span class="credito__artista">J.P. Bimeni &amp; The Black Belts</span></li>
+      <li class="credito credito--top"><span class="credito__artista">Ky-Mani Marley</span></li>
       <li class="credito"><span class="credito__artista">Luciano</span></li>
       <li class="credito"><span class="credito__artista">Macaco</span></li>
-      <li class="credito"><span class="credito__artista">Swan Fyahbwoy</span></li>
-      <li class="credito"><span class="credito__artista">Iseo &amp; Dodosound</span></li>
-      <li class="credito"><span class="credito__artista">Xoel López</span></li>
-      <li class="credito"><span class="credito__artista">Al Campbell</span></li>
-      <li class="credito"><span class="credito__artista">Michael Prophet</span></li>
-      <li class="credito"><span class="credito__artista">Hermano L</span></li>
       <li class="credito"><span class="credito__artista">Mellow Mood</span></li>
-      <li class="credito"><span class="credito__artista">Freedonia</span></li>
-      <li class="credito"><span class="credito__artista">Chalart 58</span></li>
-      <li class="credito"><span class="credito__artista">Alpheus</span></li>
-      <li class="credito"><span class="credito__artista">Emeterians</span></li>
-      <li class="credito"><span class="credito__artista">J.P. Bimeni &amp; The Black Belts</span></li>
-      <li class="credito"><span class="credito__artista">The Rootskank</span></li>
-      <li class="credito"><span class="credito__artista">Downtown Beat</span></li>
+      <li class="credito"><span class="credito__artista">Michael Prophet</span></li>
+      <li class="credito credito--top"><span class="credito__artista">Morodo</span></li>
       <li class="credito"><span class="credito__artista">Shirley Davis &amp; the Silverbacks</span></li>
+      <li class="credito credito--top"><span class="credito__artista">Ska-P</span></li>
       <li class="credito"><span class="credito__artista">Skalone</span></li>
-      <li class="credito"><span class="credito__artista">Echo Chamber Roots Hi-Fi</span></li>
-      <li class="credito"><span class="credito__artista">Alamedadosoulna</span></li>
+      <li class="credito"><span class="credito__artista">Swan Fyahbwoy</span></li>
+      <li class="credito"><span class="credito__artista">The Rootskank</span></li>
+      <li class="credito"><span class="credito__artista">Xoel López</span></li>
     </ul>
+  </div>
+</section>
+
+<!-- ============================ VERMUT REGGAE JAM ============================ -->
+<!-- v10 (25-11-2026): el dueño quiere darle más peso a las jams. Les representa y les diferencia: se junta toda la
+     escuela en directo en Madrid, y es una buena puerta para quien se interesa por la escuela. Texto de la escuela
+     (25-11), con dos erratas corregidas (ver correcciones.md). La jam sale de la agenda de abajo para no repetirla. -->
+<section class="jam seccion fondo-negro" id="jam-sessions" aria-labelledby="jam-t">
+  <div class="envoltura jam__int">
+    <div class="jam__cabeza">
+      <h2 class="t-seccion jam__t" id="jam-t" data-revela>Vermut Reggae <span class="eco" data-eco><em>Jam</em><span class="eco__rep" aria-hidden="true">Jam</span><span class="eco__rep" aria-hidden="true">Jam</span></span></h2>
+      <p class="jam__lede" data-revela style="--i:1">Es un evento de música en directo con los alumnos de la escuela, los profesores como banda base y los músicos de la escena que quieran acudir.</p>
+    </div>
+    <figure class="jam__foto" data-revela>
+      <img src="assets/img/agenda-jams-720.webp" srcset="assets/img/agenda-jams-480.webp 480w, assets/img/agenda-jams-720.webp 720w" sizes="(min-width: 1000px) 40vw, 92vw" width="720" height="900" alt="La banda de la escuela tocando en Madreams Music, con el público delante" loading="lazy" decoding="async">
+    </figure>
+    <div class="jam__resto">
+      <dl class="jam__datos" data-revela style="--i:2">
+        <div><dt>Dónde</dt><dd>Madreams, en pleno corazón de Carabanchel</dd></div>
+        <div><dt>Cuándo</dt><dd>Cada dos meses, en domingo, a la hora del aperitivo</dd></div>
+        <div><dt>Quién toca</dt><dd>Los alumnos, los profes como banda base y los músicos de la escena que se sumen</dd></div>
+      </dl>
+      <p class="jam__p" data-revela style="--i:3">Es un momento muy valioso para que los alumnos puedan conocerse, subirse al escenario y evolucionar en su formación artística y profesional. Al tener la banda base de profesores con músicos que se quieran sumar, se genera un espacio seguro: generar una experiencia positiva para el alumno es fundamental para ganar confianza sobre el escenario.</p>
+      <p class="jam__fecha" data-revela style="--i:4"><span class="jam__punto" aria-hidden="true"></span><span>Última</span> Vermut Reggae Jam, domingo 25 de octubre, en Madreams Music.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ RSM PRODUCTIONS ============================ -->
+<!-- v10 (25-11-2026): del escenario al estudio. Texto de la escuela (25-11); el «aquí» del catálogo lleva, de momento,
+     a las producciones de la página de Producción y mezcla (falta el enlace del catálogo: lo confirma Juan).
+     v10.1: el orden de lectura era lioso (título a la izquierda, texto arriba a la derecha y otro debajo). Ahora todo
+     el texto a la izquierda, de arriba abajo, y las producciones a la derecha.
+     v10.3: los dos vídeos apilados doblaban en alto al texto: ahora un vídeo cada vez con su lista de pistas
+     (main.js, [data-medios]), y las dos columnas quedan igual de altas. -->
+<section class="prodh seccion fondo-negro" id="rsm-productions" aria-labelledby="prodh-t">
+  <div class="envoltura prodh__int">
+    <div class="prodh__texto">
+      <h2 class="t-seccion prodh__t" id="prodh-t" data-revela>RSM <em>Productions</em></h2>
+      <p class="prodh__lede" data-revela style="--i:1">Además de preparar las canciones para presentarlas sobre un escenario, en la escuela damos importancia al contexto estudio. Muchos de nuestros profesores cuentan con un estudio profesional donde desarrollan las clases.</p>
+      <p class="prodh__p" data-revela style="--i:2">Por ello, impartimos la composición como asignatura transversal en todos los instrumentos, la composición lírica en voz, y preparamos al alumno o alumna para la situación de poder grabar en un estudio, produciendo una composición propia. Se acompaña en todos los procesos de producción para sacar un single.</p>
+      <p data-revela style="--i:3"><a class="enlace" href="produccion-y-mezcla.html#producciones">Escucha nuestro catálogo de producciones de alumnos</a></p>
+    </div>
+    <div class="prodh__player" data-medios data-revela style="--i:1">
+      <div class="cu-media__marco">
+        <div class="cu-media__item" data-medio="0"><div class="video"><button class="video__btn" type="button" data-video="Q55itMVZBt4" aria-label="Reproducir el vídeo Música, de Irie Cruz"><img src="assets/img/video-irie-cruz-960.webp" srcset="assets/img/video-irie-cruz-480.webp 480w, assets/img/video-irie-cruz-960.webp 960w" sizes="(min-width: 900px) 46vw, 92vw" width="960" height="540" alt="" loading="lazy" decoding="async"><span class="video__play" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span></button></div></div>
+        <div class="cu-media__item" data-medio="1"><div class="video"><button class="video__btn" type="button" data-video="mZm4YYsOJ8g" aria-label="Reproducir el vídeo Danger, de Nico Gardenie"><img src="assets/img/video-nico-gardenie-960.webp" srcset="assets/img/video-nico-gardenie-480.webp 480w, assets/img/video-nico-gardenie-960.webp 960w" sizes="(min-width: 900px) 46vw, 92vw" width="960" height="540" alt="" loading="lazy" decoding="async"><span class="video__play" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span></button></div></div>
+      </div>
+      <div class="prodh__pistas" role="group" aria-label="Producciones de alumnos">
+        <button class="prodh__pista" type="button" aria-pressed="true" data-medio-b="0"><span class="prodh__n">01</span><span class="prodh__nombre"><strong>Música</strong> Irie Cruz</span><span class="cu-eq" aria-hidden="true"><i></i><i></i><i></i></span></button>
+        <button class="prodh__pista" type="button" aria-pressed="false" data-medio-b="1"><span class="prodh__n">02</span><span class="prodh__nombre"><strong>Danger</strong> Nico Gardenie [RSM Productions] 2025</span><span class="cu-eq" aria-hidden="true"><i></i><i></i><i></i></span></button>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -760,7 +816,6 @@
           <h3 class="flow__nombre">Javier Ochoa</h3>
           <p class="flow__clases">Guitarra, canto y producción. Fundador y director</p>
           <p class="flow__con"><strong>Ha tocado con</strong> The Rootskank (Nytto Dread, Payoh SoulRebel), Blueskank, Hotdrop y el sound system Echo Chamber Roots Hi-Fi. Produce en el sello Estudios Estrella.</p>
-          <a class="enlace flow__probar" href="#reserva" data-reserva>Prueba una clase con Javier</a>
         </div>
       </li>
       <li class="flow__carta" data-flow-carta>
@@ -769,7 +824,6 @@
           <h3 class="flow__nombre">Maga Lion</h3>
           <p class="flow__clases">Combo RSM</p>
           <p class="flow__con"><strong>Ha tocado con</strong> Ky-Mani Marley, Brian Travers (UB40), Clinton Fearon, Luciano, Mellow Mood, Macaco, Morodo y Chalart 58. Fundador de Emeterians.</p>
-          <a class="enlace flow__probar" href="#reserva" data-reserva>Prueba una clase con Maga</a>
         </div>
       </li>
       <li class="flow__carta" data-flow-carta>
@@ -778,7 +832,6 @@
           <h3 class="flow__nombre">Jorge Rodríguez</h3>
           <p class="flow__clases">Saxo</p>
           <p class="flow__con"><strong>Ha tocado con</strong> Ska-P (grabó sus dos últimos discos), Xoel López, Freedonia, Michael Prophet y Alpheus. Fundador de Skalone.</p>
-          <a class="enlace flow__probar" href="#reserva" data-reserva>Prueba una clase con Jorge</a>
         </div>
       </li>
       <li class="flow__carta" data-flow-carta>
@@ -787,7 +840,6 @@
           <h3 class="flow__nombre">Pablo Cano</h3>
           <p class="flow__clases">Bajo</p>
           <p class="flow__con"><strong>Ha tocado con</strong> J.P. Bimeni &amp; The Black Belts, donde es director musical, Shirley Davis and the Silverbacks, Emeterians y Alamedadosoulna.</p>
-          <a class="enlace flow__probar" href="#reserva" data-reserva>Prueba una clase con Pablo</a>
         </div>
       </li>
       <li class="flow__carta" data-flow-carta>
@@ -796,7 +848,6 @@
           <h3 class="flow__nombre">David Arribas</h3>
           <p class="flow__clases">Teclado y Combo RSM</p>
           <p class="flow__con"><strong>Ha tocado con</strong> Hotdrop, Blueskank y Rootskank. Desde 2012 lleva Downtown Beat, con Emeterians, Payoh SoulRebel y Natty Nature.</p>
-          <a class="enlace flow__probar" href="#reserva" data-reserva>Prueba una clase con David</a>
         </div>
       </li>
       <li class="flow__carta" data-flow-carta>
@@ -805,7 +856,6 @@
           <h3 class="flow__nombre">Miguel Valenciano</h3>
           <p class="flow__clases">Batería</p>
           <p class="flow__con"><strong>Ha tocado con</strong> The Rootskank (Nytto Dread, Al Campbell, Hermano L, Michael Prophet), Blueskank y RioMente. Produce en Kovan Music Studio.</p>
-          <a class="enlace flow__probar" href="#reserva" data-reserva>Prueba una clase con Miguel</a>
         </div>
       </li>
       <li class="flow__carta" data-flow-carta>
@@ -814,7 +864,6 @@
           <h3 class="flow__nombre">Miguel Moreno</h3>
           <p class="flow__clases">Batería</p>
           <p class="flow__con"><strong>Ha tocado con</strong> Blueskank, Los Ministers del Ronsteady, Begoña Bangmatu y Hammond York.</p>
-          <a class="enlace flow__probar" href="#reserva" data-reserva>Prueba una clase con Miguel</a>
         </div>
       </li>
     </ul>
@@ -876,7 +925,6 @@
     </ul>
   </div>
   <div class="envoltura voces__mando">
-    <div class="voces__caras" data-voces-caras></div>
     <div class="voces__flechas">
       <button class="voces__flecha" type="button" data-voces-paso="-1" aria-label="Opinión anterior"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M14.5 5.5L8 12l6.5 6.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
       <button class="voces__flecha" type="button" data-voces-paso="1" aria-label="Opinión siguiente"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M9.5 5.5L16 12l-6.5 6.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
@@ -1034,24 +1082,15 @@
 
 <!-- ============================ JAMS, TALLERES Y NOTICIAS · DOS COLUMNAS ============================ -->
 <!-- 20-11-2026: lo de la comunidad, compacto y en paralelo. Copy de la agenda: provisional, nuestro. Fechas: solo las reales -->
-<section class="comunidad seccion fondo-negro" aria-label="Jams, talleres y noticias">
+<section class="comunidad seccion fondo-negro" aria-label="Talleres, clases grupales y noticias">
   <div class="envoltura comunidad__int">
     <div class="agenda" id="agenda" aria-labelledby="agenda-t">
       <header class="comunidad__cabeza">
         <h2 class="t-seccion" id="agenda-t" data-revela>Toca con <em>más gente</em></h2>
-        <p class="cabeza__guia" data-revela>Además de tu clase, la escuela se junta para tocar: jams abiertas, talleres y clases en grupo.</p>
+        <p class="cabeza__guia" data-revela>Además de tu clase y de las jams, la escuela se junta para tocar: talleres y clases en grupo.</p>
       </header>
       <div class="formatos formatos--lista">
         <article class="formato" data-revela style="--i:0">
-          <figure class="formato__foto"><img src="assets/img/agenda-jams-480.webp" srcset="assets/img/agenda-jams-480.webp 480w, assets/img/agenda-jams-720.webp 720w" sizes="104px" width="480" height="600" alt="La banda de la escuela tocando en Madreams Music, con el público delante" loading="lazy" decoding="async"></figure>
-          <div class="formato__texto">
-            <h3 class="formato__t">Jams</h3>
-            <p class="formato__d">A la hora del vermú, con el equipo de RSM como banda base y un set de live dub en el escenario. Vienes a tocar, a cantar o a escuchar.</p>
-            <p class="formato__dato">Abiertas a alumnos y a quien quiera subirse</p>
-            <p class="formato__fecha"><span>Última</span> Vermut Reggae Jam, domingo 25 de octubre, en Madreams Music. <a class="enlace" href="https://www.instagram.com/reggaeschoolmadrid/" target="_blank" rel="noopener" data-pronto="Este enlace funcionará cuando la web esté publicada.">Próximas fechas, en Instagram</a></p>
-          </div>
-        </article>
-        <article class="formato" data-revela style="--i:1">
           <figure class="formato__foto"><img src="assets/img/agenda-talleres-480.webp" srcset="assets/img/agenda-talleres-480.webp 480w, assets/img/agenda-talleres-720.webp 720w" sizes="104px" width="480" height="600" alt="La mesa de mezclas del estudio de la escuela en penumbra" loading="lazy" decoding="async"></figure>
           <div class="formato__texto">
             <h3 class="formato__t">Talleres</h3>
@@ -1060,7 +1099,7 @@
             <p class="formato__fecha"><span>Próximo</span> <span class="pendiente">Fecha por anunciar</span></p>
           </div>
         </article>
-        <article class="formato" data-revela style="--i:2">
+        <article class="formato" data-revela style="--i:1">
           <figure class="formato__foto"><img src="assets/img/agenda-grupales-480.webp" srcset="assets/img/agenda-grupales-480.webp 480w, assets/img/agenda-grupales-720.webp 720w" sizes="104px" width="480" height="600" alt="La banda de la escuela en directo, seis músicos con camisetas de Reggae School" loading="lazy" decoding="async"></figure>
           <div class="formato__texto">
             <h3 class="formato__t">Clases grupales</h3>
@@ -1082,25 +1121,17 @@
         <li class="nota" data-revela style="--i:0">
           <a class="nota__enlace" href="talleres-y-eventos.html#vermut-reggae-jam" data-pronto="Esta página la veréis en las próximas semanas.">
             <span class="nota__foto"><img src="assets/img/noticia-vermut-480.webp" srcset="assets/img/noticia-vermut-480.webp 480w, assets/img/noticia-vermut-720.webp 720w" sizes="128px" width="480" height="320" alt="Cantante en el escenario de Madreams Music con luz azul" loading="lazy" decoding="async"></span>
-            <span class="nota__fecha">Octubre</span>
             <span class="nota__t">La primera «Vermut Reggae Jam» del curso, en Madreams Music</span>
+            <span class="nota__fecha">Octubre</span>
             <span class="nota__d">El mejor plan para el aperitivo del domingo. Gracias a Madreams Music por el recibimiento.</span>
           </a>
         </li>
         <li class="nota" data-revela style="--i:1">
           <a class="nota__enlace" href="noticia.html" data-pronto="Esta página la veréis en las próximas semanas.">
             <span class="nota__foto"><img src="assets/img/noticia-radio3-480.webp" srcset="assets/img/noticia-radio3-480.webp 480w, assets/img/noticia-radio3-900.webp 900w" sizes="128px" width="480" height="320" alt="El equipo de la escuela en el estudio de Radio 3" loading="lazy" decoding="async"></span>
-            <span class="nota__fecha">24 de octubre de 2022</span>
             <span class="nota__t">RSM en Alma de León, Radio 3</span>
+            <span class="nota__fecha">24 de octubre de 2022</span>
             <span class="nota__d">El equipo completo en la radio nacional: la historia de la escuela, una tocata en acústico y la sintonía del programa, «Some a Reggae Music».</span>
-          </a>
-        </li>
-        <li class="nota" data-revela style="--i:2">
-          <a class="nota__enlace" href="https://reggaeschoolmadrid.com/2022/10/21/jam-session-vol-2-en-rock-palace/" data-pronto="Este enlace funcionará cuando la web esté publicada.">
-            <span class="nota__foto"><img src="assets/img/noticia-jam2-480.webp" srcset="assets/img/noticia-jam2-480.webp 480w, assets/img/noticia-jam2-900.webp 900w" sizes="128px" width="480" height="320" alt="Cartel de la Jam Session número 2, Inna vermú stylee, en Rock Palace" loading="lazy" decoding="async"></span>
-            <span class="nota__fecha">21 de octubre de 2022</span>
-            <span class="nota__t">Jam Session vol. 2 en Rock Palace</span>
-            <span class="nota__d">Un evento a la hora del vermú en forma de jam, con el equipo de RSM como banda base y un set de live dub.</span>
           </a>
         </li>
       </ul>
@@ -1111,37 +1142,35 @@
 
 <!-- ============================ REDES SOCIALES ============================ -->
 <section class="redes seccion fondo-negro" aria-labelledby="redes-t">
-  <div class="envoltura redes__int">
-    <div class="redes__texto">
+  <div class="envoltura">
+    <header class="cabeza-c">
       <h2 class="t-seccion" id="redes-t" data-revela>Síguenos en <em>redes</em></h2>
-      <p class="cabeza__guia" data-revela>Lo último de la escuela, en Instagram, YouTube y Facebook. <a class="enlace" href="contacto.html" data-pronto="Esta página la veréis en las próximas semanas.">Contacto y redes</a></p>
-
-      <ul class="red-lista" data-revela>
-        <li>
+      <p class="cabeza-c__guia" data-revela style="--i:1">Lo último de la escuela, en Instagram, YouTube y Facebook. <a class="enlace" href="contacto.html" data-pronto="Esta página la veréis en las próximas semanas.">Contacto y redes</a></p>
+    </header>
+    <ul class="red-lista red-lista--fila">
+<li data-revela style="--i:0">
           <a class="red" href="https://www.instagram.com/reggaeschoolmadrid/" target="_blank" rel="noopener" data-pronto="Este enlace funcionará cuando la web esté publicada.">
             <span class="red__ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor" stroke="none"/></svg></span>
             <span class="red__txt"><strong>Instagram</strong><span>@reggaeschoolmadrid</span></span>
             <span class="red__accion">Seguir</span>
           </a>
         </li>
-        <li>
+<li data-revela style="--i:1">
           <a class="red" href="https://www.youtube.com/channel/UCNSFSKC_9hNB4wqtihIZoTg" target="_blank" rel="noopener" data-pronto="Este enlace funcionará cuando la web esté publicada.">
             <span class="red__ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M22 12s0-3.2-.4-4.7a2.5 2.5 0 0 0-1.8-1.8C18.3 5 12 5 12 5s-6.3 0-7.8.5a2.5 2.5 0 0 0-1.8 1.8C2 8.8 2 12 2 12s0 3.2.4 4.7c.2.9.9 1.6 1.8 1.8C5.7 19 12 19 12 19s6.3 0 7.8-.5a2.5 2.5 0 0 0 1.8-1.8C22 15.2 22 12 22 12zM10 15V9l5.2 3L10 15z"/></svg></span>
             <span class="red__txt"><strong>YouTube</strong><span>Reggae School Madrid</span></span>
             <span class="red__accion">Ver el canal</span>
           </a>
         </li>
-        <li>
+<li data-revela style="--i:2">
           <a class="red" href="https://www.facebook.com/reggaeschoolmadrid" target="_blank" rel="noopener" data-pronto="Este enlace funcionará cuando la web esté publicada.">
             <span class="red__ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M14 9h3V6h-3c-2.2 0-4 1.8-4 4v2H8v3h2v7h3v-7h3l1-3h-4v-2c0-.6.4-1 1-1z"/></svg></span>
             <span class="red__txt"><strong>Facebook</strong><span>reggaeschoolmadrid</span></span>
             <span class="red__accion">Seguir</span>
           </a>
         </li>
-      </ul>
-    </div>
-
-    <a class="mosaico" href="https://www.instagram.com/reggaeschoolmadrid/" target="_blank" rel="noopener" aria-label="Ver más fotos de la escuela en Instagram" data-revela data-pronto="Este enlace funcionará cuando la web esté publicada.">
+    </ul>
+    <a class="mosaico mosaico--tira" href="https://www.instagram.com/reggaeschoolmadrid/" target="_blank" rel="noopener" aria-label="Ver más fotos de la escuela en Instagram" data-revela data-pronto="Este enlace funcionará cuando la web esté publicada.">
       <img src="assets/img/curso-canto-400.webp" width="400" height="533" alt="" loading="lazy" decoding="async">
       <img src="assets/img/curso-saxo-400.webp" width="400" height="533" alt="" loading="lazy" decoding="async">
       <img src="assets/img/curso-guitarra-400.webp" width="400" height="533" alt="" loading="lazy" decoding="async">
@@ -1174,9 +1203,9 @@
     <div class="pie__medio">
       <nav class="pie__nav" aria-label="Páginas">
         <ul>
-          <li><a href="instrumento-y-canto.html" data-pronto="Esta página la veréis en las próximas semanas.">Instrumento y canto</a></li>
-          <li><a href="produccion-y-mezcla.html" data-pronto="Esta página la veréis en las próximas semanas.">Producción y mezcla</a></li>
-          <li><a href="grupal.html" data-pronto="Esta página la veréis en las próximas semanas.">Grupal</a></li>
+          <li><a href="instrumento-y-canto.html">Instrumento y canto</a></li>
+          <li><a href="produccion-y-mezcla.html">Producción y mezcla</a></li>
+          <li><a href="grupal.html">Grupal</a></li>
           <li><a href="talleres-y-eventos.html" data-pronto="Esta página la veréis en las próximas semanas.">Talleres y eventos</a></li>
           <li><a href="la-escuela.html" data-pronto="Esta página la veréis en las próximas semanas.">La escuela</a></li>
           <li><a href="noticias.html" data-pronto="Esta página la veréis en las próximas semanas.">Noticias</a></li>
@@ -1212,9 +1241,9 @@
 
 <p class="aviso-pronto" role="status" aria-live="polite" data-aviso-pronto></p>
 
-<script src="assets/js/riddim.js?v=9.1" defer></script>
-<script src="assets/js/main.js?v=9.1" defer></script>
-<script src="assets/js/secciones.js?v=9.1" defer></script>
-<script src="assets/js/paginas.js?v=9.1" defer></script>
+<script src="assets/js/riddim.js?v=10.6" defer></script>
+<script src="assets/js/main.js?v=10.6" defer></script>
+<script src="assets/js/secciones.js?v=10.6" defer></script>
+<script src="assets/js/paginas.js?v=10.6" defer></script>
 </body>
 </html>
