@@ -1,4 +1,4 @@
-/* Anesco Clima & Renovables — home (v2). JavaScript puro, sin dependencias. */
+/* Anesco Clima & Renovables — home (v3). Todo menos el atlas (atlas.js). JavaScript puro. */
 (function () {
   'use strict';
   window.ANESCO = true;
@@ -9,7 +9,7 @@
   var $$ = function (s, c) { return Array.prototype.slice.call((c || d).querySelectorAll(s)); };
   var IO = 'IntersectionObserver' in window;
 
-  /* ---------- Botón «Brote»: cara invertida y punto de entrada del cursor ---------- */
+  /* ---------- Botón «Brote» ---------- */
   $$('.zonas__lista a').forEach(function (a, i) { a.classList.add('boton'); a.setAttribute('data-boton', ''); a.parentNode.style.setProperty('--i', i); });
   $$('[data-boton]').forEach(function (b) {
     var cara = d.createElement('span');
@@ -51,10 +51,10 @@
     var c = (palabras.length - 1) / 2;
     palabras.forEach(function (s, i) { s.style.setProperty('--d', lineal ? i : Math.round(Math.abs(i - c) * 10) / 10); });
   }
-  $$('[data-eje]').forEach(function (t) { partir(t, t.classList.contains('titulo--izq') || t.classList.contains('intro__h1')); });
+  $$('[data-eje]').forEach(function (t) { partir(t, t.classList.contains('titulo--izq')); });
 
-  /* ---------- Revelados que se repiten: se encienden al asomar y se rearman al salir entero ---------- */
-  var revelables = $$('[data-revela], [data-eje]:not(.diapo__t), [data-giros], [data-pasos]');
+  /* ---------- Revelados que se repiten ---------- */
+  var revelables = $$('[data-revela], [data-eje], [data-giros], [data-arco]');
   if (quieto || !IO) revelables.forEach(function (el) { el.classList.add('visto'); });
   else {
     var enciende = new IntersectionObserver(function (es) {
@@ -65,16 +65,21 @@
     }, { threshold: 0 });
     revelables.forEach(function (el) { enciende.observe(el); rearma.observe(el); });
   }
+  // ¿Está a la vista? (para lo que pasa solo)
+  function aLaVista(el, cb) {
+    if (!IO) { cb(true); return; }
+    new IntersectionObserver(function (es) { es.forEach(function (e) { cb(e.isIntersecting); }); }, { threshold: 0.25 }).observe(el);
+  }
 
   /* ---------- En táctil, lo del cursor se dispara al cruzar el centro de la pantalla ---------- */
   if (tactil && !quieto && IO) {
     var centro = new IntersectionObserver(function (es) {
       es.forEach(function (e) { e.target.classList.toggle('toque', e.isIntersecting); });
     }, { rootMargin: '-40% 0px -40% 0px' });
-    $$('.tesela, .tarjeta, .giro').forEach(function (el) { centro.observe(el); });
+    $$('.bloque--dato, .giro').forEach(function (el) { centro.observe(el); });
   }
 
-  /* ---------- Cabecera: la franja del teléfono se recoge al bajar; desplegables con foto ---------- */
+  /* ---------- Cabecera ---------- */
   var cab = $('[data-cab]');
   var alBajar = function () { cab.classList.toggle('baja', window.scrollY > 30); };
   alBajar();
@@ -84,17 +89,12 @@
   function cerrarGrupos(excepto) {
     grupos.forEach(function (g) {
       if (g === excepto) return;
-      $('button', g).setAttribute('aria-expanded', 'false'); $('.dd', g).classList.remove('abierto');
+      $('.menu__flecha', g).setAttribute('aria-expanded', 'false'); $('.dd', g).classList.remove('abierto');
     });
   }
-  function abrirGrupo(g) {
-    var dd = $('.dd', g);
-    $$('img[data-src]', dd).forEach(function (i) { i.src = i.getAttribute('data-src'); i.removeAttribute('data-src'); });
-    cerrarGrupos(g);
-    $('button', g).setAttribute('aria-expanded', 'true'); dd.classList.add('abierto');
-  }
+  function abrirGrupo(g) { cerrarGrupos(g); $('.menu__flecha', g).setAttribute('aria-expanded', 'true'); $('.dd', g).classList.add('abierto'); }
   grupos.forEach(function (g) {
-    var b = $('button', g), t;
+    var b = $('.menu__flecha', g), t;
     b.addEventListener('click', function () { if (b.getAttribute('aria-expanded') === 'true') cerrarGrupos(); else abrirGrupo(g); });
     if (!tactil) {
       g.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') { clearTimeout(t); abrirGrupo(g); } });
@@ -107,10 +107,11 @@
   var abrir = $('[data-abrir]'), movil = $('[data-movil]');
   function cerrarMovil() {
     movil.hidden = true; abrir.setAttribute('aria-expanded', 'false'); abrir.setAttribute('aria-label', 'Abrir el menú');
-    $('use', abrir).setAttribute('href', '#i-menu'); html.style.overflow = '';
+    $('use', abrir).setAttribute('href', '#i-menu'); html.style.overflow = ''; cab.classList.remove('solida');
   }
   abrir.addEventListener('click', function () {
     if (movil.hidden) {
+      cab.classList.add('solida');
       movil.style.top = Math.round(cab.getBoundingClientRect().bottom) + 'px';
       movil.hidden = false; abrir.setAttribute('aria-expanded', 'true'); abrir.setAttribute('aria-label', 'Cerrar el menú');
       $('use', abrir).setAttribute('href', '#i-cerrar'); html.style.overflow = 'hidden';
@@ -120,116 +121,13 @@
   window.addEventListener('resize', function () { if (window.innerWidth >= 1100 && !movil.hidden) cerrarMovil(); });
   d.addEventListener('keydown', function (e) {
     if (e.key !== 'Escape') return;
-    var abierto = grupos.filter(function (g) { return $('button', g).getAttribute('aria-expanded') === 'true'; })[0];
+    var abierto = grupos.filter(function (g) { return $('.menu__flecha', g).getAttribute('aria-expanded') === 'true'; })[0];
     cerrarGrupos();
-    if (abierto) $('button', abierto).focus();
+    if (abierto) $('.menu__flecha', abierto).focus();
     if (!movil.hidden) { cerrarMovil(); abrir.focus(); }
   });
 
-  /* ---------- HERO: su slider. El vídeo siguiente se abre en círculo desde el centro ---------- */
-  var hero = $('[data-hero]'), fondos = $$('[data-fondo]', hero), diapos = $$('[data-diapo]', hero);
-  var pestanas = $$('[data-pestana]', hero), pausa = $('[data-pausa]', hero), circulo = $('.circulo', hero);
-  var videos = fondos.map(function (f) { return $('video', f); });
-  var TURNO = 7000, activa = 0, reloj = null, parado = quieto, heroVisible = true, abriendo = false;
-  hero.style.setProperty('--turno', TURNO + 'ms');
-
-  function reproducir() { videos.forEach(function (v) { var p = v.play(); if (p && p.catch) p.catch(function () {}); }); }
-  function abrirCirculo(entra, sale) {
-    if (quieto) { sale.classList.remove('es-activo'); entra.classList.add('es-activo'); return; }
-    var hr = hero.getBoundingClientRect(), cr = circulo.getBoundingClientRect();
-    var cx = cr.left - hr.left + cr.width / 2, cy = cr.top - hr.top + cr.height / 2;
-    var max = Math.hypot(Math.max(cx, hr.width - cx), Math.max(cy, hr.height - cy)) + 4;
-    var r0 = cr.width * 0.18, t0 = null, D = 1500;
-    abriendo = true;
-    entra.style.clipPath = 'circle(' + r0 + 'px at ' + cx + 'px ' + cy + 'px)';
-    entra.classList.add('entra');
-    requestAnimationFrame(function paso(t) {
-      if (t0 === null) t0 = t;
-      var k = Math.min(1, (t - t0) / D), e = 1 - Math.pow(1 - k, 3);
-      entra.style.clipPath = 'circle(' + (r0 + (max - r0) * e).toFixed(1) + 'px at ' + cx.toFixed(1) + 'px ' + cy.toFixed(1) + 'px)';
-      if (k < 1) requestAnimationFrame(paso);
-      else {
-        sale.classList.remove('es-activo'); entra.classList.add('es-activo'); entra.classList.remove('entra');
-        entra.style.clipPath = ''; abriendo = false;
-      }
-    });
-  }
-  function activar(i, enfocar) {
-    if (i === activa || abriendo) return;
-    var antes = activa; activa = i;
-    hero.setAttribute('data-activa', i);
-    diapos.forEach(function (dp, k) {
-      dp.classList.toggle('es-activa', k === i);
-      if (k === i) dp.removeAttribute('aria-hidden'); else dp.setAttribute('aria-hidden', 'true');
-      var t = $('.diapo__t', dp);
-      if (k === i) { t.classList.remove('visto'); void t.offsetWidth; requestAnimationFrame(function () { t.classList.add('visto'); }); }
-    });
-    pestanas.forEach(function (p, k) {
-      p.classList.toggle('es-activa', k === i);
-      p.setAttribute('aria-selected', k === i ? 'true' : 'false');
-      p.setAttribute('tabindex', k === i ? '0' : '-1');
-      var barra = $('.pestana__tiempo i', p);
-      if (k === i) { barra.style.animation = 'none'; void barra.offsetWidth; barra.style.animation = ''; }
-    });
-    if (enfocar) pestanas[i].focus();
-    abrirCirculo(fondos[i], fondos[antes]);
-  }
-  function programar() {
-    clearTimeout(reloj);
-    if (parado || !heroVisible) return;
-    reloj = setTimeout(function () { activar(1 - activa); programar(); }, TURNO);
-  }
-  pestanas.forEach(function (p, i) {
-    p.addEventListener('click', function () { activar(i); programar(); });
-    p.addEventListener('keydown', function (e) {
-      if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); activar(1 - activa, true); programar(); }
-    });
-  });
-  function ponerPausa(p) {
-    parado = p;
-    pausa.setAttribute('aria-pressed', p ? 'true' : 'false');
-    pausa.setAttribute('aria-label', p ? 'Reproducir los vídeos' : 'Pausar los vídeos');
-    hero.classList.toggle('parado', p);
-    if (p) { videos.forEach(function (v) { v.pause(); }); clearTimeout(reloj); }
-    else {
-      reproducir(); programar();
-      var b = $('.pestana.es-activa .pestana__tiempo i', hero);
-      if (b) { b.style.animation = 'none'; void b.offsetWidth; b.style.animation = ''; }
-    }
-  }
-  pausa.addEventListener('click', function () { ponerPausa(!parado); });
-  // Deslizar con el dedo cambia de diapositiva
-  var x0 = null;
-  hero.addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; }, { passive: true });
-  hero.addEventListener('touchend', function (e) {
-    if (x0 === null) return;
-    var dx = e.changedTouches[0].clientX - x0; x0 = null;
-    if (Math.abs(dx) > 50) { activar(1 - activa); programar(); }
-  }, { passive: true });
-  if (quieto) ponerPausa(true); else { reproducir(); programar(); }
-  $$('.diapo.es-activa .diapo__t', hero).forEach(function (t) { t.classList.add('visto'); });
-
-  // Al salir el hero se reinicia; al volver, entra de nuevo
-  if (!quieto && IO) {
-    new IntersectionObserver(function (es) {
-      es.forEach(function (e) {
-        heroVisible = e.isIntersecting;
-        if (e.isIntersecting) {
-          if (hero.classList.contains('fuera')) {
-            hero.classList.remove('fuera', 'listo');
-            var t = $('.diapo.es-activa .diapo__t', hero); t.classList.remove('visto');
-            requestAnimationFrame(function () { requestAnimationFrame(function () { hero.classList.add('listo'); t.classList.add('visto'); }); });
-          }
-          if (!parado) { reproducir(); programar(); }
-        } else {
-          hero.classList.add('fuera'); hero.classList.remove('listo');
-          videos.forEach(function (v) { v.pause(); }); clearTimeout(reloj);
-        }
-      });
-    }, { threshold: 0 }).observe(hero);
-  }
-
-  /* ---------- «Leer más» de los textos largos ---------- */
+  /* ---------- «Leer más» ---------- */
   $$('[data-recorte]').forEach(function (r) {
     var b = $('[data-recorte-boton]', r), txt = $('.recorte__txt', r);
     b.addEventListener('click', function () {
@@ -237,22 +135,19 @@
       b.setAttribute('aria-expanded', ab ? 'true' : 'false');
       $('span', b).textContent = ab ? 'Leer menos' : 'Leer más';
     });
-    // si el texto cabe entero, el botón sobra
     var comprobar = function () { b.hidden = !r.classList.contains('abierto') && txt.scrollHeight <= txt.clientHeight + 2; };
     comprobar(); window.addEventListener('resize', comprobar);
     if (d.fonts && d.fonts.ready) d.fonts.ready.then(comprobar);
   });
 
-  /* ---------- Ventajas de la aerotermia: tarjetas que giran ---------- */
+  /* ---------- Ventajas de la aerotermia: tarjetas que giran (igual que en la v2) ---------- */
   var giros = $('[data-giros]');
   if (giros) {
     $$('[data-giro]', giros).forEach(function (g) {
       g.addEventListener('click', function (e) {
-        // el clic fija el giro solo en táctil o con teclado (con ratón gira al pasar)
         if (tactil || e.detail === 0) g.setAttribute('aria-pressed', g.getAttribute('aria-pressed') === 'true' ? 'false' : 'true');
       });
     });
-    // Al aparecer, giran una a una para enseñar que tienen dorso
     var demo = [];
     giros.addEventListener('visto', function () {
       if (quieto || tactil) return;
@@ -264,79 +159,196 @@
     giros.addEventListener('fuera', function () { demo.forEach(clearTimeout); demo = []; $$('.giro', giros).forEach(function (g) { g.classList.remove('auto'); }); });
   }
 
-  /* ---------- Teselas de servicios: la línea «Ideal para» sube al pasar ---------- */
-  function medirTeselas() {
-    $$('.tesela').forEach(function (t) {
-      var i = $('.tesela__ideal', t);
-      t.style.setProperty('--h', i ? i.offsetHeight + 'px' : '0px');
+  /* ---------- Círculo que se abre (vídeo siguiente, desde un punto) ---------- */
+  function abrirCirculo(caja, entra, sale, origen, listo) {
+    if (quieto) { sale.classList.remove('es-activa'); entra.classList.add('es-activa'); if (listo) listo(); return; }
+    var cr = caja.getBoundingClientRect(), o = origen.getBoundingClientRect();
+    var cx = o.left - cr.left + o.width / 2, cy = o.top - cr.top + o.height / 2;
+    var max = Math.hypot(Math.max(cx, cr.width - cx), Math.max(cy, cr.height - cy)) + 4, t0 = null, D = 1300;
+    entra.style.clipPath = 'circle(0px at ' + cx + 'px ' + cy + 'px)';
+    entra.classList.add('entra');
+    requestAnimationFrame(function paso(t) {
+      if (t0 === null) t0 = t;
+      var k = Math.min(1, (t - t0) / D), e = 1 - Math.pow(1 - k, 3);
+      entra.style.clipPath = 'circle(' + (max * e).toFixed(1) + 'px at ' + cx.toFixed(1) + 'px ' + cy.toFixed(1) + 'px)';
+      if (k < 1) requestAnimationFrame(paso);
+      else { sale.classList.remove('es-activa'); entra.classList.add('es-activa'); entra.classList.remove('entra'); entra.style.clipPath = ''; if (listo) listo(); }
     });
   }
 
-  /* ---------- Filas desplegables de las dos tarjetas (una abierta por tarjeta) ---------- */
-  $$('[data-filas]').forEach(function (grupo) {
-    var botones = $$('.fila button', grupo);
-    botones.forEach(function (b) {
-      b.addEventListener('click', function () {
-        var abierta = b.getAttribute('aria-expanded') === 'true';
-        botones.forEach(function (o) { o.setAttribute('aria-expanded', 'false'); d.getElementById(o.getAttribute('aria-controls')).hidden = true; });
-        if (!abierta) { b.setAttribute('aria-expanded', 'true'); d.getElementById(b.getAttribute('aria-controls')).hidden = false; }
-      });
+  /* ---------- Instalador y mantenimiento: modo calor / modo frío ---------- */
+  var modo = $('[data-modo]');
+  if (modo) {
+    var capas = $$('[data-capa]', modo), tabs = $$('[data-modo-tab]', modo), paneles = $$('[data-modo-panel]', modo);
+    var vids = capas.map(function (c) { return $('video', c); });
+    var mActivo = 0, mReloj = null, mVisible = false, mEncima = false, mAbriendo = false, TM = 9000;
+    modo.style.setProperty('--turno', TM + 'ms');
+    $$('.fichas', modo).forEach(function (f) { $$('li', f).forEach(function (li, i) { li.style.setProperty('--i', i); }); });
+    var poner = function (i, enfocar) {
+      if (i === mActivo || mAbriendo) return;
+      var antes = mActivo; mActivo = i; mAbriendo = true;
+      modo.setAttribute('data-activo', i);
+      tabs.forEach(function (t, k) { t.setAttribute('aria-selected', k === i ? 'true' : 'false'); t.setAttribute('tabindex', k === i ? '0' : '-1'); });
+      paneles.forEach(function (p, k) { p.classList.toggle('es-activo', k === i); if (k === i) p.removeAttribute('aria-hidden'); else p.setAttribute('aria-hidden', 'true'); });
+      if (enfocar) tabs[i].focus();
+      var v = vids[i]; if (mVisible && !quieto) { var pr = v.play(); if (pr && pr.catch) pr.catch(function () {}); }
+      abrirCirculo(modo, capas[i], capas[antes], tabs[i], function () { mAbriendo = false; vids[antes].pause(); });
+      reiniciaBarra();
+    };
+    var reiniciaBarra = function () { modo.classList.remove('corre'); void modo.offsetWidth; if (mVisible && !mEncima && !quieto) modo.classList.add('corre'); };
+    var programa = function () {
+      clearTimeout(mReloj);
+      if (quieto || !mVisible || mEncima) { modo.classList.remove('corre'); return; }
+      reiniciaBarra();
+      mReloj = setTimeout(function () { poner(1 - mActivo); programa(); }, TM);
+    };
+    tabs.forEach(function (t, i) {
+      t.addEventListener('click', function () { poner(i); programa(); });
+      t.addEventListener('keydown', function (e) { if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); poner(1 - mActivo, true); programa(); } });
     });
-  });
+    var zonaTexto = $('.modo__paneles', modo);
+    zonaTexto.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') { mEncima = true; programa(); } });
+    zonaTexto.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse') { mEncima = false; programa(); } });
+    aLaVista(modo, function (v) {
+      mVisible = v;
+      if (v && !quieto) { var pr = vids[mActivo].play(); if (pr && pr.catch) pr.catch(function () {}); }
+      else vids.forEach(function (x) { x.pause(); });
+      programa();
+    });
+  }
 
-  /* ---------- Pasos: avanzan solos, se eligen con un clic ---------- */
-  var pasos = $('[data-pasos]');
-  if (pasos) {
-    var bots = $$('[data-paso]', pasos), panelitos = $$('.panelito', pasos), linea = $('.pasos__linea i', pasos);
-    var TP = 6000, pa = 0, rp = null, pasosVisibles = false, encima = false;
-    pasos.style.setProperty('--turno-pasos', TP + 'ms');
+  /* ---------- Las tarjetas de «Cómo elegir» e «Innovaciones»: el texto sube al pasar ---------- */
+  function medirBloques() {
+    $$('.bloque--dato').forEach(function (b) { var p = $('p', b); b.style.setProperty('--h', (p.offsetHeight + 14) + 'px'); });
+  }
+
+  /* ---------- Energía renovable: el sol recorre el arco por los cuatro pasos ---------- */
+  var arco = $('[data-arco]');
+  if (arco) {
+    var pasos = $$('[data-paso]', arco), textos = $$('.arco__texto', arco), brazo = $('.arco__brazo', arco);
+    var aActivo = 0, aReloj = null, aVisible = false, aEncima = false, TA = 5500;
     var elegir = function (i, enfocar) {
-      pa = i;
-      bots.forEach(function (b, k) {
-        b.classList.toggle('es-activo', k === i); b.setAttribute('aria-selected', k === i ? 'true' : 'false'); b.setAttribute('tabindex', k === i ? '0' : '-1');
-        var t = $('.paso__t', b); if (k === i) { t.style.animation = 'none'; void t.offsetWidth; t.style.animation = ''; }
-      });
-      panelitos.forEach(function (p, k) { p.classList.toggle('es-activo', k === i); if (k === i) p.removeAttribute('aria-hidden'); else p.setAttribute('aria-hidden', 'true'); });
-      linea.style.setProperty('--p', i / (bots.length - 1));
-      if (enfocar) bots[i].focus();
+      aActivo = i;
+      pasos.forEach(function (p, k) { p.classList.toggle('es-activo', k === i); p.setAttribute('aria-selected', k === i ? 'true' : 'false'); p.setAttribute('tabindex', k === i ? '0' : '-1'); });
+      textos.forEach(function (t, k) { t.classList.toggle('es-activo', k === i); if (k === i) t.removeAttribute('aria-hidden'); else t.setAttribute('aria-hidden', 'true'); });
+      brazo.style.setProperty('--ang', getComputedStyle(pasos[i]).getPropertyValue('--a').trim());
+      if (enfocar) pasos[i].focus();
     };
-    var sigue = function () {
-      clearTimeout(rp);
-      pasos.classList.toggle('parado', encima);
-      if (quieto || !pasosVisibles || encima) return;
-      rp = setTimeout(function () { elegir((pa + 1) % bots.length); sigue(); }, TP);
+    var sigueArco = function () {
+      clearTimeout(aReloj);
+      if (quieto || !aVisible || aEncima) return;
+      aReloj = setTimeout(function () { elegir((aActivo + 1) % pasos.length); sigueArco(); }, TA);
     };
-    bots.forEach(function (b, i) {
-      b.addEventListener('click', function () { elegir(i); sigue(); });
-      b.addEventListener('keydown', function (e) {
-        if (e.key === 'ArrowRight') { e.preventDefault(); elegir((pa + 1) % bots.length, true); sigue(); }
-        if (e.key === 'ArrowLeft') { e.preventDefault(); elegir((pa + bots.length - 1) % bots.length, true); sigue(); }
+    pasos.forEach(function (p, i) {
+      p.addEventListener('click', function () { elegir(i); sigueArco(); });
+      p.addEventListener('keydown', function (e) {
+        if (e.key === 'ArrowRight') { e.preventDefault(); elegir((aActivo + 1) % pasos.length, true); sigueArco(); }
+        if (e.key === 'ArrowLeft') { e.preventDefault(); elegir((aActivo + pasos.length - 1) % pasos.length, true); sigueArco(); }
       });
     });
-    var panel = $('.pasos__panel', pasos);
-    panel.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') { encima = true; sigue(); } });
-    panel.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse') { encima = false; sigue(); } });
-    pasos.addEventListener('visto', function () { pasosVisibles = true; elegir(0); sigue(); });
-    pasos.addEventListener('fuera', function () { pasosVisibles = false; clearTimeout(rp); });
+    arco.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') { aEncima = true; sigueArco(); } });
+    arco.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse') { aEncima = false; sigueArco(); } });
+    arco.addEventListener('visto', function () { aVisible = true; elegir(0); sigueArco(); });
+    arco.addEventListener('fuera', function () { aVisible = false; clearTimeout(aReloj); });
     elegir(0);
   }
 
-  /* ---------- Preguntas frecuentes: lista + panel; acordeón en el móvil ---------- */
-  var faq = $('[data-faq]');
-  if (faq) {
-    var pfs = $$('.pf', faq), estrecho = window.matchMedia('(max-width: 899px)');
-    pfs.forEach(function (pf) {
-      var b = $('.pf__q button', pf);
-      b.addEventListener('click', function () {
-        var abierta = pf.classList.contains('es-abierta');
-        if (abierta && !estrecho.matches) return;
-        pfs.forEach(function (o) { o.classList.remove('es-abierta'); $('.pf__q button', o).setAttribute('aria-expanded', 'false'); $('.pf__r', o).setAttribute('aria-hidden', 'true'); });
-        if (!abierta) { pf.classList.add('es-abierta'); b.setAttribute('aria-expanded', 'true'); $('.pf__r', pf).removeAttribute('aria-hidden'); }
+  /* ---------- Opiniones: la cara elegida trae su cita al centro ---------- */
+  var conste = $('[data-conste]');
+  if (conste) {
+    var caras = $$('[data-cara]', conste), citas = $$('.cita', conste), oActiva = 0, oReloj = null, oVisible = false;
+    var ponerCita = function (i, enfocar) {
+      oActiva = i;
+      caras.forEach(function (c, k) { c.classList.toggle('es-activa', k === i); c.setAttribute('aria-selected', k === i ? 'true' : 'false'); c.setAttribute('tabindex', k === i ? '0' : '-1'); });
+      citas.forEach(function (c, k) { c.classList.toggle('es-activa', k === i); if (k === i) c.removeAttribute('aria-hidden'); else c.setAttribute('aria-hidden', 'true'); });
+      if (enfocar) caras[i].focus();
+    };
+    var sigueCita = function () {
+      clearTimeout(oReloj);
+      if (quieto || !oVisible || conste.matches(':hover')) return;
+      oReloj = setTimeout(function () { ponerCita((oActiva + 1) % caras.length); sigueCita(); }, 6500);
+    };
+    caras.forEach(function (c, i) {
+      c.addEventListener('click', function () { ponerCita(i); sigueCita(); });
+      c.addEventListener('keydown', function (e) {
+        if (e.key === 'ArrowRight') { e.preventDefault(); ponerCita((oActiva + 1) % caras.length, true); }
+        if (e.key === 'ArrowLeft') { e.preventDefault(); ponerCita((oActiva + caras.length - 1) % caras.length, true); }
       });
+    });
+    conste.addEventListener('pointerleave', sigueCita);
+    aLaVista(conste, function (v) { oVisible = v; sigueCita(); });
+  }
+
+  /* ---------- Preguntas frecuentes: el mazo ---------- */
+  var mazo = $('[data-mazo]');
+  if (mazo) {
+    var cartas = $$('.carta', mazo), indice = $$('[data-ir]'), orden = cartas.map(function (c, i) { return i; });
+    var bGirar = $('[data-girar]', mazo), bSig = $('[data-siguiente]', mazo), ocupado = false;
+    var colocar = function () {
+      orden.forEach(function (ci, pos) {
+        var c = cartas[ci];
+        c.setAttribute('data-pos', pos);
+        if (pos === 0) c.removeAttribute('aria-hidden'); else { c.setAttribute('aria-hidden', 'true'); c.classList.remove('girada'); }
+      });
+      var arriba = orden[0];
+      indice.forEach(function (b, k) { b.setAttribute('aria-selected', k === arriba ? 'true' : 'false'); b.setAttribute('tabindex', k === arriba ? '0' : '-1'); });
+      textoGirar();
+    };
+    var textoGirar = function () {
+      var g = cartas[orden[0]].classList.contains('girada');
+      $$('.boton__cara span', bGirar).forEach(function (s) { s.textContent = g ? 'Ver pregunta' : 'Ver respuesta'; });
+    };
+    var girar = function () { cartas[orden[0]].classList.toggle('girada'); textoGirar(); };
+    var siguiente = function () {
+      if (ocupado) return;
+      var c = cartas[orden[0]];
+      if (quieto) { orden.push(orden.shift()); colocar(); return; }
+      ocupado = true;
+      c.classList.add('sale');
+      setTimeout(function () {
+        c.classList.remove('sale', 'girada');
+        orden.push(orden.shift());
+        colocar(); ocupado = false;
+      }, 620);
+    };
+    var irA = function (k) { if (orden[0] === k) return; orden = orden.filter(function (x) { return x !== k; }); orden.unshift(k); colocar(); };
+    cartas.forEach(function (c) { $('.carta__cara--frente', c).addEventListener('click', function () { if (c.getAttribute('data-pos') === '0') girar(); }); });
+    bGirar.addEventListener('click', girar);
+    bSig.addEventListener('click', siguiente);
+    indice.forEach(function (b, k) {
+      b.addEventListener('click', function () { irA(k); });
+      b.addEventListener('keydown', function (e) {
+        if (e.key === 'ArrowDown') { e.preventDefault(); irA((k + 1) % indice.length); indice[(k + 1) % indice.length].focus(); }
+        if (e.key === 'ArrowUp') { e.preventDefault(); irA((k + indice.length - 1) % indice.length); indice[(k + indice.length - 1) % indice.length].focus(); }
+      });
+    });
+    // Deslizar la tarjeta con el dedo pasa a la siguiente
+    var x0 = null;
+    mazo.addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; }, { passive: true });
+    mazo.addEventListener('touchend', function (e) { if (x0 === null) return; var dx = e.changedTouches[0].clientX - x0; x0 = null; if (Math.abs(dx) > 60) siguiente(); }, { passive: true });
+    colocar();
+  }
+
+  /* ---------- Zonas: los puntos del radar, en su posición real desde la sede ---------- */
+  var radar = $('.radar'), zonas = $('[data-zonas]');
+  if (radar && zonas) {
+    var ESC = 280 / 22 / 600 * 100; // 22 km = el aro exterior (280 de 600)
+    $$('li', zonas).forEach(function (li) {
+      var x = parseFloat(li.getAttribute('data-x')), y = parseFloat(li.getAttribute('data-y'));
+      var p = d.createElement('span'); p.className = 'radar__punto' + (x > 12 ? ' izq' : '');
+      p.style.left = (50 + x * ESC) + '%'; p.style.top = (50 - y * ESC) + '%';
+      var ang = (Math.atan2(x, y) * 180 / Math.PI + 360) % 360;
+      p.style.setProperty('--retraso', (ang / 360 * 6).toFixed(2) + 's');
+      var b = d.createElement('b'); b.textContent = $('a', li).textContent;
+      p.appendChild(d.createElement('i')); p.appendChild(b);
+      radar.appendChild(p);
+      var a = $('a', li);
+      ['pointerenter', 'focus'].forEach(function (ev) { a.addEventListener(ev, function () { p.classList.add('activo'); }); });
+      ['pointerleave', 'blur'].forEach(function (ev) { a.addEventListener(ev, function () { p.classList.remove('activo'); }); });
     });
   }
 
-  /* ---------- Formulario: solo sus campos (nombre, teléfono, privacidad) ---------- */
+  /* ---------- Formulario: solo sus campos ---------- */
   var form = $('[data-form]');
   if (form) {
     var err = $('[data-error]', form), ok = $('[data-ok]', form);
@@ -371,10 +383,8 @@
   });
 
   /* ---------- Medidas tras cargar las fuentes ---------- */
-  medirTeselas();
-  if (d.fonts && d.fonts.ready) d.fonts.ready.then(medirTeselas);
+  medirBloques();
+  if (d.fonts && d.fonts.ready) d.fonts.ready.then(medirBloques);
   var anchoPrevio = window.innerWidth;
-  window.addEventListener('resize', function () { if (window.innerWidth !== anchoPrevio) { anchoPrevio = window.innerWidth; medirTeselas(); } });
-
-  requestAnimationFrame(function () { requestAnimationFrame(function () { hero.classList.add('listo'); }); });
+  window.addEventListener('resize', function () { if (window.innerWidth !== anchoPrevio) { anchoPrevio = window.innerWidth; medirBloques(); } });
 })();

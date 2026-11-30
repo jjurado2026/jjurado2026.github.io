@@ -8,11 +8,11 @@
 <meta name="theme-color" content="#f5f8f7">
 <link rel="icon" href="assets/img/favicon-32.png" sizes="32x32">
 <link rel="apple-touch-icon" href="assets/img/favicon-180.png">
-<link rel="preload" href="assets/fonts/funnel-display.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/big-shoulders-display.woff2" as="font" type="font/woff2" crossorigin>
 <style>
   /* Aviso de propuesta caducada: el texto del taller y la home entera en miniatura, que se recorre despacio */
-  @font-face { font-family: 'Funnel Display'; src: url('assets/fonts/funnel-display.woff2') format('woff2'); font-weight: 300 800; font-display: swap; }
-  @font-face { font-family: 'Funnel Sans'; src: url('assets/fonts/funnel-sans.woff2') format('woff2'); font-weight: 300 800; font-display: swap; }
+  @font-face { font-family: 'Big Shoulders Display'; src: url('assets/fonts/big-shoulders-display.woff2') format('woff2'); font-weight: 300 900; font-display: swap; }
+  @font-face { font-family: 'Hanken Grotesk'; src: url('assets/fonts/hanken-grotesk.woff2') format('woff2'); font-weight: 300 900; font-display: swap; }
   :root {
     --pino: #143d3f; --lima: #7cb034; --cielo: #4ba7e5; --aire: #f5f8f7; --tinta-2: #4a6a6c; --linea: rgba(20, 61, 63, .14);
     --canal: clamp(16px, 5vw, 72px);
@@ -22,7 +22,7 @@
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
   html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
   body { min-height: 100svh; display: grid; grid-template-rows: auto 1fr; background: var(--aire); color: var(--pino);
-    font-family: 'Funnel Sans', 'Segoe UI', system-ui, sans-serif; font-size: clamp(1.0625rem, 1rem + .3vw, 1.25rem); line-height: 1.7;
+    font-family: 'Hanken Grotesk', 'Segoe UI', system-ui, sans-serif; font-size: clamp(1.0625rem, 1rem + .3vw, 1.25rem); line-height: 1.7;
     -webkit-font-smoothing: antialiased; overflow-x: clip; }
   img { display: block; max-width: 100%; height: auto; }
   :focus-visible { outline: 2px solid var(--cielo); outline-offset: 3px; }
@@ -34,7 +34,7 @@
   .aviso { width: 100%; max-width: calc(1180px + 2 * var(--canal)); margin-inline: auto; padding: clamp(56px, 10svh, 104px) var(--canal) clamp(36px, 7svh, 80px);
     display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(40px, 7svh, 72px); align-items: center; }
   .aviso__texto { display: grid; gap: clamp(18px, 3svh, 28px); }
-  h1 { font-family: 'Funnel Display', 'Segoe UI', sans-serif; font-weight: 650; font-size: clamp(1.9rem, 1.1rem + 2.6vw, 3.3rem); line-height: 1.1; text-wrap: balance; max-width: 20ch; }
+  h1 { font-family: 'Big Shoulders Display', 'Arial Narrow', sans-serif; font-weight: 650; font-size: clamp(1.9rem, 1.1rem + 2.6vw, 3.3rem); line-height: 1.1; text-wrap: balance; max-width: 20ch; }
   .barra { width: 72px; height: 4px; border-radius: 4px; background: linear-gradient(90deg, var(--cielo), var(--lima)); }
   .mas { max-width: 34em; color: var(--tinta-2); }
   .mas a { position: relative; color: var(--pino); font-weight: 700; text-decoration: none; overflow-wrap: anywhere; display: inline-block; }
@@ -78,7 +78,7 @@
 
     <figure class="miniatura">
       <span class="ventana" tabindex="0" aria-label="Miniatura de la home propuesta">
-        <img src="assets/img/home-miniatura.webp" width="480" height="3434" alt="Miniatura de la home propuesta para Anesco Clima &amp; Renovables, completa de arriba abajo" onerror="this.closest('figure').hidden = true">
+        <img src="assets/img/home-miniatura.webp" width="480" height="3948" alt="Miniatura de la home propuesta para Anesco Clima &amp; Renovables, completa de arriba abajo" onerror="this.closest('figure').hidden = true">
       </span>
     </figure>
   </main>
