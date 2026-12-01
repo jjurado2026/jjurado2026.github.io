@@ -1,5 +1,5 @@
 /* =====================================================================
-   Anesco Clima — hero (v9): su propuesta de valor.
+   Anesco Clima — hero (v11): su propuesta de valor, sobre sus vídeos de fondo.
    Sus dos titulares del slider («El calor de tu hogar…» | «Aire fresco…»)
    con su texto y su vídeo. Pasa solo de uno a otro cuando la barra del
    interruptor se llena (8 s); se para con el cursor sobre las llamadas o el
@@ -13,7 +13,7 @@
   var d = document, html = d.documentElement;
   var quieto = html.classList.contains('quieto');
   var $$ = function (s, c) { return Array.prototype.slice.call((c || d).querySelectorAll(s)); };
-  var bs = $$('[data-modo-b]', hero), vids = $$('[data-modo-v]', hero), marco = hero.querySelector('[data-portada-medios]');
+  var bs = $$('[data-modo-b]', hero), vids = $$('[data-modo-v]', hero);
   var modo = hero.getAttribute('data-modo') || 'calor', visible = true;
 
   // Titulares: cada palabra entra por separado
@@ -76,10 +76,10 @@
   hero.addEventListener('focusin', function () { if (hero.querySelector(':focus-visible')) pausar(true); });
   hero.addEventListener('focusout', function () { setTimeout(function () { if (!hero.contains(d.activeElement)) pausar(false); }, 0); });
 
-  // Deslizar el vídeo con el dedo también cambia
+  // Deslizar con el dedo sobre el hero también cambia
   var x0 = null, y0 = 0;
-  marco.addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, { passive: true });
-  marco.addEventListener('touchend', function (e) {
+  hero.addEventListener('touchstart', function (e) { if (e.target.closest('a, button')) { x0 = null; return; } x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, { passive: true });
+  hero.addEventListener('touchend', function (e) {
     if (x0 === null) return;
     var dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0; x0 = null;
     if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) poner(otro());

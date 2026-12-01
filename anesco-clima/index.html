@@ -43,7 +43,7 @@
 </script>
 <link rel="preload" href="assets/fonts/plus-jakarta-sans.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" as="image" href="assets/video/calor.webp">
-<link rel="stylesheet" href="assets/css/home.css?v=10">
+<link rel="stylesheet" href="assets/css/home.css?v=11">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -97,13 +97,6 @@
 <a class="saltar" href="#contenido">Saltar al contenido</a>
 
 <header class="cab" data-cab>
-  <div class="cab__barra">
-    <div class="caja cab__barra-in">
-      <a class="cab__tel" href="tel:+34634548080"><svg class="i-suena" aria-hidden="true"><use href="#i-tel"/></svg>634548080</a>
-      <span class="cab__horario"><svg aria-hidden="true"><use href="#i-reloj"/></svg>Lunes a Viernes de 8h-18h</span>
-      <a class="cab__ig" href="https://www.instagram.com/anescoclima/" target="_blank" rel="noopener" aria-label="Síguenos en Instagram"><span>Síguenos en</span><svg aria-hidden="true"><use href="#i-ig"/></svg></a>
-    </div>
-  </div>
   <div class="cab__in">
     <nav class="menu menu--izq" aria-label="Principal, primera parte">
       <ul class="menu__lista">
@@ -184,8 +177,10 @@
 
   <!-- ============ HERO: su propuesta de valor — los dos titulares de su slider (calor | frío), su texto y su vídeo ============ -->
   <section class="portada" id="portada" data-hero data-modo="calor" aria-label="Calefacción y climatización">
-    <span class="portada__luz portada__luz--calor" aria-hidden="true"></span>
-    <span class="portada__luz portada__luz--frio" aria-hidden="true"></span>
+    <div class="portada__fondo" aria-hidden="true">
+      <video class="portada__video es-activo" data-modo-v="calor" muted loop playsinline preload="auto" poster="assets/video/calor.webp"><source src="assets/video/calor.mp4" type="video/mp4"></video>
+      <video class="portada__video" data-modo-v="frio" muted loop playsinline preload="metadata" poster="assets/video/frio.webp"><source src="assets/video/frio.mp4" type="video/mp4"></video>
+    </div>
     <div class="caja portada__in">
       <div class="portada__texto">
         <div class="modo" role="tablist" aria-label="Instalador">
@@ -206,12 +201,6 @@
         <div class="portada__ctas">
           <a class="portada__cta" href="#contacto"><span>Pedir información</span><svg aria-hidden="true"><use href="#i-flecha"/></svg></a>
           <a class="portada__cta portada__cta--sec" href="tel:+34634548080" aria-label="Llamar al 634 548 080"><svg class="portada__tel" aria-hidden="true"><use href="#i-tel"/></svg><span>634548080</span></a>
-        </div>
-      </div>
-      <div class="portada__media">
-        <div class="portada__marco" data-portada-medios>
-          <video class="portada__video es-activo" data-modo-v="calor" muted loop playsinline preload="auto" poster="assets/video/calor.webp" aria-hidden="true"><source src="assets/video/calor.mp4" type="video/mp4"></video>
-          <video class="portada__video" data-modo-v="frio" muted loop playsinline preload="metadata" poster="assets/video/frio.webp" aria-hidden="true"><source src="assets/video/frio.mp4" type="video/mp4"></video>
         </div>
       </div>
     </div>
@@ -655,7 +644,7 @@
   </div>
 </div>
 
-<script src="assets/js/home.js?v=10" defer></script>
-<script src="assets/js/portada.js?v=9" defer></script>
+<script src="assets/js/home.js?v=11" defer></script>
+<script src="assets/js/portada.js?v=11" defer></script>
 </body>
 </html>
