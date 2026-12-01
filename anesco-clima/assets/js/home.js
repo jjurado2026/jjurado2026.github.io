@@ -1,4 +1,4 @@
-/* Anesco Clima & Renovables — home (v6). Todo menos el atlas (atlas.js). JavaScript puro. */
+/* Anesco Clima & Renovables — home (v7). Todo menos el atlas (atlas.js). JavaScript puro. */
 (function () {
   'use strict';
   window.ANESCO = true;
@@ -54,7 +54,7 @@
   $$('[data-eje]').forEach(function (t) { partir(t, t.classList.contains('titulo--izq')); });
 
   /* ---------- Revelados que se repiten ---------- */
-  var revelables = $$('[data-revela], [data-eje], [data-giros], [data-arco], [data-espejo], [data-tambor]');
+  var revelables = $$('[data-revela], [data-eje], [data-giros], [data-arco], [data-espejo]');
   if (quieto || !IO) revelables.forEach(function (el) { el.classList.add('visto'); });
   else {
     var enciende = new IntersectionObserver(function (es) {
@@ -263,41 +263,64 @@
     aLaVista(conste, function (v) { oVisible = v; sigueCita(); });
   }
 
-  /* ---------- Preguntas frecuentes: el tambor gira y la pregunta elegida pasa por el visor ---------- */
-  var tambor = $('[data-tambor]');
-  if (tambor) {
-    var qs = $$('.tambor__q', tambor), rs = $$('.tambor__r', tambor), NQ = qs.length, qActiva = 0;
-    var girar = function (k, enfocar) {
-      qActiva = (k + NQ) % NQ;
-      qs.forEach(function (q, i) {
-        var dd = ((((i - qActiva) % NQ) + NQ + 3) % NQ) - 3;
-        q.setAttribute('data-d', dd);
-        q.setAttribute('aria-selected', dd === 0 ? 'true' : 'false');
-        q.setAttribute('tabindex', dd === 0 ? '0' : '-1');
-      });
-      rs.forEach(function (r, i) { r.classList.toggle('es-activa', i === qActiva); if (i === qActiva) r.removeAttribute('aria-hidden'); else r.setAttribute('aria-hidden', 'true'); });
-      if (enfocar) qs[qActiva].focus({ preventScroll: true });
+  /* ---------- Preguntas frecuentes: conversación tipo WhatsApp ---------- */
+  var chat = $('[data-chat]');
+  if (chat) {
+    var ps = $$('.chat__p', chat), hilo = $('.chat__hilo', chat), est = $('[data-chat-estado]', chat), conv = $('.chat__conv', chat);
+    var VISTOS = '<svg aria-hidden="true"><use href="#i-vistos"/></svg>';
+    var hora = function () { var t = new Date(); return ('0' + t.getHours()).slice(-2) + ':' + ('0' + t.getMinutes()).slice(-2); };
+    var esperar = function (ms) { return new Promise(function (r) { setTimeout(r, quieto ? 0 : ms); }); };
+    var desborda = function () { hilo.classList.toggle('desborda', hilo.scrollHeight > hilo.clientHeight + 2); };
+    var bajar = function (el) { hilo.scrollTo({ top: el ? el.offsetTop - 14 : hilo.scrollHeight, behavior: quieto ? 'auto' : 'smooth' }); };
+    var siguiente = function () {
+      var sig = ps.filter(function (x) { return !x.classList.contains('leida'); })[0];
+      ps.forEach(function (x) { x.classList.toggle('siguiente', x === sig); });
     };
-    qs.forEach(function (q, i) {
-      q.addEventListener('click', function () { if (i !== qActiva) girar(i); });
-      q.addEventListener('keydown', function (e) {
-        if (e.key === 'ArrowDown' || e.key === 'ArrowRight') { e.preventDefault(); girar(qActiva + 1, true); }
-        if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') { e.preventDefault(); girar(qActiva - 1, true); }
-        if (e.key === 'Home') { e.preventDefault(); girar(0, true); }
-        if (e.key === 'End') { e.preventDefault(); girar(NQ - 1, true); }
+    var burbuja = function (clase, contenido) { var b = d.createElement('div'); b.className = clase; b.innerHTML = contenido; hilo.appendChild(b); desborda(); return b; };
+    var hechas = {}, cola = Promise.resolve();
+    var preguntar = function (k) {
+      var p = ps[k];
+      ps.forEach(function (x) { x.classList.toggle('activa', x === p); });
+      // Si ya se preguntó, se vuelve a ella en la conversación
+      if (hechas[k]) { bajar(hechas[k]); hechas[k].classList.remove('resalta'); void hechas[k].offsetWidth; hechas[k].classList.add('resalta'); return Promise.resolve(); }
+      var q = $('.chat__pt b', p).textContent, r = p.parentNode.querySelector('.chat__r').innerHTML, h = hora();
+      var yo = burbuja('burbuja burbuja--yo', '<p></p><span class="burbuja__pie"><time>' + h + '</time>' + VISTOS + '</span>');
+      $('p', yo).textContent = q;
+      hechas[k] = yo;
+      p.classList.add('leida'); $('.chat__hora', p).textContent = h; siguiente();
+      bajar();
+      return esperar(500).then(function () {
+        yo.classList.add('leida');
+        est.textContent = 'escribiendo…';
+        var e = burbuja('escribe', '<i></i><i></i><i></i>'); e.setAttribute('aria-hidden', 'true');
+        bajar();
+        return esperar(Math.min(1600, 700 + r.length * 1.4));
+      }).then(function () {
+        var e = $('.escribe', hilo); if (e) e.remove();
+        burbuja('burbuja burbuja--ellos', '<p>' + r + '</p><span class="burbuja__pie"><time>' + hora() + '</time></span>');
+        est.textContent = 'en línea';
+        bajar(yo);
+      });
+    };
+    var pedir = function (k) { cola = cola.then(function () { return preguntar(k); }); return cola; };
+    ps.forEach(function (p, k) {
+      p.addEventListener('click', function () {
+        pedir(k);
+        // En el móvil la conversación va encima de las preguntas: que se vea al preguntar
+        if (window.matchMedia('(max-width: 899px)').matches) {
+          var r = conv.getBoundingClientRect(), arriba = parseFloat(getComputedStyle(html).scrollPaddingTop) || 80;
+          if (r.top < arriba - 2 || r.bottom > innerHeight + 2) window.scrollTo({ top: window.scrollY + r.top - arriba, behavior: quieto ? 'auto' : 'smooth' });
+        }
       });
     });
-    $('[data-tambor-prev]', tambor).addEventListener('click', function () { girar(qActiva - 1); });
-    $('[data-tambor-next]', tambor).addEventListener('click', function () { girar(qActiva + 1); });
-    // Con el dedo: deslizar a un lado también gira
-    var tx0 = null, ty0 = 0, rueda = $('.tambor__rueda', tambor);
-    rueda.addEventListener('touchstart', function (e) { tx0 = e.touches[0].clientX; ty0 = e.touches[0].clientY; }, { passive: true });
-    rueda.addEventListener('touchend', function (e) {
-      if (tx0 === null) return;
-      var dx = e.changedTouches[0].clientX - tx0, dy = e.changedTouches[0].clientY - ty0; tx0 = null;
-      if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) girar(qActiva + (dx < 0 ? 1 : -1));
-    }, { passive: true });
-    girar(0);
+    siguiente();
+    // La primera pregunta se responde sola al llegar al chat, para que se entienda cómo funciona
+    var empezada = false;
+    if (IO) new IntersectionObserver(function (es, ob) {
+      es.forEach(function (e) { if (e.isIntersecting && !empezada) { empezada = true; ob.disconnect(); setTimeout(function () { pedir(0); }, quieto ? 0 : 600); } });
+    }, { threshold: 0.4 }).observe(chat);
+    else pedir(0);
+    window.addEventListener('resize', desborda);
   }
 
   /* ---------- Zonas: los puntos del radar, en su posición real desde la sede ---------- */
