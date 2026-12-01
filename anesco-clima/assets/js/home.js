@@ -1,4 +1,4 @@
-/* Anesco Clima & Renovables — home (v5). Todo menos el atlas (atlas.js). JavaScript puro. */
+/* Anesco Clima & Renovables — home (v6). Todo menos el atlas (atlas.js). JavaScript puro. */
 (function () {
   'use strict';
   window.ANESCO = true;
@@ -319,6 +319,21 @@
       ['pointerleave', 'blur'].forEach(function (ev) { a.addEventListener(ev, function () { p.classList.remove('activo'); }); });
     });
   }
+
+  /* ---------- Zonas: el contorno exacto de cada botón, para que su luz lo recorra a velocidad constante ---------- */
+  function rutasZonas() {
+    $$('.zona').forEach(function (z) {
+      var w = z.offsetWidth, h = z.offsetHeight; if (!w || !h) return;
+      var r = Math.min(w, h) / 2 - 1, x0 = 1, y0 = 1, x1 = w - 1, y1 = h - 1, f = function (n) { return Math.round(n * 10) / 10; };
+      var p = 'M ' + f(w / 2) + ' ' + y0 + ' H ' + f(x1 - r) + ' A ' + f(r) + ' ' + f(r) + ' 0 0 1 ' + x1 + ' ' + f(y0 + r) + ' V ' + f(y1 - r) +
+        ' A ' + f(r) + ' ' + f(r) + ' 0 0 1 ' + f(x1 - r) + ' ' + y1 + ' H ' + f(x0 + r) + ' A ' + f(r) + ' ' + f(r) + ' 0 0 1 ' + x0 + ' ' + f(y1 - r) +
+        ' V ' + f(y0 + r) + ' A ' + f(r) + ' ' + f(r) + ' 0 0 1 ' + f(x0 + r) + ' ' + y0 + ' Z';
+      z.style.setProperty('--ruta', 'path("' + p + '")');
+    });
+  }
+  rutasZonas();
+  if (d.fonts && d.fonts.ready) d.fonts.ready.then(rutasZonas);
+  window.addEventListener('resize', rutasZonas);
 
   /* ---------- Formulario: solo sus campos ---------- */
   var form = $('[data-form]');
