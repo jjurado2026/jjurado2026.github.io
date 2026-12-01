@@ -43,7 +43,7 @@
 </script>
 <link rel="preload" href="assets/fonts/plus-jakarta-sans.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" as="image" href="assets/video/calor.webp">
-<link rel="stylesheet" href="assets/css/home.css?v=9">
+<link rel="stylesheet" href="assets/css/home.css?v=10">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -495,9 +495,10 @@
   <!-- ============ OPINIONES: constelación ============ -->
   <section class="opi" aria-labelledby="opi-t">
     <div class="caja opi__duo">
-      <header class="cabeza opi__cab">
+      <header class="cabeza opi__cab" data-revela>
         <h2 id="opi-t" class="titulo titulo--izq" data-eje>Opiniones de Nuestros Clientes</h2>
         <p class="subtitulo">Descubre qué opinan sobre nuestros servicios de climatización y calefacción y cómo hemos contribuido a mejorar el confort de sus hogares y negocios.</p>
+        <p class="nota"><span class="nota__x">Excelente</span><span class="estrellas" aria-hidden="true"><svg><use href="#i-estrella"/></svg><svg><use href="#i-estrella"/></svg><svg><use href="#i-estrella"/></svg><svg><use href="#i-estrella"/></svg><svg><use href="#i-estrella"/></svg></span><span class="nota__g">en Google</span></p>
       </header>
       <div class="conste" data-conste data-revela>
         <div class="conste__orbita" aria-hidden="true"><span class="conste__anillo"></span><span class="conste__anillo conste__anillo--b"></span></div>
@@ -507,18 +508,17 @@
           <button class="conste__cara" type="button" role="tab" aria-selected="false" aria-controls="op-3" tabindex="-1" style="--a:150deg" data-cara><span><b>D</b><small>Diego</small></span></button>
         </div>
         <div class="conste__centro">
-          <p class="nota"><span class="nota__x">Excelente</span><span class="estrellas" aria-hidden="true"><svg><use href="#i-estrella"/></svg><svg><use href="#i-estrella"/></svg><svg><use href="#i-estrella"/></svg><svg><use href="#i-estrella"/></svg><svg><use href="#i-estrella"/></svg></span><span class="nota__g">en Google</span></p>
           <div class="conste__citas">
             <figure class="cita es-activa" id="op-1" role="tabpanel"><blockquote><p>Excelente servicio 👏 Me instalaron una caldera y quede muy satisfecho y el personal A1 se los recomiendo</p></blockquote><figcaption>fabrizzio ramos lara<small>Publicado en Google</small></figcaption></figure>
             <figure class="cita" id="op-2" role="tabpanel" aria-hidden="true"><blockquote><p>Me han arreglado el suelo radiante y todo muy bien, no me calentaba y me lo han dejado todo funcionando.</p></blockquote><figcaption>Maria Luisa Matheus<small>Publicado en Google</small></figcaption></figure>
             <figure class="cita" id="op-3" role="tabpanel" aria-hidden="true"><blockquote><p>Me han cambiado la caldera y la experiencia fue estupenda, chicos altamente cualificados y me han resuelto todas mis dudas, mil gracias!!</p></blockquote><figcaption>Diego Sánchez<small>Publicado en Google</small></figcaption></figure>
           </div>
-          <div class="conste__mandos">
+        </div>
+      </div>
+      <div class="conste__mandos opi__mandos">
             <button class="flecha" type="button" data-op-prev aria-label="Opinión anterior"><svg aria-hidden="true"><use href="#i-flecha"/></svg></button>
             <span class="cuenta"><b data-op-n>1</b> de 3</span>
             <button class="flecha" type="button" data-op-next aria-label="Opinión siguiente"><svg aria-hidden="true"><use href="#i-flecha"/></svg></button>
-          </div>
-        </div>
       </div>
     </div>
   </section>
@@ -655,7 +655,7 @@
   </div>
 </div>
 
-<script src="assets/js/home.js?v=9" defer></script>
+<script src="assets/js/home.js?v=10" defer></script>
 <script src="assets/js/portada.js?v=9" defer></script>
 </body>
 </html>

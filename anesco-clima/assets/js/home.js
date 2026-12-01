@@ -239,7 +239,7 @@
   /* ---------- Opiniones: caras con su nombre; flechas y contador ---------- */
   var conste = $('[data-conste]');
   if (conste) {
-    var caras = $$('[data-cara]', conste), citas = $$('.cita', conste), oN = $('[data-op-n]', conste), oActiva = 0, oReloj = null, oVisible = false, NC = caras.length;
+    var caras = $$('[data-cara]', conste), citas = $$('.cita', conste), oN = $('[data-op-n]'), oActiva = 0, oReloj = null, oVisible = false, NC = caras.length;
     var ponerCita = function (i, enfocar) {
       oActiva = (i + NC) % NC;
       caras.forEach(function (c, k) { c.classList.toggle('es-activa', k === oActiva); c.setAttribute('aria-selected', k === oActiva ? 'true' : 'false'); c.setAttribute('tabindex', k === oActiva ? '0' : '-1'); });
@@ -259,7 +259,7 @@
         if (e.key === 'ArrowLeft') { e.preventDefault(); ponerCita(oActiva - 1, true); }
       });
     });
-    var oPrev = $('[data-op-prev]', conste), oNext = $('[data-op-next]', conste);
+    var oPrev = $('[data-op-prev]'), oNext = $('[data-op-next]');
     if (oPrev) oPrev.addEventListener('click', function () { ponerCita(oActiva - 1); sigueCita(); });
     if (oNext) oNext.addEventListener('click', function () { ponerCita(oActiva + 1); sigueCita(); });
     var ox0 = null, oy0 = 0;

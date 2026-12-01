@@ -576,17 +576,24 @@ h1, h2, h3, h4 { font-family: var(--fd); font-weight: 700; line-height: 1.12; }
 /* =====================================================================
    OPINIONES — constelación: sus caras orbitan alrededor de la cita
    ===================================================================== */
-.opi { background: var(--hielo); padding-block: var(--seccion); overflow: hidden; }
-.opi__duo { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); align-items: center; gap: clamp(32px, 5vw, 96px); }
-.opi__cab { text-align: left; margin: 0; max-width: none; }
-.opi__cab .subtitulo { margin-left: 0; text-align: left; max-width: 40ch; }
-.opi .conste { --D: min(36vw, 510px); margin: 40px auto; }
-.opi .conste__centro { width: calc(var(--D) * .66); }
-.opi .cita blockquote { font-size: clamp(1.02rem, .9rem + .55vw, 1.4rem); }
+.opi { background: var(--hielo); padding-block: clamp(56px, 6.5vw, 100px); overflow: hidden; }
+.opi__duo { display: grid; grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr); grid-template-rows: 1fr auto auto 1fr; grid-template-areas: ". conste" "cab conste" "mandos conste" ". conste"; column-gap: clamp(24px, 4vw, 64px); }
+.opi__cab { grid-area: cab; text-align: left; margin: 0; max-width: none; }
+.opi__cab .subtitulo { margin-left: 0; text-align: left; max-width: 46ch; }
+.opi__cab .nota { justify-content: flex-start; margin-top: clamp(22px, 2.4vw, 32px); gap: 8px 14px; }
+.opi__cab .nota__x { font-size: 1.35rem; }
+.opi__cab .estrellas svg { width: 28px; height: 28px; }
+.opi__cab .nota__g { font-size: 1.05rem; }
+.opi .opi__mandos { grid-area: mandos; justify-content: flex-start; margin-top: clamp(22px, 2.4vw, 30px); }
+.opi .conste { grid-area: conste; --D: min(42vw, 600px); margin: 40px auto; }
+.opi .conste__centro { width: calc(var(--D) * .64); }
+.opi .cita blockquote { font-size: clamp(1.1rem, .92rem + .8vw, 1.75rem); line-height: 1.36; }
 @media (max-width: 899px) {
-  .opi__duo { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .opi__duo { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; grid-template-areas: "cab" "conste" "mandos"; }
   .opi__cab, .opi__cab .titulo--izq, .opi__cab .subtitulo { text-align: center; margin-inline: auto; }
-  .opi .conste { --D: min(84vw, 520px); }
+  .opi__cab .nota { justify-content: center; }
+  .opi .opi__mandos { justify-content: center; margin-top: 6px; }
+  .opi .conste { --D: min(84vw, 520px); margin: 36px auto 24px; }
 }
 .conste { --D: min(84vw, 700px); position: relative; width: var(--D); height: var(--D); margin: 44px auto 36px; display: grid; place-items: center; }
 .conste__orbita, .conste__caras { position: absolute; inset: 0; }
@@ -641,7 +648,16 @@ h1, h2, h3, h4 { font-family: var(--fd); font-weight: 700; line-height: 1.12; }
   .nota__x { font-size: 1.1rem; }
   .estrellas svg { width: 18px; height: 18px; }
 }
-@media (max-width: 599px) { .opi .conste { --D: 92vw; margin: 28px auto 12px; } .opi .conste__centro { width: min(100%, 360px); } }
+@media (max-width: 599px) {
+  .opi .conste { --D: min(88vw, 340px); margin: 34px auto 44px; }
+  .opi .conste__orbita { top: 50%; }
+  .opi .conste__centro { width: min(100%, 360px); }
+  .opi .opi__mandos { margin-top: 0; }
+  .opi__cab .nota { flex-wrap: nowrap; gap: 10px; }
+  .opi__cab .nota__x { font-size: 1.1rem; }
+  .opi__cab .estrellas svg { width: 20px; height: 20px; }
+  .opi__cab .nota__g { font-size: .95rem; white-space: nowrap; }
+}
 
 /* =====================================================================
    SU LEMA, COMO LLAMADA — lima con ondas
