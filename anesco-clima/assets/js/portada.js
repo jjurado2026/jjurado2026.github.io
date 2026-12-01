@@ -29,6 +29,29 @@
     });
   });
 
+  // Titular en dos líneas exactas, el mayor tamaño posible y el mismo en calor y en frío.
+  // Ordenador: cada frase en su línea; móvil: las dos frases seguidas, repartidas en dos líneas.
+  var titulos = $$('.portada__t', hero);
+  var ajustar = function () {
+    var movil = window.matchMedia('(max-width: 759px)').matches;
+    var cabe = function (px) {
+      return titulos.every(function (t) {
+        t.style.fontSize = px + 'px';
+        var lh = parseFloat(getComputedStyle(t).lineHeight) || px * 1.05;
+        if (t.offsetHeight > lh * 2 + 2) return false;
+        return $$('.linea', t).every(function (l) { return movil || l.scrollWidth <= l.clientWidth + 1; });
+      });
+    };
+    var lo = 16, hi = movil ? 46 : 80;
+    if (cabe(hi)) lo = hi;
+    else for (var k = 0; k < 14; k++) { var m = (lo + hi) / 2; if (cabe(m)) lo = m; else hi = m; }
+    titulos.forEach(function (t) { t.style.fontSize = Math.floor(lo * 10) / 10 + 'px'; });
+  };
+  ajustar();
+  if (d.fonts && d.fonts.ready) d.fonts.ready.then(ajustar);
+  var anchoAntes = window.innerWidth;
+  window.addEventListener('resize', function () { if (window.innerWidth !== anchoAntes) { anchoAntes = window.innerWidth; ajustar(); } });
+
   var reproducir = function () {
     vids.forEach(function (v) {
       if (!quieto && visible && v.getAttribute('data-modo-v') === modo) { var pr = v.play(); if (pr && pr.catch) pr.catch(function () {}); }

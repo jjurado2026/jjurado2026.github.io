@@ -23,7 +23,7 @@
 <script>
   /* Caducidad: a partir de esta fecha la página lleva al aviso. En local no caduca; ?caducada lo simula. */
   (function () {
-    var fin = Date.UTC(2026, 11, 6, 23, 0);
+    var fin = Date.UTC(2026, 11, 10, 23, 0);
     if (/[?&]caducada\b/.test(location.search) || (location.protocol !== 'file:' && !/^(localhost|127\.0\.0\.1)$/.test(location.hostname) && Date.now() >= fin)) {
       document.documentElement.style.display = 'none';
       location.replace('caducada.html');
@@ -43,7 +43,7 @@
 </script>
 <link rel="preload" href="assets/fonts/plus-jakarta-sans.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" as="image" href="assets/video/calor.webp">
-<link rel="stylesheet" href="assets/css/home.css?v=11">
+<link rel="stylesheet" href="assets/css/home.css?v=12">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -645,6 +645,6 @@
 </div>
 
 <script src="assets/js/home.js?v=11" defer></script>
-<script src="assets/js/portada.js?v=11" defer></script>
+<script src="assets/js/portada.js?v=12" defer></script>
 </body>
 </html>

@@ -225,13 +225,14 @@ h1, h2, h3, h4 { font-family: var(--fd); font-weight: 700; line-height: 1.12; }
 .portada__fondo { position: absolute; inset: 0; z-index: -1; overflow: hidden; background: var(--noche); }
 .portada__video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transform: scale(1.06); transition: opacity 1.2s ease, transform 2s var(--sale); }
 .portada__video.es-activo { opacity: 1; transform: none; }
-/* Izquierda oscura para el texto; arriba y abajo, un velo suave para la cabecera y la transición */
+/* Velo oscuro (algo más en el centro, donde va el texto); arriba y abajo, un velo suave para la cabecera y la transición */
 .portada__fondo::after { content: ''; position: absolute; inset: 0; z-index: 1; pointer-events: none;
   background:
-    linear-gradient(90deg, rgba(7, 26, 27, .92) 0%, rgba(7, 26, 27, .82) 30%, rgba(7, 26, 27, .42) 56%, rgba(7, 26, 27, .1) 80%, rgba(7, 26, 27, .04) 100%),
+    radial-gradient(75% 70% at 50% 52%, rgba(7, 26, 27, .74) 0%, rgba(7, 26, 27, .6) 60%, rgba(7, 26, 27, .5) 100%),
     linear-gradient(to bottom, rgba(7, 26, 27, .6) 0%, rgba(7, 26, 27, 0) 24%, rgba(7, 26, 27, 0) 76%, rgba(7, 26, 27, .55) 100%); }
 .portada__in { position: relative; }
-.portada__texto { display: grid; justify-items: start; gap: clamp(18px, 2.8svh, 32px); max-width: 740px; }
+.portada__texto { display: grid; grid-template-columns: minmax(0, 1fr); justify-items: center; gap: clamp(18px, 2.8svh, 32px); width: 100%; text-align: center; }
+.portada__textos { width: 100%; }
 
 /* Interruptor: Instalador de calefacción | de climatización (sus dos rótulos), con la barra del tiempo */
 .modo { position: relative; display: inline-grid; grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 5px; border-radius: 999px; background: rgba(7, 26, 27, .45); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .2); }
@@ -250,21 +251,22 @@ h1, h2, h3, h4 { font-family: var(--fd); font-weight: 700; line-height: 1.12; }
 .anima .portada.pausa .modo__b.es-activo .modo__barra, .anima .portada.fuera .modo__b.es-activo .modo__barra { animation-play-state: paused; }
 
 /* Titular y texto: los dos paneles ocupan el mismo sitio (nada salta al cambiar) */
-.portada__textos { display: grid; }
-.portada__panel { grid-area: 1 / 1; display: grid; align-content: center; gap: clamp(14px, 2.2svh, 24px); visibility: hidden; transition: visibility 0s .8s; }
+.portada__textos { display: grid; grid-template-columns: minmax(0, 1fr); }
+.portada__panel { grid-area: 1 / 1; display: grid; grid-template-columns: minmax(0, 1fr); align-content: center; gap: clamp(14px, 2.2svh, 24px); visibility: hidden; transition: visibility 0s .8s; }
 .portada__panel.es-activo { visibility: visible; transition: none; }
 .portada__t { font: 800 clamp(2.2rem, 1rem + 3.4vw, 4.5rem)/1.05 var(--fd); text-wrap: balance; text-shadow: 0 2px 30px rgba(7, 26, 27, .45); }
-.portada__t .linea { display: block; }
+.portada__t { width: 100%; }
+.portada__t .linea { display: block; white-space: nowrap; }
 .portada__t .linea--fina { font-weight: 300; color: #eef3f1; }
 .portada__t .p { display: inline-block; }
 .anima .portada__t .p { opacity: 0; transform: translateY(.5em); transition: opacity .45s ease, transform .9s var(--sale); }
 .anima .portada__panel.es-activo .portada__t .p { opacity: 1; transform: none; transition-delay: calc(var(--i, 0) * 45ms + .12s); }
-.portada__p { max-width: 46ch; font-size: clamp(1.02rem, .96rem + .3vw, 1.2rem); line-height: 1.6; color: var(--suave); }
+.portada__p { max-width: 50ch; margin-inline: auto; font-size: clamp(1.02rem, .96rem + .3vw, 1.2rem); line-height: 1.6; color: var(--suave); }
 .anima .portada__p { opacity: 0; transform: translateY(12px); transition: opacity .45s ease, transform .8s var(--sale); }
 .anima .portada__panel.es-activo .portada__p { opacity: 1; transform: none; transition-delay: .5s; }
 
 /* Llamadas: borde en reposo; al pasar se rellenan */
-.portada__ctas { display: flex; flex-wrap: wrap; gap: 12px; }
+.portada__ctas { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
 .portada__cta { position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 12px; min-height: 54px; padding: 0 28px; border-radius: 999px; border: 1.5px solid var(--acento); background: rgba(7, 26, 27, .35); color: #f2efe9; font-size: 16px; font-weight: 600; text-decoration: none; overflow: hidden; isolation: isolate; }
 .portada__cta--sec { border-color: rgba(242, 239, 233, .6); }
 .portada__cta::before { content: ''; position: absolute; inset: 0; z-index: -1; background: var(--acento); transform: scaleX(0); transform-origin: left; transition: transform .55s var(--sale); }
@@ -283,16 +285,14 @@ h1, h2, h3, h4 { font-family: var(--fd); font-weight: 700; line-height: 1.12; }
 
 /* Móvil y tableta en vertical: texto centrado sobre el vídeo, con el velo oscuro por igual */
 @media (max-width: 899px), (max-aspect-ratio: 4/5) {
-  .portada__texto { justify-items: center; text-align: center; max-width: 640px; margin-inline: auto; }
-  .portada__p { margin-inline: auto; }
-  .portada__ctas { justify-content: center; }
   .portada__fondo::after { background: linear-gradient(to bottom, rgba(7, 26, 27, .78) 0%, rgba(7, 26, 27, .62) 35%, rgba(7, 26, 27, .62) 65%, rgba(7, 26, 27, .85) 100%); }
 }
 @media (max-width: 599px) {
   .modo__largo { display: none; }
   .modo__corto { display: inline; }
   .modo__b { padding: 0 18px; min-height: 42px; }
-  .portada__t { font-size: clamp(1.9rem, 9vw, 2.7rem); }
+  .portada__t { font-size: clamp(1.5rem, 7vw, 2.2rem); }
+  .portada__t .linea { display: inline; white-space: normal; }
   .portada__p { font-size: 1rem; line-height: 1.55; }
   .portada__ctas { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); width: 100%; gap: 10px; }
   .portada__cta { min-height: 48px; padding: 0 14px; font-size: 15px; gap: 8px; }
