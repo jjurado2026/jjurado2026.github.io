@@ -16,10 +16,10 @@
 <link rel="preload" href="assets/fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/fraunces-italic.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/global.css?v=10.6">
-<link rel="stylesheet" href="assets/css/home.css?v=10.6">
-<link rel="stylesheet" href="assets/css/secciones.css?v=10.6">
-<link rel="stylesheet" href="assets/css/paginas.css?v=10.6">
+<link rel="stylesheet" href="assets/css/global.css?v=10.7">
+<link rel="stylesheet" href="assets/css/home.css?v=10.7">
+<link rel="stylesheet" href="assets/css/secciones.css?v=10.7">
+<link rel="stylesheet" href="assets/css/paginas.css?v=10.7">
 <script>
   document.documentElement.classList.add('js');
   if (/[?&]ss\b/.test(location.search)) document.documentElement.classList.add('ss');
@@ -59,6 +59,10 @@
           "@type": "Person",
           "name": "Pablo Cano",
           "jobTitle": "Músico y profesor de bajo RSM"
+        },
+        {
+          "@type": "Person",
+          "name": "General Soria"
         },
         {
           "@type": "Person",
@@ -238,7 +242,7 @@
     </a>
     <a class="liston" href="#david-arribas" data-liston="david-arribas" aria-label="David Arribas: leer su trayectoria" style="--i:4; --pos: 46% 18%">
       <img src="assets/img/prof4-david-720.webp" srcset="assets/img/prof4-david-480.webp 480w, assets/img/prof4-david-720.webp 720w" sizes="(min-width: 700px) 15vw, 40vw" width="720" height="900" alt="" decoding="async">
-      <span class="liston__pie"><span class="liston__nombre">David Arribas</span><span class="liston__inst">Teclado · Combo RSM</span></span>
+      <span class="liston__pie"><span class="liston__nombre">David Arribas</span><span class="liston__inst">Teclado · Combo RSM · Producción</span></span>
     </a>
     <a class="liston" href="#miguel-valenciano" data-liston="miguel-valenciano" aria-label="Miguel Valenciano: leer su trayectoria" style="--i:5; --pos: 40% 24%">
       <img src="assets/img/prof4-miguelv-640.webp" srcset="assets/img/prof4-miguelv-480.webp 480w, assets/img/prof4-miguelv-640.webp 640w" sizes="(min-width: 700px) 15vw, 40vw" width="640" height="800" alt="" decoding="async">
@@ -276,7 +280,8 @@
         <button class="pista" type="button" role="tab" id="tab-maga-lion" aria-controls="maga-lion" aria-selected="false" tabindex="-1"><img class="pista__cara" src="assets/img/prof4-maga-480.webp" width="48" height="60" alt="" loading="lazy" decoding="async"><span class="pista__txt"><span class="pista__n">Maga Lion</span><span class="pista__i">Combo RSM</span></span><span class="pista__eq" aria-hidden="true"><i></i><i></i><i></i></span></button>
         <button class="pista" type="button" role="tab" id="tab-jorge-rodriguez" aria-controls="jorge-rodriguez" aria-selected="false" tabindex="-1"><img class="pista__cara" src="assets/img/prof4-jorge-480.webp" width="48" height="60" alt="" loading="lazy" decoding="async"><span class="pista__txt"><span class="pista__n">Jorge Rodríguez</span><span class="pista__i">Saxo</span></span><span class="pista__eq" aria-hidden="true"><i></i><i></i><i></i></span></button>
         <button class="pista" type="button" role="tab" id="tab-pablo-cano" aria-controls="pablo-cano" aria-selected="false" tabindex="-1"><img class="pista__cara" src="assets/img/prof4-pablo-480.webp" width="48" height="60" alt="" loading="lazy" decoding="async"><span class="pista__txt"><span class="pista__n">Pablo Cano</span><span class="pista__i">Bajo</span></span><span class="pista__eq" aria-hidden="true"><i></i><i></i><i></i></span></button>
-        <button class="pista" type="button" role="tab" id="tab-david-arribas" aria-controls="david-arribas" aria-selected="false" tabindex="-1"><img class="pista__cara" src="assets/img/prof4-david-480.webp" width="48" height="60" alt="" loading="lazy" decoding="async"><span class="pista__txt"><span class="pista__n">David Arribas</span><span class="pista__i">Teclado · Combo RSM</span></span><span class="pista__eq" aria-hidden="true"><i></i><i></i><i></i></span></button>
+        <button class="pista" type="button" role="tab" id="tab-general-soria" aria-controls="general-soria" aria-selected="false" tabindex="-1"><span class="pista__cara pista__cara--ini" aria-hidden="true">GS</span><span class="pista__txt"><span class="pista__n">General Soria</span><span class="pista__i">Bajo</span></span><span class="pista__eq" aria-hidden="true"><i></i><i></i><i></i></span></button>
+        <button class="pista" type="button" role="tab" id="tab-david-arribas" aria-controls="david-arribas" aria-selected="false" tabindex="-1"><img class="pista__cara" src="assets/img/prof4-david-480.webp" width="48" height="60" alt="" loading="lazy" decoding="async"><span class="pista__txt"><span class="pista__n">David Arribas</span><span class="pista__i">Teclado · Combo RSM · Producción</span></span><span class="pista__eq" aria-hidden="true"><i></i><i></i><i></i></span></button>
         <button class="pista" type="button" role="tab" id="tab-miguel-valenciano" aria-controls="miguel-valenciano" aria-selected="false" tabindex="-1"><img class="pista__cara" src="assets/img/prof4-miguelv-480.webp" width="48" height="60" alt="" loading="lazy" decoding="async"><span class="pista__txt"><span class="pista__n">Miguel Valenciano</span><span class="pista__i">Batería</span></span><span class="pista__eq" aria-hidden="true"><i></i><i></i><i></i></span></button>
         <button class="pista" type="button" role="tab" id="tab-miguel-moreno" aria-controls="miguel-moreno" aria-selected="false" tabindex="-1"><img class="pista__cara" src="assets/img/prof4-miguelm-480.webp" width="48" height="60" alt="" loading="lazy" decoding="async"><span class="pista__txt"><span class="pista__n">Miguel Moreno</span><span class="pista__i">Batería</span></span><span class="pista__eq" aria-hidden="true"><i></i><i></i><i></i></span></button>
       </div>
@@ -326,10 +331,19 @@
         </div>
         <a class="boton boton--oro" href="index.html?instrumento=Bajo#reserva">Prueba una clase con Pablo</a>
       </div>
+      <div class="profe-p profe-p--texto" id="general-soria" role="tabpanel" aria-labelledby="tab-general-soria" tabindex="0">
+        <h3 class="profe-p__nombre">General Soria</h3>
+        <p class="profe-p__cargo">Clases de bajo presenciales en Madrid</p>
+        <div class="profe-p__clases"><span>Da clase de</span><ul><li><a href="instrumento-y-canto.html#bajo">Bajo</a></li></ul></div>
+        <div class="profe-p__bio">
+          <p><span class="pendiente">Foto y bio por llegar</span></p>
+        </div>
+        <a class="boton boton--oro" href="index.html?instrumento=Bajo#reserva">Prueba una clase de bajo</a>
+      </div>
       <div class="profe-p profe-p--texto" id="david-arribas" role="tabpanel" aria-labelledby="tab-david-arribas" tabindex="0">
         <h3 class="profe-p__nombre">David Arribas</h3>
         <p class="profe-p__cargo">Productor, compositor, intérprete, profesor de combo y teclado RSM</p>
-        <div class="profe-p__clases"><span>Da clase de</span><ul><li><a href="instrumento-y-canto.html#teclado">Teclado</a></li><li><a href="grupal.html#combo-rsm">Combo RSM</a></li></ul></div>
+        <div class="profe-p__clases"><span>Da clase de</span><ul><li><a href="instrumento-y-canto.html#teclado">Teclado</a></li><li><a href="grupal.html#combo-rsm">Combo RSM</a></li><li><a href="produccion-y-mezcla.html">Producción</a></li></ul></div>
         <div class="profe-p__bio">
           <p>Desde que cayó en sus manos una guitarra con 14 años, la música ha sido su mundo, su propósito, su salvación y la manera más certera de comunicarse y expresar, además de un refugio desde el que compartir y conocer a personas maravillosas.</p>
           <p>Como músico ha participado en bandas de diferentes estilos (principalmente Reggae y Soul) como Hotdrop, Mood Rakers, Blueskank, Sunnare, Bass Culture Players, Saravah, Rootskank, Un Cuento Propio… y comanda desde 2012 su proyecto personal Downtown Beat, donde aglutina a cantantes y músicos de la escena Reggae estatal de la talla de Emeterians, Payoh SoulRebel, Yeyo Pérez, High Paw, Natty Nature.</p>
@@ -527,7 +541,7 @@
 
 <p class="aviso-pronto" role="status" aria-live="polite" data-aviso-pronto></p>
 
-<script src="assets/js/main.js?v=10.6" defer></script>
-<script src="assets/js/paginas.js?v=10.6" defer></script>
+<script src="assets/js/main.js?v=10.7" defer></script>
+<script src="assets/js/paginas.js?v=10.7" defer></script>
 </body>
 </html>

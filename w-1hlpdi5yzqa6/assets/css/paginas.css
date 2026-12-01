@@ -2191,3 +2191,27 @@ html:not(.js) .visor__mando { display: none; }
   .visor__escena { aspect-ratio: 4 / 5; max-height: none; }
   .visor__texto { right: clamp(20px, 3.4vw, 52px); bottom: 56px; }
 }
+
+/* =====================================================================
+   v10.7 · PROFE SIN FOTO TODAVÍA (1-12-2026) — General Soria, profe nuevo de
+   bajo (presencial en Madrid). Hasta que lleguen su foto y su bio, sus
+   iniciales ocupan el sitio de la foto, en el mismo tamaño, con un filete de oro.
+   ===================================================================== */
+.cu-profe .cu-profe__ini,
+.pistas .pista__cara--ini {
+  display: grid;
+  place-items: center;
+  margin: 0;
+  border-radius: 9px;
+  background: rgba(242, 181, 49, .1);
+  box-shadow: inset 0 0 0 1px rgba(242, 181, 49, .45);
+  font-family: var(--f-display);
+  font-weight: 800;
+  line-height: 1;
+  color: var(--oro-texto);
+}
+.cu-profe .cu-profe__ini { width: 58px; height: 72px; font-size: 1.3rem; transition: transform 700ms var(--muelle); }
+@media (hover: hover) { .cu-profe:hover .cu-profe__ini { transform: scale(1.06) rotate(-2deg); } }
+.cu-profe .pendiente { display: table; margin: 6px 0 0; }
+.pistas .pista__cara--ini { width: 48px; height: 60px; font-size: 1.05rem; }
+@media (max-width: 959px) { .pistas .pista__cara--ini { width: 40px; height: 50px; font-size: .9rem; } }
