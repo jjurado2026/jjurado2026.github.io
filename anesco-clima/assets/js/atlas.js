@@ -1,34 +1,22 @@
 /* =====================================================================
-   Anesco Clima — hero «Atlas de sistemas» (v4)
-   La composición del prompt «Perihelio · Atlas» (pieza grande abajo en el
-   centro, vecinas asomando por los lados, título que se rehace letra a letra,
-   todo se tiñe con el color de cada uno y panel de instrumentos), pero con
-   las FOTOS de sus servicios en arcos en vez de planetas. Datos: su
-   «Comparativa de Sistemas de Calefacción», literales.
+   Anesco Clima — hero «Atlas de sistemas» (v5)
+   La idea del prompt «Perihelio · Atlas» (pieza grande en el centro,
+   vecinas asomando por los lados, título que se rehace letra a letra, todo
+   se tiñe con el color de cada uno) con las FOTOS de sus servicios en
+   cuadros redondeados. Debajo, solo cuatro datos de su «Comparativa de
+   Sistemas de Calefacción», literales, en una línea discreta.
+   El carrusel sigue al dedo o al ratón al arrastrar.
    ===================================================================== */
 const MUNDOS = [
-  { nombre: 'Energía Solar Térmica', corto: 'Energía Solar', lineas: ['Energía Solar', 'Térmica'], url: 'https://www.anescoclima.com/calefaccion/energia-solar-termica/', acento: '#9fd25a',
-    coste: 'Alto', eficiencia: 'Alta', mantenimiento: 'Bajo', usos: 'Calefacción y ACS', renovable: 'Sí', renovableNota: '100% renovable', ideal: 'Hogares en climas soleados que buscan reducir el consumo eléctrico.' },
-  { nombre: 'Calderas', corto: 'Calderas', lineas: ['Calderas'], url: 'https://www.anescoclima.com/calefaccion/calderas/', acento: '#ecc59c',
-    coste: 'Moderado-Alto', eficiencia: 'Media-Alta', mantenimiento: 'Medio', usos: 'Calefacción y ACS', renovable: 'Sí / No', renovableNota: 'Biomasa: Sí; otros: No', ideal: 'Viviendas con suministro de gas o que prefieren un sistema tradicional.' },
-  { nombre: 'Estufas de Pellets y Chimeneas de Biomasa', corto: 'Estufas de Pellets', lineas: ['Estufas de Pellets', 'y Chimeneas de Biomasa'], url: 'https://www.anescoclima.com/calefaccion/estufas-de-pellets/', acento: '#9fd25a',
-    coste: 'Moderado', eficiencia: 'Alta', mantenimiento: 'Medio', usos: 'Solo Calefacción', renovable: 'Sí', renovableNota: 'Renovable', ideal: 'Espacios con fácil acceso a biomasa y almacenamiento de pellets.' },
-  { nombre: 'Radiadores Eléctricos', corto: 'Radiadores', lineas: ['Radiadores', 'Eléctricos'], url: 'https://www.anescoclima.com/calefaccion/radiadores-electricos/', acento: '#e4e9ea',
-    coste: 'Bajo', eficiencia: 'Media', mantenimiento: 'Bajo', usos: 'Solo Calefacción', renovable: 'No', renovableNota: 'Electricidad convencional', ideal: 'Estancias pequeñas o de uso ocasional.' },
-  { nombre: 'Suelo Radiante', corto: 'Suelo Radiante', lineas: ['Suelo Radiante'], url: 'https://www.anescoclima.com/calefaccion/suelo-radiante/', acento: '#9fd25a',
-    coste: 'Moderado-Alto', eficiencia: 'Alta', mantenimiento: 'Bajo', usos: 'Solo Calefacción', renovable: 'Sí', renovableNota: 'Con aerotermia/solar', ideal: 'Hogares que buscan una calefacción eficiente y sin radiadores a la vista.' },
-  { nombre: 'Aerotermia', corto: 'Aerotermia', lineas: ['Aerotermia'], url: 'https://www.anescoclima.com/calefaccion/aerotermia/', acento: '#9fd25a',
-    coste: 'Alto', eficiencia: 'Muy alta', mantenimiento: 'Bajo', usos: 'Calefacción, refrigeración y ACS', renovable: 'Sí', renovableNota: '100% renovable', ideal: 'Hogares que buscan una solución todo en uno para calefacción, agua caliente y refrigeración.' },
-  { nombre: 'Bombas de Calor', corto: 'Bombas de Calor', lineas: ['Bombas de Calor'], url: 'https://www.anescoclima.com/calefaccion/bombas-de-calor/', acento: '#6fbdf0',
-    coste: 'Alto', eficiencia: 'Alta', mantenimiento: 'Bajo', usos: 'Calefacción y refrigeración', renovable: 'Sí', renovableNota: 'Renovable (aerotermia)', ideal: 'Hogares en climas moderados que buscan una solución para todo el año.' },
+  { nombre: 'Energía Solar Térmica', corto: 'Energía Solar', lineas: ['Energía Solar', 'Térmica'], url: 'https://www.anescoclima.com/calefaccion/energia-solar-termica/', acento: '#9fd25a', coste: 'Alto', eficiencia: 'Alta', mantenimiento: 'Bajo', renovable: 'Sí' },
+  { nombre: 'Calderas', corto: 'Calderas', lineas: ['Calderas'], url: 'https://www.anescoclima.com/calefaccion/calderas/', acento: '#ecc59c', coste: 'Moderado-Alto', eficiencia: 'Media-Alta', mantenimiento: 'Medio', renovable: 'Sí / No' },
+  { nombre: 'Estufas de Pellets y Chimeneas de Biomasa', corto: 'Estufas de Pellets', lineas: ['Estufas de Pellets', 'y Chimeneas de Biomasa'], url: 'https://www.anescoclima.com/calefaccion/estufas-de-pellets/', acento: '#9fd25a', coste: 'Moderado', eficiencia: 'Alta', mantenimiento: 'Medio', renovable: 'Sí' },
+  { nombre: 'Radiadores Eléctricos', corto: 'Radiadores', lineas: ['Radiadores', 'Eléctricos'], url: 'https://www.anescoclima.com/calefaccion/radiadores-electricos/', acento: '#e4e9ea', coste: 'Bajo', eficiencia: 'Media', mantenimiento: 'Bajo', renovable: 'No' },
+  { nombre: 'Suelo Radiante', corto: 'Suelo Radiante', lineas: ['Suelo Radiante'], url: 'https://www.anescoclima.com/calefaccion/suelo-radiante/', acento: '#9fd25a', coste: 'Moderado-Alto', eficiencia: 'Alta', mantenimiento: 'Bajo', renovable: 'Sí' },
+  { nombre: 'Aerotermia', corto: 'Aerotermia', lineas: ['Aerotermia'], url: 'https://www.anescoclima.com/calefaccion/aerotermia/', acento: '#9fd25a', coste: 'Alto', eficiencia: 'Muy alta', mantenimiento: 'Bajo', renovable: 'Sí' },
+  { nombre: 'Bombas de Calor', corto: 'Bombas de Calor', lineas: ['Bombas de Calor'], url: 'https://www.anescoclima.com/calefaccion/bombas-de-calor/', acento: '#6fbdf0', coste: 'Alto', eficiencia: 'Alta', mantenimiento: 'Bajo', renovable: 'Sí' },
 ];
 const N = MUNDOS.length, MEDIO = Math.floor(N / 2), INICIO = 5;
-const NIVEL = {
-  eficiencia: { 'Media': 1, 'Media-Alta': 2, 'Alta': 3, 'Muy alta': 4 },
-  coste: { 'Bajo': 1, 'Moderado': 2, 'Moderado-Alto': 3, 'Alto': 4 },
-  mantenimiento: { 'Bajo': 1, 'Medio': 2 },
-};
-const pad = n => String(n).padStart(2, '0');
 const EASE = 'cubic-bezier(.16,1,.3,1)';
 
 const $ = id => document.getElementById(id);
@@ -47,7 +35,6 @@ function colocar() {
     if (Math.abs(d) <= 2) { const img = f.querySelector('img'); if (img.loading === 'lazy') img.loading = 'eager'; }
   });
 }
-function nivel(el, n, de) { el.querySelectorAll('i').forEach((s, k) => s.classList.toggle('lleno', k < n)); el.setAttribute('data-de', de); }
 function render(i) {
   const m = MUNDOS[i];
   hero.style.setProperty('--acento', m.acento);
@@ -60,28 +47,15 @@ function render(i) {
     return ln;
   }));
   const pi = (i + N - 1) % N, ni = (i + 1) % N;
-  $('atlas-prev-num').textContent = pad(pi + 1);
-  $('atlas-next-num').textContent = pad(ni + 1);
-  $('atlas-prev-nombre').textContent = MUNDOS[pi].nombre;
-  $('atlas-next-nombre').textContent = MUNDOS[ni].nombre;
   $('atlas-prev').setAttribute('aria-label', 'Sistema anterior: ' + MUNDOS[pi].nombre);
   $('atlas-next').setAttribute('aria-label', 'Sistema siguiente: ' + MUNDOS[ni].nombre);
   const cta = $('atlas-cta');
   cta.href = m.url;
   cta.querySelectorAll('[data-cta]').forEach(s => { s.textContent = 'Info ' + m.corto; });
-  cta.setAttribute('aria-label', 'Información sobre ' + m.nombre);
-  $('v-eficiencia').textContent = m.eficiencia; nivel($('n-eficiencia'), NIVEL.eficiencia[m.eficiencia], 4);
-  $('v-coste').textContent = m.coste; nivel($('n-coste'), NIVEL.coste[m.coste], 4);
-  $('v-mantenimiento').textContent = m.mantenimiento; nivel($('n-mantenimiento'), NIVEL.mantenimiento[m.mantenimiento], 2);
-  const usos = m.usos.toLowerCase(), u = [/calefacci/.test(usos), /refrigeraci/.test(usos), /acs/.test(usos)];
-  $('v-usos').textContent = u.filter(Boolean).length;
-  $('u-usos').textContent = u.filter(Boolean).length === 1 ? 'uso' : 'usos';
-  document.querySelectorAll('#n-usos [data-uso]').forEach((s, k) => s.classList.toggle('lleno', u[k]));
-  $('t-usos').textContent = m.usos;
+  $('v-eficiencia').textContent = m.eficiencia;
+  $('v-coste').textContent = m.coste;
+  $('v-mantenimiento').textContent = m.mantenimiento;
   $('v-renovable').textContent = m.renovable;
-  $('t-renovable').textContent = m.renovableNota;
-  $('n-renovable').style.setProperty('--r', m.renovable === 'Sí' ? 1 : m.renovable === 'No' ? 0 : 0.5);
-  $('v-ideal').textContent = m.ideal;
   colocar();
   ajustar();
 }
@@ -94,16 +68,17 @@ function ajustar() {
 }
 let anchoAntes = innerWidth;
 addEventListener('resize', () => { if (innerWidth !== anchoAntes) { anchoAntes = innerWidth; ajustar(); } });
-document.fonts && document.fonts.ready.then(ajustar);
+if (document.fonts) document.fonts.ready.then(ajustar);
+
 function animarTexto(dir) {
   const y = dir > 0 ? 40 : -40;
   titulo.querySelectorAll('[data-l]').forEach((el, k) => el.animate(
     [{ opacity: 0, transform: `translateY(${y}%)` }, { opacity: 1, transform: 'none' }],
-    { duration: 850, delay: k * 32, easing: EASE, fill: 'backwards' }));
+    { duration: 850, delay: k * 30, easing: EASE, fill: 'backwards' }));
   panel.querySelectorAll('[data-v]').forEach((el, k) => {
     el.getAnimations().forEach(a => a.cancel());
-    el.animate([{ opacity: 0, transform: 'translateY(10px)' }, { opacity: 1, transform: 'none' }],
-      { duration: 700, delay: 280 + k * 60, easing: EASE, fill: 'backwards' });
+    el.animate([{ opacity: 0, transform: 'translateY(8px)' }, { opacity: 1, transform: 'none' }],
+      { duration: 650, delay: 260 + k * 70, easing: EASE, fill: 'backwards' });
   });
 }
 function ir(d, o) { irA((cur + d + N) % N, d, o); }
@@ -127,16 +102,43 @@ if (document.documentElement.classList.contains('anim-atlas')) {
 requestAnimationFrame(() => requestAnimationFrame(() => hero.classList.add('listo')));
 
 for (const [id, d] of [['atlas-prev', -1], ['atlas-next', 1]]) $(id).addEventListener('click', () => ir(d));
-fotos.forEach((f, i) => f.addEventListener('click', () => { const d = wrapD(i); if (d !== 0) irA(i, Math.sign(d)); }));
-// Arrastrar o deslizar sobre las fotos cambia de sistema
-let x0 = null, y0 = 0;
-escena.addEventListener('pointerdown', e => { x0 = e.clientX; y0 = e.clientY; ultimo = Date.now(); });
-escena.addEventListener('pointerup', e => {
-  if (x0 === null) return;
-  const dx = e.clientX - x0, dy = e.clientY - y0; x0 = null;
-  if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) ir(dx < 0 ? 1 : -1);
+
+/* Arrastrar: las fotos siguen al dedo o al ratón; al soltar, pasa de sistema si se ha arrastrado lo bastante */
+let x0 = null, y0 = 0, dx = 0, arrastra = false, pid = null, sinClic = false;
+escena.addEventListener('pointerdown', e => {
+  if (e.button !== 0) return;
+  x0 = e.clientX; y0 = e.clientY; dx = 0; arrastra = false; pid = e.pointerId; ultimo = Date.now();
 });
-escena.addEventListener('pointercancel', () => { x0 = null; });
+escena.addEventListener('pointermove', e => {
+  if (x0 === null || e.pointerId !== pid) return;
+  const mx = e.clientX - x0, my = e.clientY - y0;
+  if (!arrastra) {
+    if (Math.abs(mx) > 8 && Math.abs(mx) > Math.abs(my)) { arrastra = true; escena.classList.add('arrastra'); try { escena.setPointerCapture(pid); } catch (_) {} }
+    else if (Math.abs(my) > 12) { x0 = null; return; }
+    else return;
+  }
+  dx = mx;
+  escena.style.setProperty('--arr', Math.round(dx * 0.9) + 'px');
+  ultimo = Date.now();
+});
+function soltar() {
+  if (x0 === null) return;
+  x0 = null;
+  escena.classList.remove('arrastra');
+  if (arrastra) {
+    const umbral = Math.min(90, escena.clientWidth * 0.12);
+    if (Math.abs(dx) > umbral) ir(dx < 0 ? 1 : -1);
+    escena.style.setProperty('--arr', '0px');
+    sinClic = true; setTimeout(() => { sinClic = false; }, 60);
+  }
+  arrastra = false;
+}
+escena.addEventListener('pointerup', soltar);
+escena.addEventListener('pointercancel', soltar);
+escena.addEventListener('lostpointercapture', e => { if (e.target === escena) soltar(); });
+// Tocar una foto de los lados la trae al centro
+fotos.forEach((f, i) => f.addEventListener('click', () => { if (sinClic) return; const d = wrapD(i); if (d !== 0) irA(i, Math.sign(d)); }));
+
 addEventListener('keydown', e => {
   if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey || e.target.closest('input, textarea, select, [contenteditable], [role="tab"]')) return;
   const r = hero.getBoundingClientRect(); if (r.bottom < 80 || r.top > innerHeight * 0.5) return;
@@ -145,7 +147,6 @@ addEventListener('keydown', e => {
 let visible = true;
 new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible) ultimo = Date.now(); hero.classList.toggle('fuera', !visible); }).observe(hero);
 document.addEventListener('visibilitychange', () => { if (!document.hidden) ultimo = Date.now(); });
-panel.addEventListener('pointerenter', () => { ultimo = Date.now(); });
 setInterval(() => {
-  if (!RM && visible && !document.hidden && !hero.querySelector(':focus-visible') && !panel.matches(':hover') && Date.now() - ultimo > 8000) ir(1, { auto: true });
+  if (!RM && visible && !document.hidden && x0 === null && !hero.querySelector(':focus-visible') && !escena.matches(':hover') && Date.now() - ultimo > 8000) ir(1, { auto: true });
 }, 500);

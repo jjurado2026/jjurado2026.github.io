@@ -1,4 +1,4 @@
-/* Anesco Clima & Renovables — home (v4). Todo menos el atlas (atlas.js). JavaScript puro. */
+/* Anesco Clima & Renovables — home (v5). Todo menos el atlas (atlas.js). JavaScript puro. */
 (function () {
   'use strict';
   window.ANESCO = true;
@@ -10,7 +10,7 @@
   var IO = 'IntersectionObserver' in window;
 
   /* ---------- Botón «Brote» ---------- */
-  $$('.zonas__lista a').forEach(function (a, i) { a.classList.add('boton'); a.setAttribute('data-boton', ''); a.parentNode.style.setProperty('--i', i); });
+  $$('.zonas__lista li').forEach(function (li, i) { li.style.setProperty('--i', i); });
   $$('[data-boton]').forEach(function (b) {
     var cara = d.createElement('span');
     cara.className = 'boton__cara';
@@ -54,7 +54,7 @@
   $$('[data-eje]').forEach(function (t) { partir(t, t.classList.contains('titulo--izq')); });
 
   /* ---------- Revelados que se repiten ---------- */
-  var revelables = $$('[data-revela], [data-eje], [data-giros], [data-arco], [data-espejo]');
+  var revelables = $$('[data-revela], [data-eje], [data-giros], [data-arco], [data-espejo], [data-tambor]');
   if (quieto || !IO) revelables.forEach(function (el) { el.classList.add('visto'); });
   else {
     var enciende = new IntersectionObserver(function (es) {
@@ -76,7 +76,7 @@
     var centro = new IntersectionObserver(function (es) {
       es.forEach(function (e) { e.target.classList.toggle('toque', e.isIntersecting); });
     }, { rootMargin: '-40% 0px -40% 0px' });
-    $$('.bloque--dato, .giro').forEach(function (el) { centro.observe(el); });
+    $$('.bloque, .giro, .lado, .reno__foto, .datos a, .datos__f').forEach(function (el) { centro.observe(el); });
   }
 
   /* ---------- Cabecera ---------- */
@@ -97,8 +97,8 @@
     var b = $('.menu__flecha', g), t;
     b.addEventListener('click', function () { if (b.getAttribute('aria-expanded') === 'true') cerrarGrupos(); else abrirGrupo(g); });
     if (!tactil) {
-      g.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') { clearTimeout(t); abrirGrupo(g); } });
-      g.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse') { t = setTimeout(function () { cerrarGrupos(); }, 220); } });
+      g.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') { clearTimeout(t); t = setTimeout(function () { abrirGrupo(g); }, 140); } });
+      g.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse') { clearTimeout(t); t = setTimeout(function () { cerrarGrupos(); }, 200); } });
     }
     g.addEventListener('focusout', function (e) { if (!g.contains(e.relatedTarget)) { b.setAttribute('aria-expanded', 'false'); $('.dd', g).classList.remove('abierto'); } });
   });
@@ -263,60 +263,41 @@
     aLaVista(conste, function (v) { oVisible = v; sigueCita(); });
   }
 
-  /* ---------- Preguntas frecuentes: la tarjeta abre su respuesta, centrada, desde donde está ---------- */
-  var dudas = $('[data-dudas]');
-  if (dudas) {
-    var bDudas = $$('[data-duda]', dudas), resp = $('[data-respuesta]', dudas), rIn = $('.respuesta__in', resp);
-    var rN = $('[data-resp-n]', resp), rT = $('[data-resp-t]', resp), rP = $('[data-resp-p]', resp), rCerrar = $('[data-cerrar]', resp);
-    var dActiva = -1, dCierre = null, ND = bDudas.length;
-    var esMovil = function () { return window.matchMedia('(max-width: 599px)').matches; };
-    var llenar = function (k) {
-      var b = bDudas[k];
-      rN.textContent = $('.duda__n', b).textContent;
-      rT.textContent = $('.duda__q', b).textContent;
-      rP.textContent = b.parentNode.querySelector('.duda__r').textContent;
-      bDudas.forEach(function (x, i) { x.setAttribute('aria-expanded', i === k ? 'true' : 'false'); });
-    };
-    var abrirDuda = function (k) {
-      clearTimeout(dCierre);
-      var b = bDudas[k], cr = dudas.getBoundingClientRect(), br = b.getBoundingClientRect();
-      dActiva = k; llenar(k);
-      if (esMovil()) { rIn.style.setProperty('--ox', '50%'); rIn.style.setProperty('--oy', '50%'); html.style.overflow = 'hidden'; }
-      else { rIn.style.setProperty('--ox', (br.left - cr.left + br.width / 2) + 'px'); rIn.style.setProperty('--oy', (br.top - cr.top + br.height / 2) + 'px'); }
-      resp.classList.remove('cierra'); resp.hidden = false; void resp.offsetWidth; resp.classList.add('abre');
-      dudas.classList.add('con-respuesta');
-      rCerrar.focus({ preventScroll: true });
-    };
-    var cerrarDuda = function () {
-      if (resp.hidden) return;
-      var k = dActiva; dActiva = -1;
-      bDudas.forEach(function (x) { x.setAttribute('aria-expanded', 'false'); });
-      dudas.classList.remove('con-respuesta');
-      html.style.overflow = '';
-      resp.classList.remove('abre'); resp.classList.add('cierra');
-      dCierre = setTimeout(function () { resp.hidden = true; resp.classList.remove('cierra'); }, quieto ? 0 : 340);
-      if (k > -1) bDudas[k].focus({ preventScroll: true });
-    };
-    var cambiar = function (paso) {
-      var k = (dActiva + paso + ND) % ND; dActiva = k; llenar(k);
-      if (!quieto && rIn.animate) [rN, rT, rP].forEach(function (el, i) {
-        el.animate([{ opacity: 0, transform: 'translateX(' + (paso * 28) + 'px)' }, { opacity: 1, transform: 'none' }], { duration: 520, delay: i * 50, easing: 'cubic-bezier(.16,1,.3,1)', fill: 'backwards' });
+  /* ---------- Preguntas frecuentes: el tambor gira y la pregunta elegida pasa por el visor ---------- */
+  var tambor = $('[data-tambor]');
+  if (tambor) {
+    var qs = $$('.tambor__q', tambor), rs = $$('.tambor__r', tambor), NQ = qs.length, qActiva = 0;
+    var girar = function (k, enfocar) {
+      qActiva = (k + NQ) % NQ;
+      qs.forEach(function (q, i) {
+        var dd = ((((i - qActiva) % NQ) + NQ + 3) % NQ) - 3;
+        q.setAttribute('data-d', dd);
+        q.setAttribute('aria-selected', dd === 0 ? 'true' : 'false');
+        q.setAttribute('tabindex', dd === 0 ? '0' : '-1');
       });
+      rs.forEach(function (r, i) { r.classList.toggle('es-activa', i === qActiva); if (i === qActiva) r.removeAttribute('aria-hidden'); else r.setAttribute('aria-hidden', 'true'); });
+      if (enfocar) qs[qActiva].focus({ preventScroll: true });
     };
-    bDudas.forEach(function (b, k) { b.addEventListener('click', function () { if (dActiva === k) cerrarDuda(); else abrirDuda(k); }); });
-    rCerrar.addEventListener('click', cerrarDuda);
-    $('[data-resp-prev]', resp).addEventListener('click', function () { cambiar(-1); });
-    $('[data-resp-next]', resp).addEventListener('click', function () { cambiar(1); });
-    $('a', resp).addEventListener('click', cerrarDuda);
-    resp.addEventListener('click', function (e) { if (e.target === resp) cerrarDuda(); });
-    d.addEventListener('keydown', function (e) {
-      if (resp.hidden) return;
-      if (e.key === 'Escape') cerrarDuda();
-      else if (e.key === 'ArrowRight' && resp.contains(d.activeElement)) cambiar(1);
-      else if (e.key === 'ArrowLeft' && resp.contains(d.activeElement)) cambiar(-1);
+    qs.forEach(function (q, i) {
+      q.addEventListener('click', function () { if (i !== qActiva) girar(i); });
+      q.addEventListener('keydown', function (e) {
+        if (e.key === 'ArrowDown' || e.key === 'ArrowRight') { e.preventDefault(); girar(qActiva + 1, true); }
+        if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') { e.preventDefault(); girar(qActiva - 1, true); }
+        if (e.key === 'Home') { e.preventDefault(); girar(0, true); }
+        if (e.key === 'End') { e.preventDefault(); girar(NQ - 1, true); }
+      });
     });
-    // Si el navegador encuentra el texto de una respuesta (Ctrl+F), se abre esa tarjeta
-    $$('.duda__r', dudas).forEach(function (r, k) { r.addEventListener('beforematch', function () { setTimeout(function () { r.hidden = 'until-found'; abrirDuda(k); }, 0); }); });
+    $('[data-tambor-prev]', tambor).addEventListener('click', function () { girar(qActiva - 1); });
+    $('[data-tambor-next]', tambor).addEventListener('click', function () { girar(qActiva + 1); });
+    // Con el dedo: deslizar a un lado también gira
+    var tx0 = null, ty0 = 0, rueda = $('.tambor__rueda', tambor);
+    rueda.addEventListener('touchstart', function (e) { tx0 = e.touches[0].clientX; ty0 = e.touches[0].clientY; }, { passive: true });
+    rueda.addEventListener('touchend', function (e) {
+      if (tx0 === null) return;
+      var dx = e.changedTouches[0].clientX - tx0, dy = e.changedTouches[0].clientY - ty0; tx0 = null;
+      if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) girar(qActiva + (dx < 0 ? 1 : -1));
+    }, { passive: true });
+    girar(0);
   }
 
   /* ---------- Zonas: los puntos del radar, en su posición real desde la sede ---------- */
@@ -329,7 +310,8 @@
       p.style.left = (50 + x * ESC) + '%'; p.style.top = (50 - y * ESC) + '%';
       var ang = (Math.atan2(x, y) * 180 / Math.PI + 360) % 360;
       p.style.setProperty('--retraso', (ang / 360 * 6).toFixed(2) + 's');
-      var b = d.createElement('b'); b.textContent = $('a', li).textContent;
+      $('a', li).style.setProperty('--retraso', (ang / 360 * 6).toFixed(2) + 's');
+      var b = d.createElement('b'); b.textContent = $('a', li).textContent.trim();
       p.appendChild(d.createElement('i')); p.appendChild(b);
       radar.appendChild(p);
       var a = $('a', li);
