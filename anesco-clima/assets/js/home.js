@@ -1,4 +1,4 @@
-/* Anesco Clima & Renovables — home (v7). Todo menos el atlas (atlas.js). JavaScript puro. */
+/* Anesco Clima & Renovables — home (v8). Todo menos el atlas (atlas.js). JavaScript puro. */
 (function () {
   'use strict';
   window.ANESCO = true;
@@ -74,7 +74,7 @@
   /* ---------- En táctil, lo del cursor se dispara al cruzar el centro de la pantalla ---------- */
   if (tactil && !quieto && IO) {
     var centro = new IntersectionObserver(function (es) {
-      es.forEach(function (e) { e.target.classList.toggle('toque', e.isIntersecting); });
+      es.forEach(function (e) { e.target.classList.toggle('toque', e.isIntersecting); if (!e.isIntersecting) { var b = e.target.querySelector('[data-giro]'); if (b) b.setAttribute('aria-pressed', 'false'); } });
     }, { rootMargin: '-40% 0px -40% 0px' });
     $$('.bloque, .giro, .lado, .reno__foto, .datos a, .datos__f').forEach(function (el) { centro.observe(el); });
   }
@@ -140,26 +140,36 @@
     if (d.fonts && d.fonts.ready) d.fonts.ready.then(comprobar);
   });
 
-  /* ---------- Ventajas de la aerotermia: tarjetas que giran (igual que en la v2) ---------- */
+  /* ---------- Ventajas de la aerotermia: tarjetas que giran.
+     Al llegar, cada una enseña su información y vuelve al logo (demostración);
+     mientras dura, el cursor y los toques no la interrumpen. Después, el cursor
+     (o, en el móvil, cruzar el centro de la pantalla) enseña la información. ---------- */
   var giros = $('[data-giros]');
   if (giros) {
+    var cartas = $$('.giro', giros);
     $$('[data-giro]', giros).forEach(function (g) {
       g.addEventListener('click', function (e) {
+        if (giros.classList.contains('demo')) return;
         if (tactil || e.detail === 0) g.setAttribute('aria-pressed', g.getAttribute('aria-pressed') === 'true' ? 'false' : 'true');
       });
     });
     var demo = [];
+    var paraDemo = function () { demo.forEach(clearTimeout); demo = []; giros.classList.remove('demo'); cartas.forEach(function (g) { g.classList.remove('auto'); }); };
     giros.addEventListener('visto', function () {
-      if (quieto || tactil) return;
-      $$('.giro', giros).forEach(function (g, i) {
-        demo.push(setTimeout(function () { if (!g.matches(':hover')) g.classList.add('auto'); }, 900 + i * 420));
-        demo.push(setTimeout(function () { g.classList.remove('auto'); }, 2700 + i * 420));
+      if (quieto) return;
+      paraDemo();
+      giros.classList.add('demo');
+      cartas.forEach(function (g, i) {
+        $('[data-giro]', g).setAttribute('aria-pressed', 'false');
+        demo.push(setTimeout(function () { g.classList.add('auto'); }, 700 + i * 450));
+        demo.push(setTimeout(function () { g.classList.remove('auto'); }, 700 + i * 450 + 1900));
       });
+      demo.push(setTimeout(function () { giros.classList.remove('demo'); }, 700 + (cartas.length - 1) * 450 + 1900 + 1000));
     });
-    giros.addEventListener('fuera', function () { demo.forEach(clearTimeout); demo = []; $$('.giro', giros).forEach(function (g) { g.classList.remove('auto'); }); });
+    giros.addEventListener('fuera', paraDemo);
   }
 
-  /* ---------- Instalador y mantenimiento: sus dos vídeos, en espejo ---------- */
+    /* ---------- Instalador y mantenimiento: sus dos vídeos, en espejo ---------- */
   var espejo = $('[data-espejo]');
   if (espejo) {
     var vEsp = $$('video', espejo), eje = $('.espejo__eje', espejo);
@@ -266,14 +276,14 @@
   /* ---------- Preguntas frecuentes: conversación tipo WhatsApp ---------- */
   var chat = $('[data-chat]');
   if (chat) {
-    var ps = $$('.chat__p', chat), hilo = $('.chat__hilo', chat), est = $('[data-chat-estado]', chat), conv = $('.chat__conv', chat);
+    var ps = $$('.pregunta', chat), hilo = $('.chat__hilo', chat), est = $('[data-chat-estado]', chat), conv = $('.chat', chat);
     var VISTOS = '<svg aria-hidden="true"><use href="#i-vistos"/></svg>';
     var hora = function () { var t = new Date(); return ('0' + t.getHours()).slice(-2) + ':' + ('0' + t.getMinutes()).slice(-2); };
     var esperar = function (ms) { return new Promise(function (r) { setTimeout(r, quieto ? 0 : ms); }); };
     var desborda = function () { hilo.classList.toggle('desborda', hilo.scrollHeight > hilo.clientHeight + 2); };
     var bajar = function (el) { hilo.scrollTo({ top: el ? el.offsetTop - 14 : hilo.scrollHeight, behavior: quieto ? 'auto' : 'smooth' }); };
     var siguiente = function () {
-      var sig = ps.filter(function (x) { return !x.classList.contains('leida'); })[0];
+      var sig = ps.filter(function (x) { return !x.classList.contains('enviada'); })[0];
       ps.forEach(function (x) { x.classList.toggle('siguiente', x === sig); });
     };
     var burbuja = function (clase, contenido) { var b = d.createElement('div'); b.className = clase; b.innerHTML = contenido; hilo.appendChild(b); desborda(); return b; };
@@ -283,11 +293,11 @@
       ps.forEach(function (x) { x.classList.toggle('activa', x === p); });
       // Si ya se preguntó, se vuelve a ella en la conversación
       if (hechas[k]) { bajar(hechas[k]); hechas[k].classList.remove('resalta'); void hechas[k].offsetWidth; hechas[k].classList.add('resalta'); return Promise.resolve(); }
-      var q = $('.chat__pt b', p).textContent, r = p.parentNode.querySelector('.chat__r').innerHTML, h = hora();
+      var q = $('.pregunta__t', p).textContent, r = p.parentNode.querySelector('.chat__r').innerHTML, h = hora();
       var yo = burbuja('burbuja burbuja--yo', '<p></p><span class="burbuja__pie"><time>' + h + '</time>' + VISTOS + '</span>');
       $('p', yo).textContent = q;
       hechas[k] = yo;
-      p.classList.add('leida'); $('.chat__hora', p).textContent = h; siguiente();
+      p.classList.add('enviada'); siguiente();
       bajar();
       return esperar(500).then(function () {
         yo.classList.add('leida');

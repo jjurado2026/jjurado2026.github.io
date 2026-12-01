@@ -44,7 +44,7 @@
 </script>
 <link rel="preload" href="assets/fonts/plus-jakarta-sans.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" as="image" href="assets/img/h-aerotermia-1024.webp">
-<link rel="stylesheet" href="assets/css/home.css?v=7">
+<link rel="stylesheet" href="assets/css/home.css?v=8">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -81,6 +81,8 @@
   <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 8h16M4 16h16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
   <symbol id="i-cerrar" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
   <symbol id="i-vistos" viewBox="0 0 24 16"><path d="m1.5 8.5 4 4L13 4.5M9.5 12.5 17 4.5M9.8 12.2l.7.3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-llave" viewBox="0 0 24 24"><path d="M14.6 6.2a4.3 4.3 0 0 0-5.5 5.6l-5.4 5.4a1.9 1.9 0 0 0 2.7 2.7l5.4-5.4a4.3 4.3 0 0 0 5.6-5.5l-2.7 2.7-2.4-.4-.4-2.4z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+  <symbol id="i-euro" viewBox="0 0 24 24"><path d="M17.8 6.6a7 7 0 1 0 0 10.8M4.5 10.2h9.5M4.5 13.8h8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
   <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="i-mas" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
   <symbol id="i-gira" viewBox="0 0 24 24"><path d="M4 12a8 8 0 0 1 13.7-5.6L20 9M20 4v5h-5M20 12a8 8 0 0 1-13.7 5.6L4 15M4 20v-5h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
@@ -538,7 +540,7 @@
     </div>
   </section>
 
-  <!-- ============ PREGUNTAS FRECUENTES: conversación tipo WhatsApp, en sus colores ============ -->
+  <!-- ============ PREGUNTAS FRECUENTES: chat tipo WhatsApp + sus seis preguntas como mensajes para enviar ============ -->
   <section class="faq" aria-labelledby="faq-t">
     <div class="caja">
       <header class="cabeza">
@@ -546,43 +548,8 @@
         <p class="subtitulo">Resuelve tus dudas sobre la instalación, eficiencia y mantenimiento de sistemas de calefacción y climatización renovables, y descubre los beneficios y ahorros que estos pueden ofrecerte.</p>
       </header>
 
-      <div class="chat" data-chat data-revela>
-        <aside class="chat__lista" aria-label="Preguntas">
-          <p class="chat__lista-cab"><span class="chat__punto" aria-hidden="true"></span>Toca una pregunta y te respondemos</p>
-          <ul class="chat__preguntas">
-            <li><button class="chat__p" type="button" data-p="0" aria-controls="chat-hilo">
-              <span class="chat__av" aria-hidden="true">01</span>
-              <span class="chat__pt"><b>¿Qué tipo de sistema de calefacción o climatización renovable es más eficiente?</b><small>La aerotermia y los sistemas de biomasa suelen ser de las…</small></span>
-              <span class="chat__meta"><time class="chat__hora"></time><span class="chat__nuevo" aria-label="Sin leer">1</span><svg class="chat__vistos" aria-hidden="true"><use href="#i-vistos"/></svg></span>
-            </button><p class="chat__r" hidden>La aerotermia y los sistemas de biomasa suelen ser de las opciones más eficientes, ya que aprovechan el calor ambiental o fuentes renovables como pellets o astillas, respectivamente. La aerotermia es ideal para climas moderados y ofrece ahorro energético significativo en consumo y mantenimiento. Además, la energía solar para climatización o calefacción de agua es una opción efectiva, especialmente en áreas con buena exposición solar.</p></li>
-            <li><button class="chat__p chat__p--azul" type="button" data-p="1" aria-controls="chat-hilo">
-              <span class="chat__av" aria-hidden="true">02</span>
-              <span class="chat__pt"><b>¿Cómo es el proceso de instalación de estos sistemas de energía renovable?</b><small>La instalación de sistemas renovables implica un análisis…</small></span>
-              <span class="chat__meta"><time class="chat__hora"></time><span class="chat__nuevo" aria-label="Sin leer">1</span><svg class="chat__vistos" aria-hidden="true"><use href="#i-vistos"/></svg></span>
-            </button><p class="chat__r" hidden>La instalación de sistemas renovables implica un análisis previo del espacio para determinar el tipo y tamaño adecuados del sistema. En instalaciones como la aerotermia, por ejemplo, se requiere una unidad exterior e interior conectada al sistema de distribución de calor o frío, como suelo radiante o radiadores. Un equipo especializado se encarga de cada fase para asegurar que funcione de manera óptima desde el primer día.</p></li>
-            <li><button class="chat__p" type="button" data-p="2" aria-controls="chat-hilo">
-              <span class="chat__av" aria-hidden="true">03</span>
-              <span class="chat__pt"><b>¿Cuáles son los costos y beneficios a largo plazo de los sistemas de calefacción y climatización renovables?</b><small>Aunque la inversión inicial en sistemas renovables como…</small></span>
-              <span class="chat__meta"><time class="chat__hora"></time><span class="chat__nuevo" aria-label="Sin leer">1</span><svg class="chat__vistos" aria-hidden="true"><use href="#i-vistos"/></svg></span>
-            </button><p class="chat__r" hidden>Aunque la inversión inicial en sistemas renovables como aerotermia o biomasa puede ser mayor que en sistemas tradicionales, los beneficios de ahorro a largo plazo compensan el costo inicial. Los usuarios suelen ver una reducción de hasta un 60% en los costos de energía y, además, pueden beneficiarse de subvenciones y deducciones fiscales para proyectos de energía sostenible.</p></li>
-            <li><button class="chat__p chat__p--azul" type="button" data-p="3" aria-controls="chat-hilo">
-              <span class="chat__av" aria-hidden="true">04</span>
-              <span class="chat__pt"><b>¿Qué tipo de mantenimiento requieren estos sistemas?</b><small>Los sistemas de climatización y calefacción renovable…</small></span>
-              <span class="chat__meta"><time class="chat__hora"></time><span class="chat__nuevo" aria-label="Sin leer">1</span><svg class="chat__vistos" aria-hidden="true"><use href="#i-vistos"/></svg></span>
-            </button><p class="chat__r" hidden>Los sistemas de climatización y calefacción renovable requieren menos mantenimiento que los tradicionales. En aerotermia, por ejemplo, es importante revisar periódicamente el nivel de refrigerante y los filtros para mantener la eficiencia. En los sistemas de biomasa, el mantenimiento consiste en limpiar la cámara de combustión y retirar las cenizas para que funcione sin problemas.</p></li>
-            <li><button class="chat__p" type="button" data-p="4" aria-controls="chat-hilo">
-              <span class="chat__av" aria-hidden="true">05</span>
-              <span class="chat__pt"><b>¿Cómo sé cuál es el sistema más adecuado para mi hogar o negocio?</b><small>Depende de factores como el tamaño del espacio, la…</small></span>
-              <span class="chat__meta"><time class="chat__hora"></time><span class="chat__nuevo" aria-label="Sin leer">1</span><svg class="chat__vistos" aria-hidden="true"><use href="#i-vistos"/></svg></span>
-            </button><p class="chat__r" hidden>Depende de factores como el tamaño del espacio, la ubicación, el presupuesto y las necesidades energéticas. Los expertos en energía renovable pueden analizar estos aspectos y ofrecer asesoría personalizada, considerando tanto el ahorro energético como el confort deseado. También se pueden considerar sistemas híbridos para combinar ventajas de distintas tecnologías.</p></li>
-            <li><button class="chat__p chat__p--azul" type="button" data-p="5" aria-controls="chat-hilo">
-              <span class="chat__av" aria-hidden="true">06</span>
-              <span class="chat__pt"><b>¿Cómo contribuye la calefacción o climatización renovable al cuidado del medio ambiente?</b><small>Los sistemas renovables reducen significativamente las…</small></span>
-              <span class="chat__meta"><time class="chat__hora"></time><span class="chat__nuevo" aria-label="Sin leer">1</span><svg class="chat__vistos" aria-hidden="true"><use href="#i-vistos"/></svg></span>
-            </button><p class="chat__r" hidden>Los sistemas renovables reducen significativamente las emisiones de CO₂ y la dependencia de combustibles fósiles, lo que contribuye a la sostenibilidad y a la reducción de la huella de carbono. Opciones como la aerotermia y los paneles solares aprovechan fuentes naturales de energía, generando un impacto positivo en el medio ambiente al reducir el consumo de energía no renovable.</p></li>
-          </ul>
-        </aside>
-        <div class="chat__conv">
+      <div class="charla" data-chat data-revela>
+        <div class="chat">
           <div class="chat__cab">
             <span class="chat__foto"><img src="assets/img/favicon-192.png" width="192" height="192" alt="" loading="lazy"></span>
             <span class="chat__nombre"><b>AnescoClima &amp; Renovables</b><small data-chat-estado>en línea</small></span>
@@ -591,9 +558,17 @@
           <div class="chat__hilo" id="chat-hilo" role="log" aria-live="polite" aria-label="Conversación">
             <p class="chat__aviso">Hoy</p>
           </div>
-          <a class="chat__escribir" href="#contacto"><span class="chat__campo">Solicita info</span><span class="chat__enviar" aria-hidden="true"><svg><use href="#i-flecha"/></svg></span></a>
         </div>
+        <ul class="preguntas" aria-label="Preguntas frecuentes: toca una y te respondemos">
+          <li><button class="pregunta" type="button" data-p="0" aria-controls="chat-hilo"><span class="pregunta__i" aria-hidden="true"><svg viewBox="0 0 48 48"><use href="#i-rayo"/></svg></span><span class="pregunta__t">¿Qué tipo de sistema de calefacción o climatización renovable es más eficiente?</span><span class="pregunta__enviar" aria-hidden="true"><svg><use href="#i-flecha"/></svg></span><svg class="pregunta__vistos" aria-hidden="true"><use href="#i-vistos"/></svg></button><p class="chat__r" hidden>La aerotermia y los sistemas de biomasa suelen ser de las opciones más eficientes, ya que aprovechan el calor ambiental o fuentes renovables como pellets o astillas, respectivamente. La aerotermia es ideal para climas moderados y ofrece ahorro energético significativo en consumo y mantenimiento. Además, la energía solar para climatización o calefacción de agua es una opción efectiva, especialmente en áreas con buena exposición solar.</p></li>
+          <li><button class="pregunta pregunta--azul" type="button" data-p="1" aria-controls="chat-hilo"><span class="pregunta__i" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-llave"/></svg></span><span class="pregunta__t">¿Cómo es el proceso de instalación de estos sistemas de energía renovable?</span><span class="pregunta__enviar" aria-hidden="true"><svg><use href="#i-flecha"/></svg></span><svg class="pregunta__vistos" aria-hidden="true"><use href="#i-vistos"/></svg></button><p class="chat__r" hidden>La instalación de sistemas renovables implica un análisis previo del espacio para determinar el tipo y tamaño adecuados del sistema. En instalaciones como la aerotermia, por ejemplo, se requiere una unidad exterior e interior conectada al sistema de distribución de calor o frío, como suelo radiante o radiadores. Un equipo especializado se encarga de cada fase para asegurar que funcione de manera óptima desde el primer día.</p></li>
+          <li><button class="pregunta" type="button" data-p="2" aria-controls="chat-hilo"><span class="pregunta__i" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-euro"/></svg></span><span class="pregunta__t">¿Cuáles son los costos y beneficios a largo plazo de los sistemas de calefacción y climatización renovables?</span><span class="pregunta__enviar" aria-hidden="true"><svg><use href="#i-flecha"/></svg></span><svg class="pregunta__vistos" aria-hidden="true"><use href="#i-vistos"/></svg></button><p class="chat__r" hidden>Aunque la inversión inicial en sistemas renovables como aerotermia o biomasa puede ser mayor que en sistemas tradicionales, los beneficios de ahorro a largo plazo compensan el costo inicial. Los usuarios suelen ver una reducción de hasta un 60% en los costos de energía y, además, pueden beneficiarse de subvenciones y deducciones fiscales para proyectos de energía sostenible.</p></li>
+          <li><button class="pregunta pregunta--azul" type="button" data-p="3" aria-controls="chat-hilo"><span class="pregunta__i" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-gira"/></svg></span><span class="pregunta__t">¿Qué tipo de mantenimiento requieren estos sistemas?</span><span class="pregunta__enviar" aria-hidden="true"><svg><use href="#i-flecha"/></svg></span><svg class="pregunta__vistos" aria-hidden="true"><use href="#i-vistos"/></svg></button><p class="chat__r" hidden>Los sistemas de climatización y calefacción renovable requieren menos mantenimiento que los tradicionales. En aerotermia, por ejemplo, es importante revisar periódicamente el nivel de refrigerante y los filtros para mantener la eficiencia. En los sistemas de biomasa, el mantenimiento consiste en limpiar la cámara de combustión y retirar las cenizas para que funcione sin problemas.</p></li>
+          <li><button class="pregunta" type="button" data-p="4" aria-controls="chat-hilo"><span class="pregunta__i" aria-hidden="true"><svg viewBox="0 0 48 48"><use href="#i-casa"/></svg></span><span class="pregunta__t">¿Cómo sé cuál es el sistema más adecuado para mi hogar o negocio?</span><span class="pregunta__enviar" aria-hidden="true"><svg><use href="#i-flecha"/></svg></span><svg class="pregunta__vistos" aria-hidden="true"><use href="#i-vistos"/></svg></button><p class="chat__r" hidden>Depende de factores como el tamaño del espacio, la ubicación, el presupuesto y las necesidades energéticas. Los expertos en energía renovable pueden analizar estos aspectos y ofrecer asesoría personalizada, considerando tanto el ahorro energético como el confort deseado. También se pueden considerar sistemas híbridos para combinar ventajas de distintas tecnologías.</p></li>
+          <li><button class="pregunta pregunta--azul" type="button" data-p="5" aria-controls="chat-hilo"><span class="pregunta__i" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-hoja"/></svg></span><span class="pregunta__t">¿Cómo contribuye la calefacción o climatización renovable al cuidado del medio ambiente?</span><span class="pregunta__enviar" aria-hidden="true"><svg><use href="#i-flecha"/></svg></span><svg class="pregunta__vistos" aria-hidden="true"><use href="#i-vistos"/></svg></button><p class="chat__r" hidden>Los sistemas renovables reducen significativamente las emisiones de CO₂ y la dependencia de combustibles fósiles, lo que contribuye a la sostenibilidad y a la reducción de la huella de carbono. Opciones como la aerotermia y los paneles solares aprovechan fuentes naturales de energía, generando un impacto positivo en el medio ambiente al reducir el consumo de energía no renovable.</p></li>
+        </ul>
       </div>
+      <div class="faq__pie"><a class="boton boton--mini boton--lima" href="#contacto" data-boton><span>Solicita info</span><svg class="boton__i boton__i--flecha" aria-hidden="true"><use href="#i-flecha"/></svg></a></div>
     </div>
   </section>
 
@@ -684,7 +659,7 @@
   </div>
 </div>
 
-<script src="assets/js/home.js?v=7" defer></script>
-<script type="module" src="assets/js/atlas.js?v=7"></script>
+<script src="assets/js/home.js?v=8" defer></script>
+<script type="module" src="assets/js/atlas.js?v=8"></script>
 </body>
 </html>
