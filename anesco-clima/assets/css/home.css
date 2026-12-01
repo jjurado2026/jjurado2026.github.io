@@ -875,5 +875,6 @@ h1, h2, h3, h4 { font-family: var(--fd); font-weight: 700; line-height: 1.12; }
 .quieto *, .quieto *::before, .quieto *::after { animation: none !important; transition: none !important; }
 .quieto .bloque--dato h3 { transform: none; }
 .quieto .bloque--dato p { position: static; opacity: 1; transform: none; }
+.quieto .bloque__in { transform: none; }
 .captura .cab { position: absolute; }
 .captura .cookies { display: none !important; }
