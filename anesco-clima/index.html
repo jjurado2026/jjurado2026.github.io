@@ -36,15 +36,14 @@
     var ss = /[?&]ss\b/.test(location.search);
     var quiet = ss || (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
     d.classList.add(quiet ? 'quieto' : 'anima');
-    if (!quiet) d.classList.add('anim-atlas');
     if (ss) d.classList.add('captura');
     d.classList.add('js');
-    setTimeout(function () { if (!window.ANESCO) { d.classList.remove('anima', 'anim-atlas'); d.classList.add('quieto'); } }, 4000);
+    setTimeout(function () { if (!window.ANESCO) { d.classList.remove('anima'); d.classList.add('quieto'); } }, 4000);
   })(document.documentElement);
 </script>
 <link rel="preload" href="assets/fonts/plus-jakarta-sans.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" as="image" href="assets/img/h-aerotermia-1024.webp">
-<link rel="stylesheet" href="assets/css/home.css?v=8">
+<link rel="preload" as="image" href="assets/video/calor.webp">
+<link rel="stylesheet" href="assets/css/home.css?v=9">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -183,40 +182,39 @@
 
 <main id="contenido">
 
-  <!-- ============ HERO: ATLAS DE SISTEMAS (su «Comparativa de Sistemas de Calefacción») ============ -->
-  <section class="atlas" id="atlas" data-hero aria-label="Comparativa de Sistemas de Calefacción">
-    <span class="atlas__luz" aria-hidden="true"></span>
-    <div class="atlas__cabeza">
-      <h2 class="atlas__titulo" id="atlas-titulo" aria-label="Aerotermia"><span class="atlas__linea" aria-hidden="true"><span data-l>A</span><span data-l>e</span><span data-l>r</span><span data-l>o</span><span data-l>t</span><span data-l>e</span><span data-l>r</span><span data-l>m</span><span data-l>i</span><span data-l>a</span></span></h2>
-    </div>
-
-    <div class="atlas__escena" id="atlas-escena" data-carril>
-      <figure class="mundo" data-mundo data-d="2" aria-hidden="true"><img src="assets/img/h-solar-1024.webp" srcset="assets/img/h-solar-560.webp 560w, assets/img/h-solar-1024.webp 1024w" sizes="(max-aspect-ratio: 4/5) 84vw, 40vw" width="1024" height="700" alt="Técnicos instalando paneles solares en un tejado" style="object-position:50% 40%" loading="lazy"></figure>
-      <figure class="mundo" data-mundo data-d="3" aria-hidden="true"><img src="assets/img/h-calderas-1024.webp" srcset="assets/img/h-calderas-560.webp 560w, assets/img/h-calderas-1024.webp 1024w" sizes="(max-aspect-ratio: 4/5) 84vw, 40vw" width="1024" height="683" alt="Técnico revisando una caldera en una vivienda" style="object-position:40% 30%" loading="lazy"></figure>
-      <figure class="mundo" data-mundo data-d="-3" aria-hidden="true"><img src="assets/img/h-pellets-1024.webp" srcset="assets/img/h-pellets-560.webp 560w, assets/img/h-pellets-1024.webp 1024w" sizes="(max-aspect-ratio: 4/5) 84vw, 40vw" width="1024" height="683" alt="Pellets de madera junto a un cabezal termostático" style="object-position:45% 55%" loading="lazy"></figure>
-      <figure class="mundo" data-mundo data-d="-2" aria-hidden="true"><img src="assets/img/h-radiadores-1024.webp" srcset="assets/img/h-radiadores-560.webp 560w, assets/img/h-radiadores-1024.webp 1024w" sizes="(max-aspect-ratio: 4/5) 84vw, 40vw" width="1024" height="683" alt="Mando de temperatura de un radiador" style="object-position:55% 50%" loading="lazy"></figure>
-      <figure class="mundo" data-mundo data-d="-1" aria-hidden="true"><img src="assets/img/h-suelo-1024.webp" srcset="assets/img/h-suelo-560.webp 560w, assets/img/h-suelo-1024.webp 1024w" sizes="(max-aspect-ratio: 4/5) 84vw, 40vw" width="1024" height="885" alt="Colector y tuberías de suelo radiante" style="object-position:50% 55%"></figure>
-      <figure class="mundo" data-mundo data-d="0" aria-hidden="false"><img src="assets/img/h-aerotermia-1024.webp" srcset="assets/img/h-aerotermia-560.webp 560w, assets/img/h-aerotermia-1024.webp 1024w" sizes="(max-aspect-ratio: 4/5) 84vw, 40vw" width="1024" height="683" alt="Hombre en el sofá encendiendo el aire con el mando" style="object-position:55% 40%"></figure>
-      <figure class="mundo" data-mundo data-d="1" aria-hidden="true"><img src="assets/img/h-bomba-1024.webp" srcset="assets/img/h-bomba-560.webp 560w, assets/img/h-bomba-1024.webp 1024w" sizes="(max-aspect-ratio: 4/5) 84vw, 40vw" width="1024" height="768" alt="Bomba de calor instalada en la fachada de una vivienda" style="object-position:40% 50%"></figure>
-    </div>
-
-    <div class="atlas__dock">
-      <div class="atlas__fila">
-        <button type="button" class="atlas__orbe atlas__orbe--prev" id="atlas-prev" aria-label="Sistema anterior: Suelo Radiante"><svg aria-hidden="true"><use href="#i-flecha"/></svg></button>
-        <div class="atlas__ctas">
-          <a class="atlas__cta" id="atlas-cta" href="https://www.anescoclima.com/calefaccion/aerotermia/"><span data-cta>Info Aerotermia</span><svg aria-hidden="true"><use href="#i-flecha"/></svg></a>
-          <a class="atlas__cta atlas__cta--sec" href="#contacto"><span>Pedir información</span><svg aria-hidden="true"><use href="#i-flecha"/></svg></a>
+  <!-- ============ HERO: su propuesta de valor — los dos titulares de su slider (calor | frío), su texto y su vídeo ============ -->
+  <section class="portada" id="portada" data-hero data-modo="calor" aria-label="Calefacción y climatización">
+    <span class="portada__luz portada__luz--calor" aria-hidden="true"></span>
+    <span class="portada__luz portada__luz--frio" aria-hidden="true"></span>
+    <div class="caja portada__in">
+      <div class="portada__texto">
+        <div class="modo" role="tablist" aria-label="Instalador">
+          <span class="modo__marca" aria-hidden="true"></span>
+          <button class="modo__b es-activo" type="button" role="tab" id="mt-calor" aria-selected="true" aria-controls="mp-calor" data-modo-b="calor"><svg class="modo__i" aria-hidden="true"><use href="#i-llama"/></svg><span class="modo__largo">Instalador de calefacción</span><span class="modo__corto">Calefacción</span><i class="modo__barra" aria-hidden="true"></i></button>
+          <button class="modo__b" type="button" role="tab" id="mt-frio" aria-selected="false" aria-controls="mp-frio" tabindex="-1" data-modo-b="frio"><svg class="modo__i" aria-hidden="true"><use href="#i-copo"/></svg><span class="modo__largo">Instalador de climatización</span><span class="modo__corto">Climatización</span><i class="modo__barra" aria-hidden="true"></i></button>
         </div>
-        <button type="button" class="atlas__orbe atlas__orbe--next" id="atlas-next" aria-label="Sistema siguiente: Bombas de Calor"><svg aria-hidden="true"><use href="#i-flecha"/></svg></button>
+        <div class="portada__textos">
+          <div class="portada__panel es-activo" id="mp-calor" role="tabpanel" aria-labelledby="mt-calor">
+            <h2 class="portada__t"><span class="linea">El calor de tu hogar,</span> <span class="linea linea--fina">la calidez de estar juntos</span></h2>
+            <p class="portada__p">Confort sostenible en tu hogar: instala calefacción renovable para cuidar del planeta mientras ahorras y disfrutas del calor que necesitas.</p>
+          </div>
+          <div class="portada__panel" id="mp-frio" role="tabpanel" aria-labelledby="mt-frio" aria-hidden="true">
+            <h2 class="portada__t"><span class="linea">Aire fresco,</span> <span class="linea linea--fina">la tranquilidad de disfrutar cada momento</span></h2>
+            <p class="portada__p">Disfruta de un ambiente fresco y confortable: instala un sistema de climatización eficiente para cuidar del planeta, ahorrar energía y vivir con la máxima comodidad en cualquier estación.</p>
+          </div>
+        </div>
+        <div class="portada__ctas">
+          <a class="portada__cta" href="#contacto"><span>Pedir información</span><svg aria-hidden="true"><use href="#i-flecha"/></svg></a>
+          <a class="portada__cta portada__cta--sec" href="tel:+34634548080" aria-label="Llamar al 634 548 080"><svg class="portada__tel" aria-hidden="true"><use href="#i-tel"/></svg><span>634548080</span></a>
+        </div>
       </div>
-      <dl class="atlas__datos" id="atlas-panel">
-        <div class="dato"><dt>Eficiencia energética</dt><dd id="v-eficiencia" data-v>Muy alta</dd></div>
-        <div class="dato"><dt>Coste inicial</dt><dd id="v-coste" data-v>Alto</dd></div>
-        <div class="dato"><dt>Mantenimiento</dt><dd id="v-mantenimiento" data-v>Bajo</dd></div>
-        <div class="dato"><dt>Energía renovable</dt><dd id="v-renovable" data-v>Sí</dd></div>
-      </dl>
+      <div class="portada__media">
+        <div class="portada__marco" data-portada-medios>
+          <video class="portada__video es-activo" data-modo-v="calor" muted loop playsinline preload="auto" poster="assets/video/calor.webp" aria-hidden="true"><source src="assets/video/calor.mp4" type="video/mp4"></video>
+          <video class="portada__video" data-modo-v="frio" muted loop playsinline preload="metadata" poster="assets/video/frio.webp" aria-hidden="true"><source src="assets/video/frio.mp4" type="video/mp4"></video>
+        </div>
+      </div>
     </div>
-    <p class="sr" id="atlas-estado" aria-live="polite"></p>
   </section>
 
   <!-- ============ SU INTRODUCCIÓN: el H1 con fotos dentro de la línea ============ -->
@@ -320,24 +318,22 @@
         <article class="lado lado--calor" data-revela>
           <div class="lado__disco">
             <span class="lado__aro" aria-hidden="true"></span>
-            <div class="lado__video"><video muted loop playsinline preload="metadata" poster="assets/video/calor.webp" aria-hidden="true" data-video><source src="assets/video/calor.mp4" type="video/mp4"></video></div>
+            <div class="lado__video"><img src="assets/img/h-calderas-560.webp" srcset="assets/img/h-calderas-560.webp 560w, assets/img/h-calderas-1024.webp 1024w" sizes="(max-width: 899px) 72vw, 30vw" width="560" height="373" alt="Técnico revisando una caldera en una vivienda" loading="lazy" style="object-position:38% 40%"></div>
             <span class="lado__icono" aria-hidden="true"><svg><use href="#i-llama"/></svg></span>
           </div>
           <h3 class="lado__t">Calefacción</h3>
-          <p class="lado__frase">El calor de tu hogar, la calidez de estar juntos</p>
-          <p class="lado__p">Confort sostenible en tu hogar: instala calefacción renovable para cuidar del planeta mientras ahorras y disfrutas del calor que necesitas.</p>
+          <p class="lado__p">La calefacción es esencial para mantener un hogar cálido y confortable durante los meses de invierno.</p>
           <div class="lado__boton"><a class="boton boton--prim boton--lima" href="https://www.anescoclima.com/calefaccion/" data-boton><span>Tipos de calefacciones</span><svg class="boton__i boton__i--flecha" aria-hidden="true"><use href="#i-flecha"/></svg></a></div>
         </article>
         <div class="espejo__eje" aria-hidden="true"><span class="espejo__luz"></span></div>
         <article class="lado lado--frio" data-revela>
           <div class="lado__disco">
             <span class="lado__aro" aria-hidden="true"></span>
-            <div class="lado__video"><video muted loop playsinline preload="metadata" poster="assets/video/frio.webp" aria-hidden="true" data-video><source src="assets/video/frio.mp4" type="video/mp4"></video></div>
+            <div class="lado__video"><img src="assets/img/h-bomba-560.webp" srcset="assets/img/h-bomba-560.webp 560w, assets/img/h-bomba-1024.webp 1024w" sizes="(max-width: 899px) 72vw, 30vw" width="560" height="420" alt="Bomba de calor instalada en la fachada de una vivienda" loading="lazy" style="object-position:60% 55%"></div>
             <span class="lado__icono" aria-hidden="true"><svg><use href="#i-copo"/></svg></span>
           </div>
           <h3 class="lado__t">Climatización</h3>
-          <p class="lado__frase">Aire fresco, la tranquilidad de disfrutar cada momento</p>
-          <p class="lado__p">Disfruta de un ambiente fresco y confortable: instala un sistema de climatización eficiente para cuidar del planeta, ahorrar energía y vivir con la máxima comodidad en cualquier estación.</p>
+          <p class="lado__p">La climatización es clave para garantizar comodidad y bienestar en cualquier entorno, ya sea una vivienda, oficina o espacio industrial.</p>
           <div class="lado__boton"><a class="boton boton--prim boton--azul" href="https://www.anescoclima.com/climatizacion/" data-boton><span>Tipos de climatización</span><svg class="boton__i boton__i--flecha" aria-hidden="true"><use href="#i-flecha"/></svg></a></div>
         </article>
       </div>
@@ -347,12 +343,12 @@
         <div class="leer__duo">
           <div class="leer__col">
             <h3>Calefacción</h3>
-            <p>La calefacción es esencial para mantener un hogar cálido y confortable durante los meses de invierno. Con una amplia variedad de opciones disponibles, desde tecnologías sostenibles como la aerotermia hasta sistemas tradicionales como calderas de gas o de gasoil, puedes elegir el sistema que mejor se adapte a las necesidades de tu espacio y estilo de vida. Cada sistema tiene beneficios únicos, y con una adecuada instalación y mantenimiento, es posible garantizar eficiencia y durabilidad en tu sistema de calefacción.</p>
+            <p>Con una amplia variedad de opciones disponibles, desde tecnologías sostenibles como la aerotermia hasta sistemas tradicionales como calderas de gas o de gasoil, puedes elegir el sistema que mejor se adapte a las necesidades de tu espacio y estilo de vida. Cada sistema tiene beneficios únicos, y con una adecuada instalación y mantenimiento, es posible garantizar eficiencia y durabilidad en tu sistema de calefacción.</p>
             <p>Explora los diferentes tipos de calefacción y descubre cómo estos pueden mejorar la eficiencia energética de tu hogar. Desde suelo radiante hasta soluciones renovables, encuentra la alternativa perfecta para disfrutar de un hogar cálido, seguro y eficiente durante todo el año.</p>
           </div>
           <div class="leer__col">
             <h3>Climatización</h3>
-            <p>La climatización es clave para garantizar comodidad y bienestar en cualquier entorno, ya sea una vivienda, oficina o espacio industrial. Con una amplia gama de tecnologías disponibles, desde sistemas de aire acondicionado para el hogar hasta soluciones avanzadas de climatización industrial, cada sistema está diseñado para adaptarse a las necesidades específicas de cada espacio. La elección del sistema adecuado no solo mejora el confort, sino que también optimiza el consumo energético y reduce el impacto ambiental.</p>
+            <p>Con una amplia gama de tecnologías disponibles, desde sistemas de aire acondicionado para el hogar hasta soluciones avanzadas de climatización industrial, cada sistema está diseñado para adaptarse a las necesidades específicas de cada espacio. La elección del sistema adecuado no solo mejora el confort, sino que también optimiza el consumo energético y reduce el impacto ambiental.</p>
           </div>
         </div>
       </details>
@@ -498,9 +494,9 @@
 
   <!-- ============ OPINIONES: constelación ============ -->
   <section class="opi" aria-labelledby="opi-t">
-    <div class="caja">
-      <header class="cabeza">
-        <h2 id="opi-t" class="titulo" data-eje>Opiniones de Nuestros Clientes</h2>
+    <div class="caja opi__duo">
+      <header class="cabeza opi__cab">
+        <h2 id="opi-t" class="titulo titulo--izq" data-eje>Opiniones de Nuestros Clientes</h2>
         <p class="subtitulo">Descubre qué opinan sobre nuestros servicios de climatización y calefacción y cómo hemos contribuido a mejorar el confort de sus hogares y negocios.</p>
       </header>
       <div class="conste" data-conste data-revela>
@@ -659,7 +655,7 @@
   </div>
 </div>
 
-<script src="assets/js/home.js?v=8" defer></script>
-<script type="module" src="assets/js/atlas.js?v=8"></script>
+<script src="assets/js/home.js?v=9" defer></script>
+<script src="assets/js/portada.js?v=9" defer></script>
 </body>
 </html>
