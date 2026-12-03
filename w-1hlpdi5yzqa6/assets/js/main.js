@@ -32,20 +32,24 @@
     revelables.forEach(el => el.classList.add('visto'));
     ecos.forEach(el => el.classList.add('suena'));
   } else {
-    // v9.1: cada vez que se vuelve a una sección, sus animaciones se repiten. Entran al asomar (con margen
-    // abajo) y se rearman solo cuando el bloque ha salido entero de la pantalla, para que nada parpadee.
+    // v10.8 (3-12-2026), la escuela: «menos movimiento; solo animaciones de entrada al bajar, y que al volver a
+    // subir no se vuelva a animar». Cada bloque entra una sola vez, al asomar por abajo. Lo que aparece por arriba
+    // (al subir, o al llegar con un ancla) se pone en su sitio sin animarse.
     const clase = (el) => (el.hasAttribute('data-eco') ? 'suena' : 'visto');
     const io = new IntersectionObserver((entradas) => {
-      entradas.forEach(e => { if (e.isIntersecting) e.target.classList.add(clase(e.target)); });
+      entradas.forEach(e => {
+        if (!e.isIntersecting) return;
+        const el = e.target;
+        if (e.boundingClientRect.top < 0) {
+          el.classList.add('al-instante');
+          requestAnimationFrame(() => requestAnimationFrame(() => el.classList.remove('al-instante')));
+        }
+        el.classList.add(clase(el));
+        io.unobserve(el);
+      });
     }, { rootMargin: '0px 0px -12% 0px', threshold: 0 }); // vale para bloques más altos que la pantalla (móvil en horizontal)
-    const fuera = new IntersectionObserver((entradas) => {
-      entradas.forEach(e => { if (!e.isIntersecting) e.target.classList.remove(clase(e.target)); });
-    }, { threshold: 0 });
-    revelables.forEach(el => { io.observe(el); fuera.observe(el); });
-    ecos.forEach(el => { el.style.setProperty('--retardo', '300ms'); io.observe(el); fuera.observe(el); });
-    // El hero, igual: al volver arriba, el titular y los botones entran otra vez
-    const heroSec = $('.hero');
-    if (heroSec) new IntersectionObserver(([e]) => heroSec.classList.toggle('fuera', !e.isIntersecting), { threshold: 0 }).observe(heroSec);
+    revelables.forEach(el => io.observe(el));
+    ecos.forEach(el => { el.style.setProperty('--retardo', '300ms'); io.observe(el); });
   }
 
   /* ---------------- Cabecera fija y barra móvil ---------------- */

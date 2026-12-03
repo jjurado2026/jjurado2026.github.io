@@ -5,6 +5,8 @@
   'use strict';
   const captura = document.documentElement.classList.contains('ss');
   const reducido = window.matchMedia('(prefers-reduced-motion: reduce)');
+  // v10.8 (3-12-2026), «menos movimiento»: los carruseles ya no pasan solos; se mueven con flechas, dedo o ratón.
+  const pasanSolas = false;
 
   /* ---------- Carril del profesorado: avanza solo, sin flechas ----------
      Cada dos compases de one drop a 75 BPM (6,4 s). Se para con el ratón
@@ -28,6 +30,7 @@
     }
 
     const avanzar = () => {
+      if (!pasanSolas) return;
       if (parado || !visible || captura || reducido.matches || document.hidden) return;
       const max = carril.scrollWidth - carril.clientWidth;
       if (max <= 4) return;
@@ -187,7 +190,7 @@
     const programar = () => {
       clearTimeout(reloj);
       reloj = setTimeout(() => {
-        if (enPantalla && !arrastre && !sobreFicha && !porTeclado && !quieto()) { activo = (activo + 1) % total; pintar(); }
+        if (pasanSolas && enPantalla && !arrastre && !sobreFicha && !porTeclado && !quieto()) { activo = (activo + 1) % total; pintar(); }
         programar();
       }, 4800);
     };
@@ -406,6 +409,7 @@
     riel.addEventListener('pointerleave', () => { encima = false; });
     visibleEn(riel, 0.4, (v) => { enPantalla = v; if (v) medirCitas(); });
     setInterval(() => {
+      if (!pasanSolas) return;
       if (!enPantalla || encima || quieto() || arr || performance.now() - ultimoToque < 12000) return;
       if (tarjetas.some((t) => t.classList.contains('abierta'))) return;
       const f = document.activeElement;
@@ -415,7 +419,7 @@
   }
 
   /* ---------- Menú: marca la sección en la que estás ---------- */
-  const enlaces = [...document.querySelectorAll('.nav__lista a[href^="#"]')];
+  const enlaces = [...document.querySelectorAll('.nav__lista a[href^="#"]')].filter((a) => a.getAttribute('href').length > 1);
   const secciones = enlaces.map((a) => document.querySelector(a.getAttribute('href'))).filter(Boolean);
   if ('IntersectionObserver' in window && secciones.length) {
     // Solo la sección que cruza la franja central; fuera de ellas (reserva, pie…), ninguna

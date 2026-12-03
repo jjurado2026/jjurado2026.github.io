@@ -7,6 +7,8 @@
   const $$ = (s, c = document) => [...c.querySelectorAll(s)];
   const captura = document.documentElement.classList.contains('ss');
   const reducido = window.matchMedia('(prefers-reduced-motion: reduce)');
+  // v10.8 (3-12-2026), «menos movimiento»: los carruseles ya no pasan solos; se mueven con flechas, dedo o ratón.
+  const pasanSolas = false;
 
   /* ---------- Aviso: «esta página llega en la semana…» ---------- */
   /* ---------- Titulares que entran palabra a palabra ----------
@@ -275,6 +277,7 @@
     zona.addEventListener('focusout', () => { encima = false; });
     if ('IntersectionObserver' in window) new IntersectionObserver(([e]) => { visible = e.isIntersecting; }, { threshold: .3 }).observe(zona);
     setInterval(() => {
+      if (!pasanSolas) return;
       if (fijo || encima || !visible || captura || reducido.matches || document.hidden) return;
       const i = tabs.findIndex((t) => t.getAttribute('aria-selected') === 'true');
       elegir((i + 1) % tabs.length);
@@ -322,6 +325,7 @@
       });
     }
     setInterval(() => {
+      if (!pasanSolas) return;
       if (parado || !visible || captura || reducido.matches || document.hidden) return;
       if (performance.now() - ultimoToque < 12000) return;
       const max = carril.scrollWidth - carril.clientWidth;
@@ -408,9 +412,71 @@
     }, { passive: true });
     if ('IntersectionObserver' in window) new IntersectionObserver(([e]) => { visible = e.isIntersecting; }, { threshold: 0.4 }).observe(v);
     setInterval(() => {
+      if (!pasanSolas) return;
       if (!visible || captura || reducido.matches || document.hidden || performance.now() - toque < 12000) return;
       irA(i + 1);
     }, 6400);
+  });
+
+  /* ---------- Cursos (v10.8): la galería de cada curso, por profe ----------
+     Un carrusel por profe (vídeo y fotos, una cada vez): flechas encima, puntos abajo, con el dedo o arrastrando con
+     el ratón. Debajo, los nombres de los profes cambian de carrusel. Lo que suena se para al cambiar de foto o de profe. */
+  $$('[data-gal]').forEach((g) => {
+    const sets = $$('[data-gal-set]', g);
+    const profes = $$('[data-gal-profe]', g);
+    const puntos = $('[data-gal-puntos]', g);
+    const flechas = $$('[data-gal-paso]', g);
+    if (!sets.length) return;
+    let actual = 0;
+    const pista = (s = sets[actual]) => $('[data-gal-pista]', s);
+    const cuantas = () => $$('[data-gal-diapo]', sets[actual]).length;
+    const indice = (p = pista()) => Math.round(p.scrollLeft / Math.max(1, p.clientWidth));
+    const apagar = (s) => { if (window.RSMVideos) window.RSMVideos.apagar(s); };
+    const pintar = () => {
+      const n = cuantas(), i = indice();
+      puntos.innerHTML = Array.from({ length: n }, (_, k) => `<i${k === i ? ' class="on"' : ''}></i>`).join('');
+      puntos.hidden = n < 2;
+      flechas.forEach((b) => { b.hidden = n < 2; });
+    };
+    const ir = (k) => {
+      const p = pista(), n = cuantas();
+      p.scrollTo({ left: (((k % n) + n) % n) * p.clientWidth, behavior: reducido.matches ? 'auto' : 'smooth' });
+    };
+    flechas.forEach((b) => b.addEventListener('click', () => ir(indice() + Number(b.dataset.galPaso))));
+    sets.forEach((s) => {
+      const p = pista(s);
+      let t = 0, ultima = 0;
+      p.addEventListener('scroll', () => {
+        clearTimeout(t);
+        t = setTimeout(() => { const i = indice(p); if (i !== ultima) { apagar(s); ultima = i; } if (s === sets[actual]) pintar(); }, 120);
+      }, { passive: true });
+      // Arrastre con el ratón (con el dedo y el trackpad ya es nativo)
+      let a = null;
+      p.addEventListener('pointerdown', (e) => {
+        if (e.pointerType !== 'mouse' || e.button !== 0 || e.target.closest('button, a, iframe')) return;
+        a = { x: e.clientX, s: p.scrollLeft, id: e.pointerId };
+        p.classList.add('arrastrando');
+      });
+      window.addEventListener('pointermove', (e) => { if (a && e.pointerId === a.id) p.scrollLeft = a.s - (e.clientX - a.x); });
+      window.addEventListener('pointerup', (e) => {
+        if (!a) return;
+        const dx = e.clientX - a.x, desde = Math.round(a.s / Math.max(1, p.clientWidth));
+        a = null;
+        p.classList.remove('arrastrando');
+        ir(desde + (dx < -40 ? 1 : dx > 40 ? -1 : 0));
+      });
+    });
+    profes.forEach((b, k) => b.addEventListener('click', () => {
+      if (k === actual) return;
+      apagar(sets[actual]);
+      sets[actual].hidden = true;
+      actual = k;
+      sets[k].hidden = false;
+      profes.forEach((x, j) => x.setAttribute('aria-pressed', String(j === k)));
+      pista().scrollLeft = 0;
+      pintar();
+    }));
+    pintar();
   });
 
   // Al aparecer (filtro o página nueva), las tarjetas entran escalonadas

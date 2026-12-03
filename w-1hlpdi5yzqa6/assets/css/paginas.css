@@ -2080,12 +2080,12 @@ html:not(.js) .paginas { display: none; }
 @media (max-width: 559px) { .jamf .entrada-j { grid-template-columns: minmax(0, 1fr); } }
 
 /* ---------- La escuela · la banda ---------- */
-.banda { position: relative; isolation: isolate; margin-top: var(--cab-alto); background: var(--negro); }
-.banda__listones { display: flex; gap: 4px; height: clamp(460px, 76svh, 780px); }
+.retratos { position: relative; isolation: isolate; margin-top: var(--cab-alto); background: var(--negro); }
+.retratos__listones { display: flex; gap: 4px; height: clamp(460px, 76svh, 780px); }
 .liston { position: relative; flex: 1 1 0; min-width: 0; overflow: hidden; background: var(--carbon); color: var(--crudo); text-decoration: none; -webkit-tap-highlight-color: transparent; }
 .liston img { width: 100%; height: 100%; object-fit: cover; object-position: var(--pos, 50% 20%); transition: transform 1200ms var(--salida); }
 .liston::after { content: ""; position: absolute; inset: 0; background: var(--negro); opacity: 0; pointer-events: none; transition: opacity 420ms var(--salida); }
-@media (hover: hover) { .banda__listones:hover .liston:not(:hover)::after { opacity: .55; } }
+@media (hover: hover) { .retratos__listones:hover .liston:not(:hover)::after { opacity: .55; } }
 .liston:hover img, .liston:focus-visible img { transform: scale(1.06); }
 .liston:focus-visible { outline: 2px solid var(--oro-texto); outline-offset: -4px; }
 /* Al pasar, el retrato dice quién es (arriba, para no chocar con el título) */
@@ -2095,21 +2095,21 @@ html:not(.js) .paginas { display: none; }
 @media (hover: none), (prefers-reduced-motion: reduce) { .liston__pie { opacity: 1; transform: none; } }
 .liston__nombre { font-family: var(--f-display); font-weight: 800; font-size: clamp(1rem, .9rem + .35vw, 1.2rem); line-height: 1.1; }
 .liston__inst { font-size: .82rem; line-height: 1.3; color: var(--oro-texto); }
-.js:not(.ss) .liston { animation: banda-entra 900ms var(--salida) backwards; animation-delay: calc(120ms + var(--i) * 90ms); }
-.js:not(.ss) .liston img { animation: banda-foto 1800ms var(--salida) backwards; animation-delay: calc(120ms + var(--i) * 90ms); }
-@keyframes banda-entra { from { opacity: 0; } to { opacity: 1; } }
-@keyframes banda-foto { from { transform: scale(1.12); } to { transform: scale(1); } }
+.js:not(.ss) .liston { animation: retratos-entra 900ms var(--salida) backwards; animation-delay: calc(120ms + var(--i) * 90ms); }
+.js:not(.ss) .liston img { animation: retratos-foto 1800ms var(--salida) backwards; animation-delay: calc(120ms + var(--i) * 90ms); }
+@keyframes retratos-entra { from { opacity: 0; } to { opacity: 1; } }
+@keyframes retratos-foto { from { transform: scale(1.12); } to { transform: scale(1); } }
 @media (prefers-reduced-motion: reduce) { .js .liston, .js .liston img { animation: none; } }
-.banda__texto { position: absolute; inset: auto 0 0; z-index: 2; padding: clamp(110px, 14vw, 200px) 0 clamp(28px, 4vw, 56px); background: linear-gradient(180deg, transparent, rgba(19, 19, 19, .72) 42%, var(--negro)); pointer-events: none; }
-.banda__int { display: grid; justify-items: center; gap: clamp(8px, 1.2vw, 14px); text-align: center; }
-.banda__int .ruta { justify-content: center; color: var(--crudo); pointer-events: auto; }
-.banda__int .ruta a { color: rgba(241, 233, 214, .86); }
-.banda__h1 { font-size: clamp(3.1rem, 1.3rem + 6.4vw, 7.4rem); line-height: .94; text-shadow: 0 2px 30px rgba(0, 0, 0, .4); }
-.banda__lema { font-family: var(--f-display); font-style: italic; font-weight: 800; font-size: clamp(1.4rem, 1.1rem + 1.2vw, 2.3rem); line-height: 1; color: var(--oro-texto); }
+.retratos__texto { position: absolute; inset: auto 0 0; z-index: 2; padding: clamp(110px, 14vw, 200px) 0 clamp(28px, 4vw, 56px); background: linear-gradient(180deg, transparent, rgba(19, 19, 19, .72) 42%, var(--negro)); pointer-events: none; }
+.retratos__int { display: grid; justify-items: center; gap: clamp(8px, 1.2vw, 14px); text-align: center; }
+.retratos__int .ruta { justify-content: center; color: var(--crudo); pointer-events: auto; }
+.retratos__int .ruta a { color: rgba(241, 233, 214, .86); }
+.retratos__h1 { font-size: clamp(3.1rem, 1.3rem + 6.4vw, 7.4rem); line-height: .94; text-shadow: 0 2px 30px rgba(0, 0, 0, .4); }
+.retratos__lema { font-family: var(--f-display); font-style: italic; font-weight: 800; font-size: clamp(1.4rem, 1.1rem + 1.2vw, 2.3rem); line-height: 1; color: var(--oro-texto); }
 /* En el móvil, los retratos se deslizan de lado bajo el título */
 @media (max-width: 699px) {
-  .banda__listones { height: min(66svh, 560px); gap: 3px; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scrollbar-width: none; }
-  .banda__listones::-webkit-scrollbar { display: none; }
+  .retratos__listones { height: min(66svh, 560px); gap: 3px; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scrollbar-width: none; }
+  .retratos__listones::-webkit-scrollbar { display: none; }
   .liston { flex: 0 0 42vw; scroll-snap-align: start; }
 }
 
@@ -2215,3 +2215,215 @@ html:not(.js) .visor__mando { display: none; }
 .cu-profe .pendiente { display: table; margin: 6px 0 0; }
 .pistas .pista__cara--ini { width: 48px; height: 60px; font-size: 1.05rem; }
 @media (max-width: 959px) { .pistas .pista__cara--ini { width: 40px; height: 50px; font-size: .9rem; } }
+
+/* =====================================================================
+   v10.8 · FEEDBACK DE LA ESCUELA Y UNIDAD (3-12-2026)
+   · Menos movimiento: solo entradas al bajar (una vez); fuera brillos,
+     sellos que giran, pulsos, ecualizadores y luces en bucle.
+   · Cabecera: la reserva es el botón; «Área de alumnos», un enlace.
+     Sin botón flotante en el ordenador. Menú sin puntos de oro.
+   · Portada: franja de cursos verde y quieta; los ocho cursos a la vista
+     (foto vertical que asoma de su marco, nombre y profes encima); doce
+     artistas en dos columnas; tarifas con Online / Presencial centrado y
+     la sesión de prueba ampliada; diez opiniones de Google con estrellas.
+   · Cursos: galería por profe (vídeo y fotos en carrusel; los nombres,
+     debajo) y una franja verde en cada ficha.
+   · Unidad: todas las páginas interiores abren con la misma cabecera.
+   ===================================================================== */
+
+/* ---------- Menos movimiento ---------- */
+.al-instante, .al-instante * { transition: none !important; }
+.js:not(.ss) .boton--oro::after { animation: none; }
+.js:not(.ss) .eco.suena .eco__rep, .js:not(.ss) .eco__rep { animation-iteration-count: 1 !important; }
+.js:not(.ss) .video.visto .video__onda { animation: none; }
+.js:not(.ss) .entrada-j.visto::after,
+.js:not(.ss) .regalo--centro .tarjeta-r.visto::after,
+.js:not(.ss) .producto--regalo.visto .tarjeta-r--mini::after,
+.js:not(.ss) .entrada-j.visto .entrada-j__sello svg,
+.js:not(.ss) .entrada-j__punto::after,
+.js:not(.ss) .jam__punto::after { animation: none; }
+.js:not(.ss) .pista[aria-selected="true"] .pista__eq i { animation: none; transform: scaleY(.7); }
+.js:not(.ss) [aria-pressed="true"] > .cu-eq i { animation: none; transform: scaleY(.7); }
+.boton__luz { display: none; }
+/* Los iconos de los cursos «suenan» solo al pasar o con el foco; el elegido, quieto */
+.js:not(.ss) .cu-carta[aria-selected="true"]:not(:hover):not(:focus-visible) .ico *,
+.js:not(.ss) .suena .ico * { animation: none !important; }
+.js:not(.ss) .cu-carta[aria-selected="true"]:not(:hover):not(:focus-visible) .ico :is(.ico__ondas, .ico__nota) { opacity: 0; }
+
+/* ---------- Cabecera y menú ---------- */
+.cab__cta { white-space: nowrap; }
+.nav__enlace, .nav__padre { white-space: nowrap; }
+/* Entre 1000 y 1199 px no caben el menú y la reserva: el botón «Menú» y, a su lado, la reserva */
+@media (min-width: 1000px) and (max-width: 1199px) {
+  .nav { display: none !important; }
+  .menu-btn { display: inline-flex !important; }
+  .cab__cta { margin-left: auto; margin-right: 10px; }
+}
+@media (min-width: 1200px) and (max-width: 1319px) {
+  .nav__enlace, .nav__padre { padding-inline: 9px; font-size: .9rem; }
+  .cab__cta { padding-inline: 14px; font-size: .9rem; }
+}
+/* Sin botón flotante en el ordenador (en el móvil, sí) */
+@media (min-width: 1000px) { .fija { display: none !important; } }
+/* Sin los puntos de oro en las opciones del desplegable */
+.nav__sub ul a { padding-left: 10px; }
+.nav__sub ul a::before { display: none; }
+
+/* ---------- Portada · hero ---------- */
+.hero__h1 .linea { display: block; }
+.hero__apoyo strong:first-child { color: var(--crudo); }
+/* Franja de cursos: verde, quieta, cada curso lleva a su página */
+.banda--verde { background: var(--verde); border-top: 0; }
+.banda__lista--quieta { flex-wrap: wrap; justify-content: center; width: 100%; margin: 0; padding: 0 var(--gutter); }
+.banda__lista--quieta li { padding-block: clamp(12px, 1.6svh, 16px); font-size: clamp(1rem, .8rem + .55vw, 1.3rem); gap: clamp(12px, 1.6vw, 22px); padding-right: clamp(12px, 1.6vw, 22px); }
+.banda__lista--quieta li:last-child { padding-right: 0; }
+.banda__lista--quieta li:last-child::after { display: none; }
+.banda__lista--quieta a { position: relative; color: var(--crudo); text-decoration: none; transition: color 220ms var(--salida); }
+.banda__lista--quieta a::after { content: ""; position: absolute; left: 0; right: 0; bottom: -3px; height: 2px; background: var(--oro); transform: scaleX(0); transform-origin: left; transition: transform 420ms var(--salida); }
+.banda__lista--quieta a:hover { color: var(--oro); }
+.banda__lista--quieta a:hover::after, .banda__lista--quieta a:focus-visible::after { transform: none; }
+@media (max-width: 699px) {
+  .banda__lista--quieta { gap: 0; padding-block: 6px; }
+  .banda__lista--quieta li { padding-block: 6px; font-size: 1rem; gap: 12px; padding-right: 12px; }
+}
+
+/* ---------- Portada · los ocho cursos ----------
+   La foto vertical asoma por encima de su marco (y por los lados queda dentro); el nombre del curso y sus profes,
+   sobre la foto; abajo, dentro del marco, la modalidad y «Ver el curso». */
+.cursos-r { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(28px, 3vw, 40px) clamp(12px, 1.6vw, 22px); margin-top: clamp(28px, 3vw, 44px); }
+@media (min-width: 1000px) { .cursos-r { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.curso-r__enlace { position: relative; display: grid; height: 100%; padding: 0 clamp(10px, 1.1vw, 14px) clamp(12px, 1.4vw, 18px); color: inherit; text-decoration: none; isolation: isolate; -webkit-tap-highlight-color: transparent; }
+.curso-r__marco { position: absolute; inset: clamp(22px, 2.4vw, 34px) 0 0; z-index: -1; border: 1px solid var(--linea); border-radius: var(--radio); background: var(--carbon); transition: border-color 320ms var(--salida); }
+.curso-r__foto { position: relative; display: block; aspect-ratio: 3 / 4; border-radius: 14px; overflow: hidden; background: #000; box-shadow: 0 22px 40px -24px rgba(0, 0, 0, .9); }
+.curso-r__foto img { width: 100%; height: 100%; object-fit: cover; transition: transform 1100ms var(--salida); }
+.curso-r__foto::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 45%, rgba(19, 19, 19, .88) 100%); pointer-events: none; }
+.curso-r__sobre { position: absolute; left: 0; right: 0; bottom: 0; z-index: 1; display: grid; gap: 4px; padding: clamp(12px, 1.4vw, 18px); }
+.curso-r__t { font-family: var(--f-display); font-weight: 800; font-size: clamp(1.3rem, 1rem + 1vw, 1.9rem); line-height: 1.02; color: var(--crudo); text-shadow: 0 2px 16px rgba(0, 0, 0, .5); }
+.curso-r__profes { font-size: .86rem; font-weight: 600; line-height: 1.35; color: var(--oro-texto); }
+.curso-r__pie { display: grid; gap: 8px; align-content: space-between; padding-top: 12px; }
+.curso-r__modo { min-height: 2.8em; font-size: .88rem; line-height: 1.4; color: var(--texto-suave); }
+.curso-r__ir { display: inline-flex; align-items: center; gap: 6px; font-weight: 700; font-size: .92rem; color: var(--crudo); }
+.curso-r__ir svg { transition: transform 420ms var(--muelle); }
+.curso-r__enlace:hover .curso-r__marco, .curso-r__enlace:focus-visible .curso-r__marco { border-color: var(--oro); }
+.curso-r__enlace:hover .curso-r__foto img { transform: scale(1.06); }
+.curso-r__enlace:hover .curso-r__ir { color: var(--oro-texto); }
+.curso-r__enlace:hover .curso-r__ir svg { transform: translateX(5px); }
+.curso-r__enlace:focus-visible { outline: 2px solid var(--oro-texto); outline-offset: 4px; border-radius: var(--radio); }
+.curso-r__enlace:active { opacity: .85; }
+
+/* ---------- Portada · artistas: doce, en dos columnas, quietos ---------- */
+.creds { display: grid; gap: 0 clamp(24px, 4vw, 72px); max-width: 1040px; margin: clamp(24px, 3vw, 40px) auto 0; padding: 0; list-style: none; border-top: 1px solid rgba(241, 233, 214, .22); }
+@media (min-width: 760px) { .creds { grid-template-columns: 1fr 1fr; grid-template-rows: repeat(6, auto); grid-auto-flow: column; } }
+.cred { display: grid; align-content: center; gap: 4px; min-height: clamp(72px, 6vw, 88px); padding: clamp(10px, 1.2vw, 14px) 2px; border-bottom: 1px solid rgba(241, 233, 214, .22); }
+.cred__a { font-family: var(--f-display); font-weight: 800; font-size: clamp(1.25rem, 1rem + .9vw, 1.8rem); line-height: 1.1; color: var(--crudo); }
+.cred__con { font-size: .9rem; font-weight: 600; line-height: 1.3; color: var(--oro-texto); }
+
+
+/* ---------- Tarifas ---------- */
+.entrada__tipo { font-size: clamp(1.6rem, 1.2rem + 1.4vw, 2.4rem) !important; line-height: 1 !important; }
+/* El sello, recto y quieto */
+.sello, .js:not(.ss) .entrada .sello, .js:not(.ss) .entrada.visto .sello, .js:not(.ss) .entrada.visto:hover .sello, .entrada.visto.en-foco .sello, .entrada:hover .sello { transform: none !important; opacity: 1 !important; transition: none !important; }
+/* Online / Presencial, centrado como «Cómo se aprende aquí» */
+.modos { display: grid; justify-items: center; gap: clamp(18px, 2.4vw, 28px); margin-top: clamp(40px, 5vw, 64px); text-align: center; }
+.modos__fila { display: grid; gap: clamp(20px, 3vw, 40px); width: 100%; max-width: 920px; }
+@media (min-width: 760px) { .modos__fila { grid-template-columns: 1fr 1fr; } }
+.modo { display: grid; justify-items: center; gap: 10px; }
+.modo__t { font-family: var(--f-display); font-weight: 800; font-size: clamp(1.5rem, 1.2rem + 1vw, 2.1rem); line-height: 1.05; color: var(--crudo); }
+.modo p { max-width: 30em; color: var(--texto-suave); }
+.modo strong { color: var(--blanco); }
+.modos__nota { font-family: var(--f-display); font-style: italic; font-weight: 800; font-size: clamp(1.5rem, 1.1rem + 1.6vw, 2.5rem); line-height: 1.1; color: var(--oro-texto); text-wrap: balance; }
+.modos__matricula { color: var(--crudo); font-weight: 600; }
+/* La sesión de prueba: una entrada a lo ancho (cuerpo crudo y talón de oro), como las de las tarifas */
+.prueba-g { position: relative; display: grid; margin-top: clamp(32px, 4vw, 56px); border-radius: var(--radio); overflow: hidden; background: var(--crudo); color: var(--tinta); }
+@media (min-width: 860px) { .prueba-g { grid-template-columns: minmax(0, 1fr) clamp(240px, 30%, 340px); } }
+.prueba-g__cuerpo { display: grid; align-content: center; gap: 14px; padding: clamp(24px, 3.4vw, 44px); }
+.prueba-g__t { font-family: var(--f-display); font-weight: 800; font-size: clamp(1.8rem, 1.3rem + 1.8vw, 2.8rem); line-height: 1; color: var(--tinta); }
+.prueba-g__t em { font-style: italic; color: var(--verde-tinta); }
+.prueba-g__d { max-width: 40em; color: #4f4839; }
+.prueba-g__incluye { display: grid; gap: 8px 22px; margin: 4px 0 0; padding: 0; list-style: none; }
+@media (min-width: 560px) { .prueba-g__incluye { grid-template-columns: 1fr 1fr; } }
+.prueba-g__incluye li { position: relative; padding-left: 28px; font-weight: 600; line-height: 1.4; }
+.prueba-g__incluye li::before { content: ""; position: absolute; left: 0; top: .2em; width: 18px; height: 18px; border-radius: 50%; background: var(--verde); }
+.prueba-g__incluye li::after { content: ""; position: absolute; left: 6px; top: calc(.2em + 4px); width: 5px; height: 9px; border: solid var(--crudo); border-width: 0 2px 2px 0; transform: rotate(45deg); }
+.prueba-g__talon { position: relative; display: grid; justify-items: center; align-content: center; gap: 10px; padding: clamp(24px, 3vw, 36px) 20px; background: var(--oro); text-align: center; }
+@media (min-width: 860px) { .prueba-g__talon { border-left: 2px dashed rgba(29, 30, 30, .38); } }
+@media (max-width: 859px) { .prueba-g__talon { border-top: 2px dashed rgba(29, 30, 30, .38); } }
+.prueba-g__precio { display: flex; align-items: flex-start; gap: 4px; margin: 0; font-family: var(--f-display); font-weight: 900; line-height: .9; color: var(--tinta); }
+.prueba-g__cifra { font-size: clamp(3.6rem, 2.6rem + 3vw, 5.4rem); }
+.prueba-g__eur { margin-top: .2em; font-size: clamp(1.6rem, 1.2rem + 1vw, 2.2rem); }
+.prueba-g__sin { margin: 0 0 6px; font-weight: 700; color: var(--tinta); }
+
+/* ---------- Opiniones de Google ---------- */
+.voces__nota { display: inline-flex; align-items: center; gap: 10px; }
+.voces__estrellas { color: var(--oro); letter-spacing: .08em; font-size: 1.1rem; }
+.voz__estrellas { display: flex; gap: 3px; margin: 0 0 12px; color: var(--oro); }
+.voz__ini { display: grid; place-items: center; flex: none; width: 48px; height: 48px; border-radius: 50%; background: rgba(242, 181, 49, .12); box-shadow: inset 0 0 0 1.5px rgba(242, 181, 49, .5); font-family: var(--f-display); font-weight: 800; font-size: 1rem; color: var(--oro-texto); }
+
+/* ---------- Cursos · galería por profe ---------- */
+.gal { display: grid; gap: clamp(14px, 1.8vw, 20px); width: 100%; min-width: 0; }
+.gal [hidden] { display: none !important; }
+.gal__escena { position: relative; isolation: isolate; padding: 0 14px 14px 0; }
+/* El marco de oro, desplazado: la foto asoma por arriba y por la izquierda */
+.gal__marco { position: absolute; inset: 14px 0 0 14px; z-index: -1; border: 1.5px solid rgba(242, 181, 49, .55); border-radius: var(--radio); }
+.gal__pista { display: flex; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scrollbar-width: none; border-radius: var(--radio); background: #000; box-shadow: 0 26px 50px -30px rgba(0, 0, 0, .95); }
+.gal__pista::-webkit-scrollbar { display: none; }
+.gal__pista.arrastrando { scroll-snap-type: none; cursor: grabbing; }
+.gal__pista:focus-visible { outline: 2px solid var(--oro-texto); outline-offset: 3px; }
+.gal__diapo { position: relative; flex: 0 0 100%; aspect-ratio: 16 / 9; scroll-snap-align: start; }
+.gal__diapo .video, .gal__diapo .video__btn { height: 100%; border-radius: 0; }
+.gal__foto { position: relative; height: 100%; margin: 0; }
+.gal__foto img { width: 100%; height: 100%; object-fit: cover; -webkit-user-drag: none; user-select: none; }
+.gal__foto::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 60%, rgba(0, 0, 0, .6)); pointer-events: none; }
+.gal__quien { position: absolute; left: 16px; bottom: 14px; z-index: 1; font-family: var(--f-display); font-weight: 800; font-size: clamp(1rem, .9rem + .4vw, 1.25rem); color: var(--crudo); text-shadow: 0 2px 14px rgba(0, 0, 0, .6); }
+.gal__falta { display: grid; place-content: center; justify-items: center; gap: 12px; height: 100%; padding: 20px; background: var(--carbon); text-align: center; }
+.gal__falta-quien { font-family: var(--f-display); font-weight: 800; font-size: 1.25rem; color: var(--crudo); }
+.gal__flecha { position: absolute; top: calc(50% - 7px); z-index: 2; transform: translateY(-50%); }
+.gal__flecha--ant { left: 12px; }
+.gal__flecha--sig { right: 26px; }
+.gal__puntos { position: absolute; left: 0; right: 14px; bottom: 26px; z-index: 2; display: flex; justify-content: center; gap: 7px; margin: 0; pointer-events: none; }
+.gal__puntos i { width: 8px; height: 8px; border-radius: 50%; background: rgba(241, 233, 214, .45); transition: transform 300ms var(--muelle); }
+.gal__puntos i.on { background: var(--oro); transform: scale(1.25); }
+.gal__profes { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+.gal__profe {
+  position: relative;
+  min-height: 44px;
+  padding: 10px 18px;
+  overflow: hidden;
+  isolation: isolate;
+  border: 1.5px solid rgba(241, 233, 214, .28);
+  border-radius: 999px;
+  background: none;
+  font-family: var(--f-texto);
+  font-weight: 700;
+  font-size: .95rem;
+  color: var(--crudo);
+  cursor: pointer;
+  transition: color 260ms var(--salida), border-color 260ms var(--salida);
+  -webkit-tap-highlight-color: transparent;
+}
+.gal__profe::before { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; background: var(--oro); transform: scale(0, 1); transform-origin: left; transition: transform 420ms var(--muelle); }
+.gal__profe:hover { color: var(--tinta); border-color: var(--oro); }
+.gal__profe:hover::before { transform: none; }
+.gal__profe[aria-pressed="true"] { border-color: var(--oro); }
+.gal__profe[aria-pressed="true"]:not(:hover) { color: var(--oro-texto); }
+.gal__profe:active { opacity: .85; }
+@media (max-width: 699px) { .gal__flecha { width: 40px; height: 40px; } }
+
+/* ---------- Cursos · la franja verde de cada ficha ---------- */
+.cu-verde { margin-block: clamp(36px, 4.4vw, 60px); padding-block: clamp(40px, 5vw, 72px); background: var(--verde); }
+.cu-verde .cu-ficha__bloque { margin-top: 0; }
+.cu-verde .cu-bloque { background: rgba(19, 19, 19, .22); border-color: rgba(241, 233, 214, .2); }
+.cu-verde .cu-bloque--prueba { background: rgba(19, 19, 19, .34); }
+
+/* ---------- Unidad · cabeceras de las páginas interiores ----------
+   La misma en todas (cursos, talleres, la escuela, noticias, contacto): foto suya a lo ancho, del mismo alto, con la
+   ruta, el título (del mismo tamaño) y la entradilla centrados abajo. */
+.cp { min-height: clamp(420px, 64svh, 620px); }
+.retratos__listones { height: clamp(420px, 64svh, 620px); }
+.cp--mesa { --pos: 50% 55%; }
+.cp--bateria { --pos: 50% 35%; }
+.cu-elige { padding-top: clamp(28px, 3vw, 44px); background: var(--negro); }
+.cu-elige + .cu-tabs .cu-ficha:first-child, .cu-elige + .cu-tabs > .cu-ficha { scroll-margin-top: 0; }
+.cp + .cartelera { padding-top: clamp(40px, 5vw, 72px); }
+.cartelera .cartel { margin-top: 0; }
+@media (max-width: 699px) { .retratos__listones { height: min(64svh, 540px); } }

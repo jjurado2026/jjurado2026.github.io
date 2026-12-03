@@ -16,10 +16,10 @@
 <link rel="preload" href="assets/fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/fraunces-italic.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/global.css?v=10.7">
-<link rel="stylesheet" href="assets/css/home.css?v=10.7">
-<link rel="stylesheet" href="assets/css/secciones.css?v=10.7">
-<link rel="stylesheet" href="assets/css/paginas.css?v=10.7">
+<link rel="stylesheet" href="assets/css/global.css?v=10.8">
+<link rel="stylesheet" href="assets/css/home.css?v=10.8">
+<link rel="stylesheet" href="assets/css/secciones.css?v=10.8">
+<link rel="stylesheet" href="assets/css/paginas.css?v=10.8">
 <script>
   document.documentElement.classList.add('js');
   if (/[?&]ss\b/.test(location.search)) document.documentElement.classList.add('ss');
@@ -97,9 +97,9 @@
             <div class="nav__grupo nav__grupo--ancho">
               <a class="nav__grupo-t" href="instrumento-y-canto.html">Instrumento y canto <svg class="nav__ir" viewBox="0 0 20 20" width="14" height="14" aria-hidden="true"><path d="M4 10h11M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
               <ul class="nav__dos">
-                <li><a href="instrumento-y-canto.html#guitarra">Guitarra Reggae</a></li>
-                <li><a href="instrumento-y-canto.html#bajo">Bajo Reggae</a></li>
-                <li><a href="instrumento-y-canto.html#bateria">Batería Reggae</a></li>
+                <li><a href="instrumento-y-canto.html#guitarra">Guitarra</a></li>
+                <li><a href="instrumento-y-canto.html#bajo">Bajo</a></li>
+                <li><a href="instrumento-y-canto.html#bateria">Batería</a></li>
                 <li><a href="instrumento-y-canto.html#teclado">Teclado y Órgano</a></li>
                 <li><a href="instrumento-y-canto.html#saxo">Saxofón Alto / Tenor</a></li>
                 <li><a href="instrumento-y-canto.html#canto">Canto y Composición</a></li>
@@ -134,10 +134,12 @@
         <li><a class="nav__enlace" href="noticias.html">Noticias</a></li>
         <li><a class="nav__enlace" href="tienda.html">Tienda</a></li>
         <li><a class="nav__enlace" href="contacto.html">Contacto</a></li>
+        <li><a class="nav__enlace" href="#" data-pronto="El botón abrirá la carpeta de Drive con las grabaciones de Armonía y el material en cuanto nos paséis el enlace.">Área de alumnos</a></li>
       </ul>
     </nav>
 
-    <a class="boton boton--oro cab__cta" href="#" data-pronto="El botón abrirá la carpeta de Drive con las grabaciones de Armonía y el material en cuanto nos paséis el enlace.">Área de alumnos <svg class="boton__ico" viewBox="0 0 20 20" width="14" height="14" aria-hidden="true"><path d="M6.5 13.5l7-7M8 6.5h5.5V12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    <!-- v10.8: el botón de la cabecera es la reserva; «Área de alumnos» pasa a ser un enlace del menú -->
+    <a class="boton boton--oro cab__cta" href="index.html#reserva">Reserva tu sesión de prueba</a>
 
     <button class="menu-btn" type="button" data-menu-abrir aria-expanded="false" aria-controls="menu">
       <span class="menu-btn__txt">Menú</span>
@@ -183,26 +185,26 @@
       <li style="--i:4"><a class="menu__fila" href="noticias.html" data-menu-enlace>Noticias <svg class="menu__ico" viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M4 10h11M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
       <li style="--i:5"><a class="menu__fila" href="tienda.html" data-menu-enlace>Tienda <svg class="menu__ico" viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M4 10h11M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
       <li style="--i:6"><a class="menu__fila" href="contacto.html" data-menu-enlace>Contacto <svg class="menu__ico" viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M4 10h11M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+      <li style="--i:7"><a class="menu__fila" href="#" data-menu-enlace data-pronto="El botón abrirá la carpeta de Drive con las grabaciones de Armonía y el material en cuanto nos paséis el enlace.">Área de alumnos <svg class="menu__ico" viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M4 10h11M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
     </ul>
-    <div class="menu__pie" style="--i:7">
-      <a class="boton boton--oro boton--ancho" href="#" data-menu-enlace data-pronto="El botón abrirá la carpeta de Drive con las grabaciones de Armonía y el material en cuanto nos paséis el enlace.">Área de alumnos <svg class="boton__ico" viewBox="0 0 20 20" width="14" height="14" aria-hidden="true"><path d="M6.5 13.5l7-7M8 6.5h5.5V12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    <div class="menu__pie" style="--i:8">
+      <a class="boton boton--oro boton--ancho" href="index.html#reserva" data-menu-enlace>Reserva tu sesión de prueba</a>
     </div>
   </div>
 </div>
 
 <main id="contenido">
 <!-- ============================ APERTURA (v10.3: sin la foto de la mesa a lo ancho) ============================ -->
-<section class="cu-hero" aria-labelledby="h1">
-  <div class="envoltura">
-    <div class="cu-hero__cabeza">
-      <nav class="ruta" aria-label="Estás en">
+<section class="cp cp--mesa" aria-labelledby="h1">
+  <div class="cp__foto"><img src="assets/img/est-mesa-1600.webp" srcset="assets/img/est-mesa-900.webp 900w, assets/img/est-mesa-1600.webp 1600w" sizes="100vw" width="1600" height="1067" alt="Mesa de mezclas grande en penumbra cálida" fetchpriority="high" decoding="async"></div>
+  <div class="envoltura cp__int">
+    <nav class="ruta" aria-label="Estás en">
         <a href="index.html">Inicio</a><span aria-hidden="true">/</span>
         <a href="instrumento-y-canto.html">Cursos</a><span aria-hidden="true">/</span>
         <span aria-current="page">Producción y mezcla</span>
       </nav>
-      <h1 class="t-mega cu-hero__h1" id="h1" data-entra>Producción <em>y mezcla</em></h1>
-      <p class="cu-hero__lema" data-entra style="--i:1">Haz que suene como quieres que suene</p>
-    </div>
+    <h1 class="t-mega cp__h1" id="h1" data-entra>Producción <em>y mezcla</em></h1>
+    <p class="cp__lede" data-entra style="--i:1">Haz que suene como quieres que suene.</p>
   </div>
 </section>
 
@@ -214,10 +216,27 @@
       <ul class="cu-chips" data-revela style="--i:2"><li>Online</li><li>Presencial en Madrid</li><li>Cubase, Pro Tools, Ableton y Logic Pro</li><li>Mezcla analógica y digital</li></ul>
     </header>
     <div class="cu-ficha__cuerpo">
-      <div class="cu-media" data-revela style="--i:3">
-        <div class="cu-media__marco">
-          <div class="cu-media__item" data-medio="0"><figure class="cu-media__foto"><img src="assets/img/est-vumetros-1200.webp" srcset="assets/img/est-vumetros-720.webp 720w, assets/img/est-vumetros-1200.webp 1200w" sizes="(min-width: 1100px) 46vw, 92vw" width="1200" height="800" alt="Vúmetros de la mesa iluminados en naranja" loading="lazy" decoding="async"></figure></div>
+      <div class="gal" data-gal data-revela style="--i:3">
+        <div class="gal__escena">
+          <span class="gal__marco" aria-hidden="true"></span>
+          <div class="gal__set" data-gal-set="0">
+            <div class="gal__pista" data-gal-pista tabindex="0" role="region" aria-label="Fotos y vídeo de Javier Ochoa">
+            <div class="gal__diapo" data-gal-diapo><figure class="gal__foto"><img src="assets/img/est-vumetros-1200.webp" srcset="assets/img/est-vumetros-720.webp 720w, assets/img/est-vumetros-1200.webp 1200w" sizes="(min-width: 1100px) 46vw, 92vw" width="1200" height="800" alt="Vúmetros de la mesa iluminados en naranja" loading="lazy" decoding="async" style="object-position: 50% 50%"><figcaption class="gal__quien">Javier Ochoa</figcaption></figure></div>
+            <div class="gal__diapo" data-gal-diapo><figure class="gal__foto"><img src="assets/img/est-eco-cinta-1200.webp" srcset="assets/img/est-eco-cinta-720.webp 720w, assets/img/est-eco-cinta-1200.webp 1200w" sizes="(min-width: 1100px) 46vw, 92vw" width="1200" height="800" alt="Eco de cinta Korg Stage Echo" loading="lazy" decoding="async" style="object-position: 50% 50%"><figcaption class="gal__quien">Javier Ochoa</figcaption></figure></div>
+            <div class="gal__diapo" data-gal-diapo><div class="gal__falta"><span class="gal__falta-quien">Javier Ochoa</span><span class="pendiente">Vídeo de Javier Ochoa en el estudio por llegar (las producciones de alumnos, más abajo)</span></div></div>
+            </div>
+          </div>
+          <div class="gal__set" data-gal-set="1" hidden>
+            <div class="gal__pista" data-gal-pista tabindex="0" role="region" aria-label="Fotos y vídeo de David Arribas">
+            <div class="gal__diapo" data-gal-diapo><figure class="gal__foto"><img src="assets/img/prof4-david-720.webp" srcset="assets/img/prof4-david-480.webp 480w, assets/img/prof4-david-720.webp 720w" sizes="(min-width: 1100px) 46vw, 92vw" width="720" height="900" alt="David Arribas" loading="lazy" decoding="async" style="object-position: 50% 25%"><figcaption class="gal__quien">David Arribas</figcaption></figure></div>
+            <div class="gal__diapo" data-gal-diapo><div class="gal__falta"><span class="gal__falta-quien">David Arribas</span><span class="pendiente">Vídeo y fotos de David Arribas en producción por llegar</span></div></div>
+            </div>
+          </div>
+          <button class="voces__flecha gal__flecha gal__flecha--ant" type="button" data-gal-paso="-1" aria-label="Anterior"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M14.5 5.5L8 12l6.5 6.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <button class="voces__flecha gal__flecha gal__flecha--sig" type="button" data-gal-paso="1" aria-label="Siguiente"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M9.5 5.5L16 12l-6.5 6.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <p class="gal__puntos" aria-hidden="true" data-gal-puntos></p>
         </div>
+        <div class="gal__profes" role="group" aria-label="Profesores"><button class="gal__profe" type="button" aria-pressed="true" data-gal-profe="0">Javier Ochoa</button><button class="gal__profe" type="button" aria-pressed="false" data-gal-profe="1">David Arribas</button></div>
       </div>
       <div class="cu-ficha__intro" data-revela style="--i:4">
         <div class="cu-ficha__texto">
@@ -251,6 +270,9 @@
       </div>
     </div>
 
+  </div>
+  <div class="cu-verde">
+    <div class="envoltura">
     <div class="cu-ficha__bloque cu-bloques cu-bloques--2">
         <div class="cu-bloque">
           <h3>En un estudio de verdad</h3>
@@ -265,6 +287,9 @@
           <a class="boton boton--oro" href="index.html?instrumento=Producción y mezcla#reserva">Prueba una clase de producción</a>
         </div>
     </div>
+    </div>
+  </div>
+  <div class="envoltura">
   </div>
 </section>
 
@@ -379,7 +404,7 @@
 
 <p class="aviso-pronto" role="status" aria-live="polite" data-aviso-pronto></p>
 
-<script src="assets/js/main.js?v=10.7" defer></script>
-<script src="assets/js/paginas.js?v=10.7" defer></script>
+<script src="assets/js/main.js?v=10.8" defer></script>
+<script src="assets/js/paginas.js?v=10.8" defer></script>
 </body>
 </html>
