@@ -533,5 +533,44 @@
     }
   }
 
+
+  /* ---------- v10.9.1 · Saltos a una sección (#reserva, #presentacion, #agenda…) ----------
+     Las secciones fuera de pantalla no se pintan hasta acercarse (content-visibility: auto), así que el navegador
+     calculaba el salto con alturas estimadas y se pasaba o se quedaba corto (la reserva caía 1.000 px más abajo).
+     Antes de saltar se pintan todas (html.cv-fuera) y el salto se hace a mano; igual al llegar con #algo en la
+     dirección (desde «Prueba una clase» de las páginas de cursos). Las pestañas de cursos y tienda siguen a lo suyo. */
+  {
+    const salta = (id) => {
+      const el = id && document.getElementById(id);
+      if (!el || !el.closest('main > section, main > article') || el.closest('.cu-ficha, [role="tabpanel"], dialog')) return null;
+      return el;
+    };
+    // La cabecera cambia de alto al bajar (y con ella el margen del salto): al terminar, si ha quedado desplazado, se ajusta
+    const destino = (el) => scrollY + el.getBoundingClientRect().top - (parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0);
+    const saltar = (el, suave) => {
+      document.documentElement.classList.add('cv-fuera');
+      requestAnimationFrame(() => requestAnimationFrame(() => {
+        const ir = (modo) => window.scrollTo({ top: Math.max(0, destino(el)), behavior: modo });
+        ir(suave && !reducido.matches ? 'smooth' : 'auto');
+        let hecho = false;
+        const ajustar = () => { if (hecho) return; hecho = true; if (Math.abs(destino(el) - scrollY) > 2) ir('auto'); };
+        if ('onscrollend' in window) window.addEventListener('scrollend', ajustar, { once: true });
+        setTimeout(ajustar, 1800);
+      }));
+    };
+    document.addEventListener('click', (e) => {
+      if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      const a = e.target.closest('a[href^="#"]');
+      if (!a) return;
+      const id = decodeURIComponent(a.getAttribute('href').slice(1));
+      const el = salta(id);
+      if (!el) return;
+      e.preventDefault();
+      if (location.hash !== `#${id}`) history.pushState(null, '', `#${id}`);
+      saltar(el, true);
+    });
+    const alLlegar = salta(decodeURIComponent(location.hash.slice(1)));
+    if (alLlegar) window.addEventListener('load', () => saltar(alLlegar, false), { once: true });
+  }
   alDesplazar();
 })();

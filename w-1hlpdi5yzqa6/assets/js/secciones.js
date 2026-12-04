@@ -447,3 +447,182 @@
   }
 
 })();
+
+/* Reggae School Madrid — v10.9.1 · Portada: los cursos en una fila de cartas y su díptico
+   Al pulsar una carta, una copia vuela de la fila al centro (solo transform, a escala uniforme: la carta y la tapa
+   son 9:16) y la hoja con la ficha se abre girando sobre el lomo. Flechas, ← → y deslizar pasan de curso; Esc,
+   la X o pulsar fuera cierran, y la carta vuelve a su sitio. Los enlaces de la ficha cierran al momento.
+   La fila se arrastra también con el ratón cuando no caben las ocho. */
+(() => {
+  'use strict';
+  const caja = document.querySelector('[data-diptico]');
+  const fila = document.querySelector('[data-cartas-fila]');
+  if (!caja || !fila || typeof caja.showModal !== 'function') return;
+  const $ = (s, c = document) => c.querySelector(s);
+  const $$ = (s, c = document) => [...c.querySelectorAll(s)];
+  const reducido = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const html = document.documentElement;
+  const cartas = $$('[data-carta]', fila);
+  const fichas = cartas.map((c) => document.getElementById(c.dataset.carta));
+  const tapa = $('[data-diptico-tapa]', caja), img = $('[data-diptico-img]', caja);
+  const cerrarBtn = $('[data-diptico-cerrar]', caja);
+  const n = cartas.length;
+  const TAMANO = '(min-width: 900px) 390px, 100vw';
+  let actual = 0, ocupado = false, saliendo = false;
+  const espera = (ms) => new Promise((r) => setTimeout(r, ms));
+  const marco = () => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+  const anima = () => !reducido.matches;
+
+  const ponerFoto = (k) => {
+    const o = $('img', cartas[k]);
+    img.removeAttribute('srcset');
+    img.src = o.currentSrc || o.getAttribute('src');
+    img.alt = o.getAttribute('alt') || '';
+    img.style.objectPosition = o.style.objectPosition || '';
+    img.loading = 'eager';
+    // La versión grande se carga aparte y entra cuando está lista (así nunca vuela una caja vacía)
+    const g = new Image();
+    g.sizes = TAMANO;
+    g.srcset = o.getAttribute('srcset') || '';
+    g.onload = () => { if (actual === k && g.currentSrc) img.src = g.currentSrc; };
+  };
+  const ponerFicha = (k) => {
+    actual = k;
+    fichas.forEach((f, j) => { f.hidden = j !== k; });
+    caja.setAttribute('aria-labelledby', `${fichas[k].id}-t`);
+  };
+  // Lleva la carta a la vista dentro de la fila (en el móvil puede haberse quedado fuera al pasar de curso)
+  const traerCarta = (k) => {
+    const fr = fila.getBoundingClientRect(), cr = cartas[k].getBoundingClientRect();
+    if (cr.left < fr.left || cr.right > fr.right) {
+      fila.style.scrollBehavior = 'auto';
+      fila.scrollLeft += cr.left - fr.left - (fr.width - cr.width) / 2;
+      fila.style.scrollBehavior = '';
+    }
+  };
+  // Coloca la tapa encima de la carta k (sin transición), para que desde ahí vuele a su sitio o vuelva
+  const sobreCarta = (k) => {
+    tapa.style.transform = '';
+    const F = tapa.getBoundingClientRect(), C = cartas[k].getBoundingClientRect();
+    return `translate(${C.left - F.left}px, ${C.top - F.top}px) scale(${C.width / F.width})`;
+  };
+
+  const abrir = async (k) => {
+    if (ocupado || caja.open) return;
+    ocupado = true; saliendo = false;
+    ponerFicha(k); ponerFoto(k);
+    caja.classList.remove('visible', 'abierto');
+    caja.showModal();
+    html.classList.add('con-luz');
+    cerrarBtn.focus({ preventScroll: true });
+    if (anima()) {
+      tapa.style.transition = 'none';
+      tapa.style.transform = sobreCarta(k);
+      cartas[k].classList.add('fuera');
+      await marco();
+      tapa.style.transition = '';
+      tapa.style.transform = '';
+      caja.classList.add('visible');
+      await espera(380);
+    } else caja.classList.add('visible');
+    caja.classList.add('abierto');
+    ocupado = false;
+  };
+
+  const cerrar = async () => {
+    if (!caja.open || ocupado) return;
+    ocupado = true;
+    if (anima()) {
+      caja.classList.remove('abierto');
+      await espera(300);
+      traerCarta(actual);
+      cartas.forEach((c, j) => c.classList.toggle('fuera', j === actual));
+      tapa.style.transform = sobreCarta(actual);
+      caja.classList.remove('visible');
+      await espera(560);
+    }
+    caja.close();
+  };
+  // Cerrar del todo (al cerrar con animación o al seguir un enlace de la ficha)
+  caja.addEventListener('close', () => {
+    html.classList.remove('con-luz');
+    caja.classList.remove('visible', 'abierto');
+    tapa.style.transition = 'none';
+    tapa.style.transform = '';
+    requestAnimationFrame(() => { tapa.style.transition = ''; });
+    cartas.forEach((c) => c.classList.remove('fuera'));
+    if (!saliendo && cartas[actual]) cartas[actual].focus({ preventScroll: true });
+    ocupado = false;
+  });
+
+  const pasar = async (d) => {
+    if (ocupado || !caja.open) return;
+    ocupado = true;
+    const k = (actual + d + n) % n;
+    if (anima()) {
+      caja.classList.remove('abierto');
+      img.classList.add('cambia');
+      await espera(320);
+    }
+    ponerFicha(k); ponerFoto(k);
+    await marco();
+    img.classList.remove('cambia');
+    caja.classList.add('abierto');
+    if (anima()) await espera(200);
+    ocupado = false;
+  };
+
+  cartas.forEach((c, k) => c.addEventListener('click', () => abrir(k)));
+  $$('[data-diptico-paso]', caja).forEach((b) => b.addEventListener('click', () => pasar(Number(b.dataset.dipticoPaso))));
+  cerrarBtn.addEventListener('click', cerrar);
+  $('[data-diptico-fondo]', caja).addEventListener('click', cerrar);
+  caja.addEventListener('click', (e) => { if (e.target === caja) cerrar(); });
+  caja.addEventListener('cancel', (e) => { e.preventDefault(); cerrar(); });
+  caja.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') { e.preventDefault(); cerrar(); }
+    if (e.key === 'ArrowRight') { e.preventDefault(); pasar(1); }
+    if (e.key === 'ArrowLeft') { e.preventDefault(); pasar(-1); }
+  });
+  // Los enlaces de la ficha («Prueba una clase», «Ver el curso»): se cierra al momento y el enlace sigue su camino
+  $$('a', $('[data-diptico-hoja]', caja)).forEach((a) => a.addEventListener('click', () => {
+    saliendo = true;
+    html.classList.remove('con-luz');
+    caja.close();
+  }));
+  // Deslizar con el dedo (o arrastrar con el ratón) sobre la carta abierta
+  let desde = null;
+  const libro = $('[data-diptico-libro]', caja);
+  libro.addEventListener('pointerdown', (e) => { desde = { x: e.clientX, y: e.clientY }; });
+  libro.addEventListener('pointerup', (e) => {
+    if (!desde) return;
+    const dx = e.clientX - desde.x, dy = e.clientY - desde.y;
+    desde = null;
+    if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.3) pasar(dx < 0 ? 1 : -1);
+  });
+  libro.addEventListener('pointercancel', () => { desde = null; });
+  img.addEventListener('dragstart', (e) => e.preventDefault());
+
+  // La fila se arrastra con el ratón cuando no caben las ocho (en táctil se desliza sola)
+  let arr = null, movida = false;
+  fila.addEventListener('pointerdown', (e) => {
+    if (e.pointerType !== 'mouse' || e.button !== 0 || fila.scrollWidth <= fila.clientWidth + 2) return;
+    arr = { x: e.clientX, s: fila.scrollLeft }; movida = false;
+  });
+  window.addEventListener('pointermove', (e) => {
+    if (!arr) return;
+    const dx = e.clientX - arr.x;
+    if (!movida && Math.abs(dx) > 6) { movida = true; fila.classList.add('arrastrando'); }
+    if (movida) fila.scrollLeft = arr.s - dx;
+  });
+  window.addEventListener('pointerup', () => {
+    if (!arr) return;
+    arr = null;
+    if (movida) {
+      fila.classList.remove('arrastrando');
+      // El clic que llega al soltar no abre la carta
+      const tragar = (e) => { e.preventDefault(); e.stopImmediatePropagation(); };
+      fila.addEventListener('click', tragar, true);
+      setTimeout(() => { fila.removeEventListener('click', tragar, true); movida = false; }, 0);
+    }
+  });
+})();
