@@ -164,8 +164,8 @@
      · deslizando de lado en el trackpad (un gesto = un profe);
      · pulsando una carta, con las flechas de los lados (v9) o con las del teclado.
      Tras cambiar a mano, la cuenta de 4,8 s vuelve a empezar. */
-  const flow = document.querySelector('[data-flow]');
-  if (flow) {
+  // v10.9: el mismo carrusel para los profes y para los cursos de la portada
+  document.querySelectorAll('[data-flow]').forEach((flow) => {
     const cartas = [...flow.querySelectorAll('[data-flow-carta]')];
     const total = cartas.length;
     let activo = 0, enPantalla = false, sobreFicha = false, porTeclado = false, reloj = 0;
@@ -194,7 +194,15 @@
         programar();
       }, 4800);
     };
-    const ir = (k) => { activo = ((k % total) + total) % total; pintar(); programar(); };
+    // La altura del carrusel: en el ordenador, la de la ficha más alta (la página no salta al cambiar); en el
+    // móvil, la de la ficha del centro (sin huecos bajo las fichas cortas; lo de debajo suele quedar fuera de la vista)
+    const movil = window.matchMedia('(max-width: 699px)');
+    const medir = () => {
+      const altos = cartas.map((c) => c.querySelector('.flow__ficha').offsetHeight);
+      const alto = movil.matches ? altos[activo] : Math.max(...altos);
+      if (alto > 0) flow.style.setProperty('--ficha', `${Math.ceil(alto)}px`);
+    };
+    const ir = (k) => { activo = ((k % total) + total) % total; pintar(); medir(); programar(); };
 
     cartas.forEach((c, k) => c.querySelector('.flow__foto').addEventListener('click', () => ir(k)));
     flow.querySelectorAll('[data-flow-paso]').forEach((b) => b.addEventListener('click', () => ir(activo + Number(b.dataset.flowPaso))));
@@ -271,10 +279,14 @@
       if (Math.abs(ruedaSuma) > 36) { ruedaUsada = true; ir(activo + (ruedaSuma > 0 ? 1 : -1)); }
     }, { passive: false });
 
+    medir();
+    window.addEventListener('resize', medir);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(medir);
+
     visibleEn(flow, 0.35, (v) => { enPantalla = v; });
     pintar();
     programar();
-  }
+  });
 
   /* ---------- Lo cuentan quienes ya tocan (v9): tarjetas en fila que se deslizan ----------
      Scroll de lado nativo (dedo y trackpad) que encaja en cada tarjeta; con el ratón, además, se arrastran.

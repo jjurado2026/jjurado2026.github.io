@@ -256,12 +256,19 @@
         const si = j === i;
         t.setAttribute('aria-selected', String(si));
         t.tabIndex = si ? 0 : -1;
+        // v10.9: si el panel que se oculta tiene un vídeo sonando, se para
+        if (paneles[j] && !si && !paneles[j].hidden && window.RSMVideos) window.RSMVideos.apagar(paneles[j]);
         if (paneles[j]) paneles[j].hidden = !si;
       });
       if (foco) tabs[i].focus();
     };
     tabs.forEach((t, i) => {
-      t.addEventListener('click', () => { fijo = true; elegir(i); });
+      t.addEventListener('click', () => {
+        fijo = true; elegir(i);
+        // En el móvil el panel queda debajo de los nombres: si no se ve, se trae
+        const pan = paneles[i];
+        if (pan && window.matchMedia('(max-width: 959px)').matches && pan.getBoundingClientRect().top > window.innerHeight * .6) pan.scrollIntoView({ behavior: reducido.matches ? 'auto' : 'smooth', block: 'start' });
+      });
       t.addEventListener('keydown', (e) => {
         const n = tabs.length;
         const k = { ArrowRight: i + 1, ArrowDown: i + 1, ArrowLeft: i - 1 + n, ArrowUp: i - 1 + n, Home: 0, End: n - 1 }[e.key];
@@ -420,10 +427,11 @@
 
   /* ---------- Cursos (v10.8): la galería de cada curso, por profe ----------
      Un carrusel por profe (vídeo y fotos, una cada vez): flechas encima, puntos abajo, con el dedo o arrastrando con
-     el ratón. Debajo, los nombres de los profes cambian de carrusel. Lo que suena se para al cambiar de foto o de profe. */
+     el ratón. Las tarjetas de los profes (al lado) cambian de carrusel. Lo que suena se para al cambiar de foto o de profe. */
   $$('[data-gal]').forEach((g) => {
     const sets = $$('[data-gal-set]', g);
-    const profes = $$('[data-gal-profe]', g);
+    // v10.9: los que eligen el carrusel son las tarjetas de los profes, en la columna de al lado
+    const profes = $$('[data-gal-profe]', g.closest('.cu-ficha__cuerpo, [data-gal-caja]') || g);
     const puntos = $('[data-gal-puntos]', g);
     const flechas = $$('[data-gal-paso]', g);
     if (!sets.length) return;
@@ -466,17 +474,64 @@
         ir(desde + (dx < -40 ? 1 : dx > 40 ? -1 : 0));
       });
     });
-    profes.forEach((b, k) => b.addEventListener('click', () => {
-      if (k === actual) return;
+    profes.forEach((b) => b.addEventListener('click', () => {
+      const k = Number(b.dataset.galProfe);
+      // En el móvil la galería queda encima, fuera de la vista: se trae para que se vea el cambio
+      const r = g.getBoundingClientRect();
+      if (r.top < 60 || r.bottom > window.innerHeight) g.scrollIntoView({ behavior: reducido.matches ? 'auto' : 'smooth', block: 'center' });
+      if (k === actual || !sets[k]) return;
       apagar(sets[actual]);
       sets[actual].hidden = true;
       actual = k;
       sets[k].hidden = false;
-      profes.forEach((x, j) => x.setAttribute('aria-pressed', String(j === k)));
+      profes.forEach((x) => x.setAttribute('aria-pressed', String(Number(x.dataset.galProfe) === k)));
       pista().scrollLeft = 0;
       pintar();
     }));
     pintar();
+  });
+
+  /* ---------- La escuela (v10.9): el mosaico del estudio y su visor ----------
+     Al pulsar una foto se abre en grande (dialog): flechas, teclado (← → y Esc), deslizar con el dedo o arrastrar
+     con el ratón; el pie es el texto de la foto. Al cerrar, el foco vuelve a la foto. */
+  $$('[data-luces]').forEach((mosaico) => {
+    const enlaces = $$('[data-luz]', mosaico);
+    const caja = mosaico.parentElement.parentElement.querySelector('[data-luz-caja]');
+    if (!enlaces.length || !caja || typeof caja.showModal !== 'function') return;
+    const img = $('[data-luz-img]', caja), pie = $('[data-luz-pie]', caja), num = $('[data-luz-n]', caja);
+    const fotos = enlaces.map((a) => { const i = $('img', a); return { src: a.getAttribute('href'), alt: i.getAttribute('alt'), w: i.getAttribute('width'), h: i.getAttribute('height') }; });
+    let actual = 0, desde = null, t = 0;
+    const pintar = (k, animar) => {
+      actual = ((k % fotos.length) + fotos.length) % fotos.length;
+      const f = fotos[actual];
+      const poner = () => { img.src = f.src; img.alt = f.alt; img.width = f.w; img.height = f.h; pie.textContent = f.alt; num.textContent = `${actual + 1} / ${fotos.length}`; img.classList.remove('cambia'); };
+      clearTimeout(t);
+      if (animar && !reducido.matches) { img.classList.add('cambia'); t = setTimeout(poner, 200); } else poner();
+    };
+    const abrir = (k) => { pintar(k, false); caja.showModal(); document.documentElement.classList.add('con-luz'); $('[data-luz-cerrar]', caja).focus(); };
+    const cerrar = () => { caja.close(); };
+    caja.addEventListener('close', () => { document.documentElement.classList.remove('con-luz'); if (enlaces[actual]) enlaces[actual].focus({ preventScroll: true }); });
+    enlaces.forEach((a, k) => a.addEventListener('click', (e) => { e.preventDefault(); abrir(k); }));
+    $$('[data-luz-paso]', caja).forEach((b) => b.addEventListener('click', () => pintar(actual + Number(b.dataset.luzPaso), true)));
+    $('[data-luz-cerrar]', caja).addEventListener('click', cerrar);
+    // Pulsar fuera de la foto también cierra
+    caja.addEventListener('click', (e) => { if (e.target === caja) cerrar(); });
+    caja.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight') { e.preventDefault(); pintar(actual + 1, true); }
+      if (e.key === 'ArrowLeft') { e.preventDefault(); pintar(actual - 1, true); }
+      if (e.key === 'Escape') { e.preventDefault(); cerrar(); }
+    });
+    // Deslizar con el dedo o arrastrar con el ratón sobre la foto
+    const marco = $('.luz__marco', caja);
+    marco.addEventListener('pointerdown', (e) => { desde = { x: e.clientX, y: e.clientY }; });
+    marco.addEventListener('pointerup', (e) => {
+      if (!desde) return;
+      const dx = e.clientX - desde.x, dy = e.clientY - desde.y;
+      desde = null;
+      if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) pintar(actual + (dx < 0 ? 1 : -1), true);
+    });
+    marco.addEventListener('pointercancel', () => { desde = null; });
+    img.addEventListener('dragstart', (e) => e.preventDefault());
   });
 
   // Al aparecer (filtro o página nueva), las tarjetas entran escalonadas

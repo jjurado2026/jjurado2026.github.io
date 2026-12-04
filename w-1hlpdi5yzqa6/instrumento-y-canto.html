@@ -16,10 +16,10 @@
 <link rel="preload" href="assets/fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/fraunces-italic.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/global.css?v=10.8">
-<link rel="stylesheet" href="assets/css/home.css?v=10.8">
-<link rel="stylesheet" href="assets/css/secciones.css?v=10.8">
-<link rel="stylesheet" href="assets/css/paginas.css?v=10.8">
+<link rel="stylesheet" href="assets/css/global.css?v=10.9">
+<link rel="stylesheet" href="assets/css/home.css?v=10.9">
+<link rel="stylesheet" href="assets/css/secciones.css?v=10.9">
+<link rel="stylesheet" href="assets/css/paginas.css?v=10.9">
 <script>
   document.documentElement.classList.add('js');
   if (/[?&]ss\b/.test(location.search)) document.documentElement.classList.add('ss');
@@ -202,6 +202,10 @@
               {
                 "@type": "Person",
                 "name": "Jorge Rodríguez"
+              },
+              {
+                "@type": "Person",
+                "name": "Pol Prats"
               }
             ],
             "offers": [
@@ -450,14 +454,13 @@
           <button class="voces__flecha gal__flecha gal__flecha--sig" type="button" data-gal-paso="1" aria-label="Siguiente"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M9.5 5.5L16 12l-6.5 6.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
           <p class="gal__puntos" aria-hidden="true" data-gal-puntos></p>
         </div>
-        <div class="gal__profes" role="group" aria-label="Profesores"><button class="gal__profe" type="button" aria-pressed="true" data-gal-profe="0">Javier Ochoa</button></div>
       </div>
       <div class="cu-ficha__intro" data-revela style="--i:4">
         <div class="cu-ficha__texto">
           <p>El curso de guitarra eléctrica y acústica con Javier Ochoa es una experiencia que te marca como músico. Pocos profesores transmiten con la pasión hacia el instrumento y el reggae como lo hace Javier. Clases individuales y personalizadas, diseñadas para crear un entorno de apoyo donde los estudiantes de todos los niveles se sientan cómodos y orientados hacia un dominio duradero de la guitarra.</p>
         </div>
       <div class="cu-profes">
-        <div class="cu-profe"><img src="assets/img/prof4-javier-480.webp" width="58" height="72" alt="" loading="lazy" decoding="async"><div><strong>Javier Ochoa</strong><span>Ha tocado con The Rootskank (Nytto Dread, Payoh SoulRebel), Blueskank, Hotdrop y el sound system Echo Chamber Roots Hi-Fi. Produce en el sello Estudios Estrella.</span></div></div>
+        <div class="cu-profe"><img src="assets/img/prof4-javier-480.webp" width="58" height="72" alt="" loading="lazy" decoding="async"><span class="cu-profe__txt"><strong>Javier Ochoa</strong><span>Ha tocado con The Rootskank (Nytto Dread, Payoh SoulRebel), Blueskank, Hotdrop y el sound system Echo Chamber Roots Hi-Fi. Produce en el sello Estudios Estrella.</span></span></div>
       </div>
       </div>
     </div>
@@ -539,15 +542,14 @@
           <button class="voces__flecha gal__flecha gal__flecha--sig" type="button" data-gal-paso="1" aria-label="Siguiente"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M9.5 5.5L16 12l-6.5 6.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
           <p class="gal__puntos" aria-hidden="true" data-gal-puntos></p>
         </div>
-        <div class="gal__profes" role="group" aria-label="Profesores"><button class="gal__profe" type="button" aria-pressed="true" data-gal-profe="0">Pablo Cano</button><button class="gal__profe" type="button" aria-pressed="false" data-gal-profe="1">General Soria</button></div>
       </div>
       <div class="cu-ficha__intro" data-revela style="--i:4">
         <div class="cu-ficha__texto">
           <p>El curso de bajo eléctrico con Pablo Cano abarca el inmenso temario del bajo de reggae desde un prisma profesional y a la vez divertido. Una música que resuena en el pecho, necesita atender el instrumento de 4 cuerdas con un método progresivo y que se adapta a tus necesidades mediante clases individuales y personalizadas, diseñadas para crear un entorno de apoyo donde te sientas cómodo y orientado hacia un dominio duradero del bajo.</p>
         </div>
-      <div class="cu-profes">
-        <div class="cu-profe"><img src="assets/img/prof4-pablo-480.webp" width="58" height="72" alt="" loading="lazy" decoding="async"><div><strong>Pablo Cano</strong><span>Ha tocado con J.P. Bimeni &amp; The Black Belts, donde es director musical, Shirley Davis and the Silverbacks, Emeterians y Alamedadosoulna.</span></div></div>
-        <div class="cu-profe"><span class="cu-profe__ini" aria-hidden="true">GS</span><div><strong>General Soria</strong><span>Clases de bajo presenciales en Madrid. <span class="pendiente">Foto y bio por llegar</span></span></div></div>
+      <div class="cu-profes cu-profes--elige" role="group" aria-label="Elige profe para ver sus fotos y vídeos">
+        <button class="cu-profe cu-profe--elige" type="button" data-gal-profe="0" aria-pressed="true"><img src="assets/img/prof4-pablo-480.webp" width="58" height="72" alt="" loading="lazy" decoding="async"><span class="cu-profe__txt"><strong>Pablo Cano</strong><span>Ha tocado con J.P. Bimeni &amp; The Black Belts, donde es director musical, Shirley Davis and the Silverbacks, Emeterians y Alamedadosoulna.</span><span class="visually-hidden">: ver sus fotos y vídeos</span></span><span class="cu-profe__ver" aria-hidden="true"><svg viewBox="0 0 20 20" width="14" height="14"><path d="M7 4.6v10.8L15.6 10z" fill="currentColor"/></svg></span></button>
+        <button class="cu-profe cu-profe--elige" type="button" data-gal-profe="1" aria-pressed="false"><span class="cu-profe__ini" aria-hidden="true">GS</span><span class="cu-profe__txt"><strong>General Soria</strong><span>Clases de bajo presenciales en Madrid. <span class="pendiente">Foto y bio por llegar</span></span><span class="visually-hidden">: ver sus fotos y vídeos</span></span><span class="cu-profe__ver" aria-hidden="true"><svg viewBox="0 0 20 20" width="14" height="14"><path d="M7 4.6v10.8L15.6 10z" fill="currentColor"/></svg></span></button>
       </div>
       </div>
     </div>
@@ -632,15 +634,14 @@
           <button class="voces__flecha gal__flecha gal__flecha--sig" type="button" data-gal-paso="1" aria-label="Siguiente"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M9.5 5.5L16 12l-6.5 6.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
           <p class="gal__puntos" aria-hidden="true" data-gal-puntos></p>
         </div>
-        <div class="gal__profes" role="group" aria-label="Profesores"><button class="gal__profe" type="button" aria-pressed="true" data-gal-profe="0">Miguel Valenciano</button><button class="gal__profe" type="button" aria-pressed="false" data-gal-profe="1">Miguel Moreno</button></div>
       </div>
       <div class="cu-ficha__intro" data-revela style="--i:4">
         <div class="cu-ficha__texto">
           <p>Cuando suena el «reggae beat» todo el mundo se mueve. ¿Qué es lo que nos hace balancear la cabeza? El ritmo está impreso en nuestra genética, como forma de comunicación. La batería es de vital importancia en este género por lo que Miguel Valenciano te acompañará en el aprendizaje de los rudimentos técnicos y creativos necesarios para dominar los redobles, cajazos y el groove.</p>
         </div>
-      <div class="cu-profes">
-        <div class="cu-profe"><img src="assets/img/prof4-miguelv-480.webp" width="58" height="72" alt="" loading="lazy" decoding="async"><div><strong>Miguel Valenciano</strong><span>Ha tocado con The Rootskank (Nytto Dread, Al Campbell, Hermano L, Michael Prophet), Blueskank y RioMente. Produce en Kovan Music Studio.</span></div></div>
-        <div class="cu-profe"><img src="assets/img/prof4-miguelm-480.webp" width="58" height="72" alt="" loading="lazy" decoding="async"><div><strong>Miguel Moreno</strong><span>Ha tocado con Blueskank, Los Ministers del Ronsteady, Begoña Bangmatu y Hammond York.</span></div></div>
+      <div class="cu-profes cu-profes--elige" role="group" aria-label="Elige profe para ver sus fotos y vídeos">
+        <button class="cu-profe cu-profe--elige" type="button" data-gal-profe="0" aria-pressed="true"><img src="assets/img/prof4-miguelv-480.webp" width="58" height="72" alt="" loading="lazy" decoding="async"><span class="cu-profe__txt"><strong>Miguel Valenciano</strong><span>Ha tocado con The Rootskank (Nytto Dread, Al Campbell, Hermano L, Michael Prophet), Blueskank y RioMente. Produce en Kovan Music Studio.</span><span class="visually-hidden">: ver sus fotos y vídeos</span></span><span class="cu-profe__ver" aria-hidden="true"><svg viewBox="0 0 20 20" width="14" height="14"><path d="M7 4.6v10.8L15.6 10z" fill="currentColor"/></svg></span></button>
+        <button class="cu-profe cu-profe--elige" type="button" data-gal-profe="1" aria-pressed="false"><img src="assets/img/prof4-miguelm-480.webp" width="58" height="72" alt="" loading="lazy" decoding="async"><span class="cu-profe__txt"><strong>Miguel Moreno</strong><span>Ha tocado con Blueskank, Los Ministers del Ronsteady, Begoña Bangmatu y Hammond York.</span><span class="visually-hidden">: ver sus fotos y vídeos</span></span><span class="cu-profe__ver" aria-hidden="true"><svg viewBox="0 0 20 20" width="14" height="14"><path d="M7 4.6v10.8L15.6 10z" fill="currentColor"/></svg></span></button>
       </div>
       </div>
     </div>
@@ -719,14 +720,13 @@
           <button class="voces__flecha gal__flecha gal__flecha--sig" type="button" data-gal-paso="1" aria-label="Siguiente"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M9.5 5.5L16 12l-6.5 6.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
           <p class="gal__puntos" aria-hidden="true" data-gal-puntos></p>
         </div>
-        <div class="gal__profes" role="group" aria-label="Profesores"><button class="gal__profe" type="button" aria-pressed="true" data-gal-profe="0">David Arribas</button></div>
       </div>
       <div class="cu-ficha__intro" data-revela style="--i:4">
         <div class="cu-ficha__texto">
           <p>El piano permite tener una orquesta bajo tus manos. El reggae le debe mucho a este instrumento y al órgano que son los que aportan esa sonoridad «ku chen ke» a los temas que tanto amamos. Armonía, improvisación, estilo y sonoridad es lo que dominarás en el curso de piano de reggae.</p>
         </div>
       <div class="cu-profes">
-        <div class="cu-profe"><img src="assets/img/prof4-david-480.webp" width="58" height="72" alt="" loading="lazy" decoding="async"><div><strong>David Arribas</strong><span>Ha tocado con Hotdrop, Blueskank y Rootskank. Desde 2012 lleva Downtown Beat, con Emeterians, Payoh SoulRebel y Natty Nature.</span></div></div>
+        <div class="cu-profe"><img src="assets/img/prof4-david-480.webp" width="58" height="72" alt="" loading="lazy" decoding="async"><span class="cu-profe__txt"><strong>David Arribas</strong><span>Ha tocado con Hotdrop, Blueskank y Rootskank. Desde 2012 lleva Downtown Beat, con Emeterians, Payoh SoulRebel y Natty Nature.</span></span></div>
       </div>
       </div>
     </div>
@@ -810,14 +810,14 @@
           <button class="voces__flecha gal__flecha gal__flecha--sig" type="button" data-gal-paso="1" aria-label="Siguiente"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M9.5 5.5L16 12l-6.5 6.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
           <p class="gal__puntos" aria-hidden="true" data-gal-puntos></p>
         </div>
-        <div class="gal__profes" role="group" aria-label="Profesores"><button class="gal__profe" type="button" aria-pressed="true" data-gal-profe="0">Jorge Rodríguez</button><button class="gal__profe" type="button" aria-pressed="false" data-gal-profe="1">Pol Prats</button></div>
       </div>
       <div class="cu-ficha__intro" data-revela style="--i:4">
         <div class="cu-ficha__texto">
           <p>El saxofón ha estado presente en el folclore jamaicano incluso antes que los instrumentos eléctricos. Por eso existen tal cantidad de melodías y fraseos tan característicos en la historia de la música jamaicana. Nuestro profesor de saxo Jorge Rodríguez, te acompañará en este viaje desde el ska al reggae de los 90s, pasando por todas las canciones clásicas del género.</p>
         </div>
-      <div class="cu-profes">
-        <div class="cu-profe"><img src="assets/img/prof4-jorge-480.webp" width="58" height="72" alt="" loading="lazy" decoding="async"><div><strong>Jorge Rodríguez</strong><span>Ha tocado con Ska-P (grabó sus dos últimos discos), Xoel López, Freedonia, Michael Prophet y Alpheus. Fundador de Skalone.</span></div></div>
+      <div class="cu-profes cu-profes--elige" role="group" aria-label="Elige profe para ver sus fotos y vídeos">
+        <button class="cu-profe cu-profe--elige" type="button" data-gal-profe="0" aria-pressed="true"><img src="assets/img/prof4-jorge-480.webp" width="58" height="72" alt="" loading="lazy" decoding="async"><span class="cu-profe__txt"><strong>Jorge Rodríguez</strong><span>Ha tocado con Ska-P (grabó sus dos últimos discos), Xoel López, Freedonia, Michael Prophet y Alpheus. Fundador de Skalone.</span><span class="visually-hidden">: ver sus fotos y vídeos</span></span><span class="cu-profe__ver" aria-hidden="true"><svg viewBox="0 0 20 20" width="14" height="14"><path d="M7 4.6v10.8L15.6 10z" fill="currentColor"/></svg></span></button>
+        <button class="cu-profe cu-profe--elige" type="button" data-gal-profe="1" aria-pressed="false"><img src="assets/img/noticia-pol-480.webp" width="58" height="72" alt="" loading="lazy" decoding="async"><span class="cu-profe__txt"><strong>Pol Prats</strong><span>Saxofonista residente en Barcelona, con clases de saxo alto y tenor y de piano, presenciales en Barcelona y online</span><span class="visually-hidden">: ver sus fotos y vídeos</span></span><span class="cu-profe__ver" aria-hidden="true"><svg viewBox="0 0 20 20" width="14" height="14"><path d="M7 4.6v10.8L15.6 10z" fill="currentColor"/></svg></span></button>
       </div>
       </div>
     </div>
@@ -896,14 +896,13 @@
           <button class="voces__flecha gal__flecha gal__flecha--sig" type="button" data-gal-paso="1" aria-label="Siguiente"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M9.5 5.5L16 12l-6.5 6.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
           <p class="gal__puntos" aria-hidden="true" data-gal-puntos></p>
         </div>
-        <div class="gal__profes" role="group" aria-label="Profesores"><button class="gal__profe" type="button" aria-pressed="true" data-gal-profe="0">Javier Ochoa</button></div>
       </div>
       <div class="cu-ficha__intro" data-revela style="--i:4">
         <div class="cu-ficha__texto">
           <p>La voz, junto con el cuerpo son los instrumentos musicales primarios con los que convivimos toda nuestra vida. Su manejo y control permite una gran expresividad, a lo que se le añade el uso de la palabra, lo que hace de la voz un instrumento sin igual. Explora junto a Javier Ochoa en las infinitas posibilidades de la voz tengas el nivel que tengas.</p>
         </div>
       <div class="cu-profes">
-        <div class="cu-profe"><img src="assets/img/prof4-javier-480.webp" width="58" height="72" alt="" loading="lazy" decoding="async"><div><strong>Javier Ochoa</strong><span>Ha tocado con The Rootskank (Nytto Dread, Payoh SoulRebel), Blueskank, Hotdrop y el sound system Echo Chamber Roots Hi-Fi. Produce en el sello Estudios Estrella.</span></div></div>
+        <div class="cu-profe"><img src="assets/img/prof4-javier-480.webp" width="58" height="72" alt="" loading="lazy" decoding="async"><span class="cu-profe__txt"><strong>Javier Ochoa</strong><span>Ha tocado con The Rootskank (Nytto Dread, Payoh SoulRebel), Blueskank, Hotdrop y el sound system Echo Chamber Roots Hi-Fi. Produce en el sello Estudios Estrella.</span></span></div>
       </div>
       </div>
     </div>
@@ -1017,7 +1016,7 @@
 
 <p class="aviso-pronto" role="status" aria-live="polite" data-aviso-pronto></p>
 
-<script src="assets/js/main.js?v=10.8" defer></script>
-<script src="assets/js/paginas.js?v=10.8" defer></script>
+<script src="assets/js/main.js?v=10.9" defer></script>
+<script src="assets/js/paginas.js?v=10.9" defer></script>
 </body>
 </html>

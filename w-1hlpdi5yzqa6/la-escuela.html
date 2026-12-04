@@ -16,10 +16,10 @@
 <link rel="preload" href="assets/fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/fraunces-italic.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/global.css?v=10.8">
-<link rel="stylesheet" href="assets/css/home.css?v=10.8">
-<link rel="stylesheet" href="assets/css/secciones.css?v=10.8">
-<link rel="stylesheet" href="assets/css/paginas.css?v=10.8">
+<link rel="stylesheet" href="assets/css/global.css?v=10.9">
+<link rel="stylesheet" href="assets/css/home.css?v=10.9">
+<link rel="stylesheet" href="assets/css/secciones.css?v=10.9">
+<link rel="stylesheet" href="assets/css/paginas.css?v=10.9">
 <script>
   document.documentElement.classList.add('js');
   if (/[?&]ss\b/.test(location.search)) document.documentElement.classList.add('ss');
@@ -269,16 +269,18 @@
 </section>
 
 <!-- ============================ EQUIPO DOCENTE ============================ -->
+<!-- v10.9 (4-12-2026), Pablo: «Equipo docente, la descripción y los nombres en la columna izquierda; en la derecha toda
+     la info del profe, y también su carrusel de fotos y vídeos, no solo texto». La galería de cada profe es la de sus
+     cursos (la misma que en su página); General Soria, con el aviso hasta que llegue su material. -->
 <section class="equipo-p seccion" id="equipo-docente" aria-labelledby="equipo-t">
   <div class="envoltura">
-    <header class="cabeza-c">
-      <h2 class="t-seccion" id="equipo-t" data-revela>Equipo <em>docente</em></h2>
-      <p class="cabeza-c__guia" data-revela style="--i:1">Desde que Javier Ochoa fundó Reggae School Madrid en 2020, su idea perseguía el sueño de formar un
-      equipo de docentes músicos especializados en el género. Poco a poco fueron incorporándose los que hoy forman un
-      equipo multidisciplinar que trabaja para ofrecer la mejor experiencia educativa.</p>
-    </header>
-    <div class="temas">
-      <div class="pistas" role="tablist" aria-label="Profesorado" aria-orientation="vertical" data-pestas data-revela>
+    <div class="temas temas--equipo">
+      <div class="temas__lado">
+        <header class="temas__cabeza">
+          <h2 class="t-seccion" id="equipo-t" data-revela>Equipo <em>docente</em></h2>
+          <p class="temas__guia" data-revela style="--i:1">Desde que Javier Ochoa fundó Reggae School Madrid en 2020, su idea perseguía el sueño de formar un equipo de docentes músicos especializados en el género. Poco a poco fueron incorporándose los que hoy forman un equipo multidisciplinar que trabaja para ofrecer la mejor experiencia educativa.</p>
+        </header>
+      <div class="pistas" role="tablist" aria-label="Profesorado" aria-orientation="vertical" data-pestas data-revela style="--i:2">
         <button class="pista" type="button" role="tab" id="tab-javier-ochoa" aria-controls="javier-ochoa" aria-selected="true"><img class="pista__cara" src="assets/img/prof4-javier-480.webp" width="48" height="60" alt="" loading="lazy" decoding="async"><span class="pista__txt"><span class="pista__n">Javier Ochoa</span><span class="pista__i">Guitarra · Canto · Producción</span></span><span class="pista__eq" aria-hidden="true"><i></i><i></i><i></i></span></button>
         <button class="pista" type="button" role="tab" id="tab-maga-lion" aria-controls="maga-lion" aria-selected="false" tabindex="-1"><img class="pista__cara" src="assets/img/prof4-maga-480.webp" width="48" height="60" alt="" loading="lazy" decoding="async"><span class="pista__txt"><span class="pista__n">Maga Lion</span><span class="pista__i">Combo RSM</span></span><span class="pista__eq" aria-hidden="true"><i></i><i></i><i></i></span></button>
         <button class="pista" type="button" role="tab" id="tab-jorge-rodriguez" aria-controls="jorge-rodriguez" aria-selected="false" tabindex="-1"><img class="pista__cara" src="assets/img/prof4-jorge-480.webp" width="48" height="60" alt="" loading="lazy" decoding="async"><span class="pista__txt"><span class="pista__n">Jorge Rodríguez</span><span class="pista__i">Saxo</span></span><span class="pista__eq" aria-hidden="true"><i></i><i></i><i></i></span></button>
@@ -288,135 +290,276 @@
         <button class="pista" type="button" role="tab" id="tab-miguel-valenciano" aria-controls="miguel-valenciano" aria-selected="false" tabindex="-1"><img class="pista__cara" src="assets/img/prof4-miguelv-480.webp" width="48" height="60" alt="" loading="lazy" decoding="async"><span class="pista__txt"><span class="pista__n">Miguel Valenciano</span><span class="pista__i">Batería</span></span><span class="pista__eq" aria-hidden="true"><i></i><i></i><i></i></span></button>
         <button class="pista" type="button" role="tab" id="tab-miguel-moreno" aria-controls="miguel-moreno" aria-selected="false" tabindex="-1"><img class="pista__cara" src="assets/img/prof4-miguelm-480.webp" width="48" height="60" alt="" loading="lazy" decoding="async"><span class="pista__txt"><span class="pista__n">Miguel Moreno</span><span class="pista__i">Batería</span></span><span class="pista__eq" aria-hidden="true"><i></i><i></i><i></i></span></button>
       </div>
+      </div>
       <div class="paneles temas__bio" data-revela style="--i:1">
-      <div class="profe-p profe-p--texto" id="javier-ochoa" role="tabpanel" aria-labelledby="tab-javier-ochoa" tabindex="0">
-        <h3 class="profe-p__nombre">Javier Ochoa</h3>
-        <p class="profe-p__cargo">Músico, productor y director / profesor de guitarra, voz y producción RSM</p>
-        <div class="profe-p__clases"><span>Da clase de</span><ul><li><a href="instrumento-y-canto.html#guitarra">Guitarra</a></li><li><a href="instrumento-y-canto.html#canto">Canto</a></li><li><a href="produccion-y-mezcla.html">Producción</a></li></ul></div>
-        <div class="profe-p__bio">
-          <p>Músico de la escena madrileña que desde hace más de 20 años pertenece y ha pertenecido a colectivos musicales como Hotdrop, Blueskank, The Rootskank (Nytto Dread, Virginia Rivera, Payoh SoulRebel), Mango Wood, o el sound system Echo Chamber Roots Hi-Fi.</p>
-          <p>Compagina su trabajo como músico y director de la escuela, con el de productor bajo el sello independiente Estudios Estrella.</p>
+      <div class="profe-p profe-p--texto profe-p--gal" id="javier-ochoa" role="tabpanel" aria-labelledby="tab-javier-ochoa" tabindex="0">
+        <div class="gal gal--profe" data-gal>
+          <div class="gal__escena">
+            <span class="gal__marco" aria-hidden="true"></span>
+            <div class="gal__set" data-gal-set="0">
+            <div class="gal__pista" data-gal-pista tabindex="0" role="region" aria-label="Fotos y vídeo de Javier Ochoa">
+              <div class="gal__diapo" data-gal-diapo><div class="video gal__video"><button class="video__btn" type="button" data-video="PeHxVKkdIkA" aria-label="Reproducir el vídeo de presentación de la escuela, con Javier Ochoa a la guitarra"><img src="assets/img/esc-presentacion-1360.webp" srcset="assets/img/esc-presentacion-900.webp 900w, assets/img/esc-presentacion-1360.webp 1360w" sizes="(min-width: 1100px) 46vw, 92vw" width="1360" height="765" alt="" loading="lazy" decoding="async"><span class="video__play" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span></button></div></div>
+              <div class="gal__diapo" data-gal-diapo><figure class="gal__foto"><img src="assets/img/esc-javier-1400.webp" srcset="assets/img/esc-javier-900.webp 900w, assets/img/esc-javier-1400.webp 1400w" sizes="(min-width: 1100px) 46vw, 92vw" width="1400" height="788" alt="Javier Ochoa tocando la guitarra eléctrica en el estudio, con cascos" loading="lazy" decoding="async" style="object-position: 50% 35%"><figcaption class="gal__quien">Javier Ochoa</figcaption></figure></div>
+              <div class="gal__diapo" data-gal-diapo><figure class="gal__foto"><img src="assets/img/prof4-javier-720.webp" srcset="assets/img/prof4-javier-480.webp 480w, assets/img/prof4-javier-720.webp 720w" sizes="(min-width: 1100px) 46vw, 92vw" width="720" height="900" alt="Javier Ochoa con su guitarra" loading="lazy" decoding="async" style="object-position: 50% 30%"><figcaption class="gal__quien">Javier Ochoa</figcaption></figure></div>
+            </div>
+            </div>
+            <button class="voces__flecha gal__flecha gal__flecha--ant" type="button" data-gal-paso="-1" aria-label="Anterior"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M14.5 5.5L8 12l6.5 6.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+            <button class="voces__flecha gal__flecha gal__flecha--sig" type="button" data-gal-paso="1" aria-label="Siguiente"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M9.5 5.5L16 12l-6.5 6.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+            <p class="gal__puntos" aria-hidden="true" data-gal-puntos></p>
+          </div>
         </div>
-        <a class="boton boton--oro" href="index.html?instrumento=Guitarra#reserva">Prueba una clase con Javier</a>
+        <div class="profe-p__info">
+          <h3 class="profe-p__nombre">Javier Ochoa</h3>
+          <p class="profe-p__cargo">Músico, productor y director / profesor de guitarra, voz y producción RSM</p>
+          <div class="profe-p__clases"><span>Da clase de</span><ul><li><a href="instrumento-y-canto.html#guitarra">Guitarra</a></li><li><a href="instrumento-y-canto.html#canto">Canto</a></li><li><a href="produccion-y-mezcla.html">Producción</a></li></ul></div>
+          <div class="profe-p__bio">
+            <p>Músico de la escena madrileña que desde hace más de 20 años pertenece y ha pertenecido a colectivos musicales como Hotdrop, Blueskank, The Rootskank (Nytto Dread, Virginia Rivera, Payoh SoulRebel), Mango Wood, o el sound system Echo Chamber Roots Hi-Fi.</p>
+            <p>Compagina su trabajo como músico y director de la escuela, con el de productor bajo el sello independiente Estudios Estrella.</p>
+          </div>
+          <a class="boton boton--oro" href="index.html?instrumento=Guitarra#reserva">Prueba una clase con Javier</a>
+        </div>
       </div>
-      <div class="profe-p profe-p--texto" id="maga-lion" role="tabpanel" aria-labelledby="tab-maga-lion" tabindex="0">
-        <h3 class="profe-p__nombre">Maga Lion</h3>
-        <p class="profe-p__cargo">Felipe Martins aka Maga Lion · Productor, compositor, intérprete, profesor de combo RSM</p>
-        <div class="profe-p__clases"><span>Da clase de</span><ul><li><a href="grupal.html#combo-rsm">Combo RSM</a></li></ul></div>
-        <div class="profe-p__bio">
-          <p>Felipe Martins aka Maga Lion productor, cantante y multi-instrumentista, empezó por estudiar violín y piano clásico desde niño. Se forma vocalmente con Braulio y Dani Reus (Gospel Factory) y estudia mezcla y grabación con Saúl Pariente (Boxer Studios, Zion Studios) y se profesionaliza con la MPC (Music Production Centre).</p>
-          <p>Miembro fundador de la banda Emeterians (2004-actualidad) con la que ha grabado 7 discos de estudio, algunos de ellos con grandes productores londinenses como Dilly Stingray o Chris Peckings.</p>
-          <p>Ha colaborado con grandes artistas internacionales como Ky-Mani Marley, Brian Travers (UB40), Clinton Fearon, Luciano, Mellow Mood, y con artistas nacionales de la talla de Macaco, Morodo o Chalart 58.</p>
-          <p>Tiene más de 150 canciones registradas con la editorial Jack Russell Music y distribuye gran parte de su música con el sello americano VPAL Records.</p>
-          <p>En la actualidad Felipe Martins está trabajando en el 8º disco de Emeterians, al mismo tiempo que produce a otros artistas y graba instrumentales (riddims) para muchos otros. También es profesor de combo en RSM (Reggae School Madrid).</p>
+      <div class="profe-p profe-p--texto profe-p--gal" id="maga-lion" role="tabpanel" aria-labelledby="tab-maga-lion" tabindex="0">
+        <div class="gal gal--profe" data-gal>
+          <div class="gal__escena">
+            <span class="gal__marco" aria-hidden="true"></span>
+            <div class="gal__set" data-gal-set="0">
+            <div class="gal__pista" data-gal-pista tabindex="0" role="region" aria-label="Fotos y vídeo de Maga Lion">
+              <div class="gal__diapo" data-gal-diapo><div class="video gal__video"><button class="video__btn" type="button" data-video="aUIB3xT4Ur0" aria-label="Reproducir el vídeo del Combo RSM, con Maga Lion"><img src="assets/img/video-combo-960.webp" srcset="assets/img/video-combo-480.webp 480w, assets/img/video-combo-960.webp 960w" sizes="(min-width: 1100px) 46vw, 92vw" width="960" height="540" alt="" loading="lazy" decoding="async"><span class="video__play" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span></button></div></div>
+              <div class="gal__diapo" data-gal-diapo><figure class="gal__foto"><img src="assets/img/agenda-grupales-720.webp" srcset="assets/img/agenda-grupales-480.webp 480w, assets/img/agenda-grupales-720.webp 720w" sizes="(min-width: 1100px) 46vw, 92vw" width="720" height="900" alt="El Combo de la escuela en directo" loading="lazy" decoding="async" style="object-position: 50% 35%"><figcaption class="gal__quien">Maga Lion</figcaption></figure></div>
+              <div class="gal__diapo" data-gal-diapo><figure class="gal__foto"><img src="assets/img/prof4-maga-720.webp" srcset="assets/img/prof4-maga-480.webp 480w, assets/img/prof4-maga-720.webp 713w" sizes="(min-width: 1100px) 46vw, 92vw" width="713" height="891" alt="Maga Lion" loading="lazy" decoding="async" style="object-position: 50% 25%"><figcaption class="gal__quien">Maga Lion</figcaption></figure></div>
+            </div>
+            </div>
+            <button class="voces__flecha gal__flecha gal__flecha--ant" type="button" data-gal-paso="-1" aria-label="Anterior"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M14.5 5.5L8 12l6.5 6.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+            <button class="voces__flecha gal__flecha gal__flecha--sig" type="button" data-gal-paso="1" aria-label="Siguiente"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M9.5 5.5L16 12l-6.5 6.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+            <p class="gal__puntos" aria-hidden="true" data-gal-puntos></p>
+          </div>
         </div>
-        <a class="boton boton--oro" href="index.html?instrumento=Combo RSM#reserva">Prueba una clase con Maga</a>
+        <div class="profe-p__info">
+          <h3 class="profe-p__nombre">Maga Lion</h3>
+          <p class="profe-p__cargo">Felipe Martins aka Maga Lion · Productor, compositor, intérprete, profesor de combo RSM</p>
+          <div class="profe-p__clases"><span>Da clase de</span><ul><li><a href="grupal.html#combo-rsm">Combo RSM</a></li></ul></div>
+          <div class="profe-p__bio">
+            <p>Felipe Martins aka Maga Lion productor, cantante y multi-instrumentista, empezó por estudiar violín y piano clásico desde niño. Se forma vocalmente con Braulio y Dani Reus (Gospel Factory) y estudia mezcla y grabación con Saúl Pariente (Boxer Studios, Zion Studios) y se profesionaliza con la MPC (Music Production Centre).</p>
+            <p>Miembro fundador de la banda Emeterians (2004-actualidad) con la que ha grabado 7 discos de estudio, algunos de ellos con grandes productores londinenses como Dilly Stingray o Chris Peckings.</p>
+            <p>Ha colaborado con grandes artistas internacionales como Ky-Mani Marley, Brian Travers (UB40), Clinton Fearon, Luciano, Mellow Mood, y con artistas nacionales de la talla de Macaco, Morodo o Chalart 58.</p>
+            <p>Tiene más de 150 canciones registradas con la editorial Jack Russell Music y distribuye gran parte de su música con el sello americano VPAL Records.</p>
+            <p>En la actualidad Felipe Martins está trabajando en el 8º disco de Emeterians, al mismo tiempo que produce a otros artistas y graba instrumentales (riddims) para muchos otros. También es profesor de combo en RSM (Reggae School Madrid).</p>
+          </div>
+          <a class="boton boton--oro" href="index.html?instrumento=Combo RSM#reserva">Prueba una clase con Maga</a>
+        </div>
       </div>
-      <div class="profe-p profe-p--texto" id="jorge-rodriguez" role="tabpanel" aria-labelledby="tab-jorge-rodriguez" tabindex="0">
-        <h3 class="profe-p__nombre">Jorge Rodríguez</h3>
-        <p class="profe-p__cargo">Músico y profesor de saxo RSM</p>
-        <div class="profe-p__clases"><span>Da clase de</span><ul><li><a href="instrumento-y-canto.html#saxo">Saxo</a></li></ul></div>
-        <div class="profe-p__bio">
-          <p>Estudia en la Escuela de Música Creativa de Madrid, donde recibe clases de Saxofón, Combo, Improvisación, Armonía etc. Después completa sus estudios superiores de Interpretación en Música Moderna en la Universidad Alfonso X (Instrumento, Combo, Armonía, Composición y Arreglos, Big band, Improvisación). De forma extracurricular recibe clases de Educación Auditiva y de Composición y Arreglos, entre otros.</p>
-          <p>Como músico profesional ha trabajado con grupos y artistas de los más variados estilos, que comprenden desde el Jazz y las Big Bands, Reggae, Ska, Funk, Soul, Afrobeat y Mestizaje. Algunos de los artistas o grupos con los que ha trabajado en estos años son Xoel López, Freedonia, Ska-P, LaZurda, El Sombrero del Abuelo, o Tito Ramírez.</p>
-          <p>En el ámbito de la música jamaicana es miembro fundador de la banda de Ska Jazz Skalone (habiendo compartido escenario con New York Ska Jazz Ensemble y Skatalites), además de haber trabajado con artistas o bandas como Michael Prophet, Alpheus, Forward Ever Band, Jahsta, Mighty Megatons, Hammond York, Madrid Ska Foundation, o Ska-P (grabación de sus dos últimos discos), lo que le ha llevado a girar por los festivales y escenarios de toda España y parte del extranjero.</p>
-          <p>Como profesor lleva impartiendo clases de música desde hace más de 20 años, tanto a nivel particular como en diversas escuelas de música tanto públicas como privadas.</p>
+      <div class="profe-p profe-p--texto profe-p--gal" id="jorge-rodriguez" role="tabpanel" aria-labelledby="tab-jorge-rodriguez" tabindex="0">
+        <div class="gal gal--profe" data-gal>
+          <div class="gal__escena">
+            <span class="gal__marco" aria-hidden="true"></span>
+            <div class="gal__set" data-gal-set="0">
+            <div class="gal__pista" data-gal-pista tabindex="0" role="region" aria-label="Fotos y vídeo de Jorge Rodríguez">
+              <div class="gal__diapo" data-gal-diapo><div class="video gal__video"><button class="video__btn" type="button" data-video="q4gyPHz3TnM" aria-label="Reproducir el vídeo del curso de saxo, con Jorge Rodríguez"><img src="assets/img/video-saxo-960.webp" srcset="assets/img/video-saxo-480.webp 480w, assets/img/video-saxo-960.webp 960w" sizes="(min-width: 1100px) 46vw, 92vw" width="960" height="540" alt="" loading="lazy" decoding="async"><span class="video__play" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span></button></div></div>
+              <div class="gal__diapo" data-gal-diapo><figure class="gal__foto"><img src="assets/img/hero-saxo-h2400.webp" srcset="assets/img/hero-saxo-h1600.webp 1600w, assets/img/hero-saxo-h2400.webp 2400w" sizes="(min-width: 1100px) 46vw, 92vw" width="2400" height="1350" alt="Saxo y trompeta grabando en el estudio" loading="lazy" decoding="async" style="object-position: 60% 30%"><figcaption class="gal__quien">Jorge Rodríguez</figcaption></figure></div>
+              <div class="gal__diapo" data-gal-diapo><figure class="gal__foto"><img src="assets/img/prof4-jorge-720.webp" srcset="assets/img/prof4-jorge-480.webp 480w, assets/img/prof4-jorge-720.webp 720w" sizes="(min-width: 1100px) 46vw, 92vw" width="720" height="900" alt="Jorge Rodríguez tocando el saxo en directo" loading="lazy" decoding="async" style="object-position: 50% 25%"><figcaption class="gal__quien">Jorge Rodríguez</figcaption></figure></div>
+            </div>
+            </div>
+            <button class="voces__flecha gal__flecha gal__flecha--ant" type="button" data-gal-paso="-1" aria-label="Anterior"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M14.5 5.5L8 12l6.5 6.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+            <button class="voces__flecha gal__flecha gal__flecha--sig" type="button" data-gal-paso="1" aria-label="Siguiente"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M9.5 5.5L16 12l-6.5 6.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+            <p class="gal__puntos" aria-hidden="true" data-gal-puntos></p>
+          </div>
         </div>
-        <a class="boton boton--oro" href="index.html?instrumento=Saxo#reserva">Prueba una clase con Jorge</a>
+        <div class="profe-p__info">
+          <h3 class="profe-p__nombre">Jorge Rodríguez</h3>
+          <p class="profe-p__cargo">Músico y profesor de saxo RSM</p>
+          <div class="profe-p__clases"><span>Da clase de</span><ul><li><a href="instrumento-y-canto.html#saxo">Saxo</a></li></ul></div>
+          <div class="profe-p__bio">
+            <p>Estudia en la Escuela de Música Creativa de Madrid, donde recibe clases de Saxofón, Combo, Improvisación, Armonía etc. Después completa sus estudios superiores de Interpretación en Música Moderna en la Universidad Alfonso X (Instrumento, Combo, Armonía, Composición y Arreglos, Big band, Improvisación). De forma extracurricular recibe clases de Educación Auditiva y de Composición y Arreglos, entre otros.</p>
+            <p>Como músico profesional ha trabajado con grupos y artistas de los más variados estilos, que comprenden desde el Jazz y las Big Bands, Reggae, Ska, Funk, Soul, Afrobeat y Mestizaje. Algunos de los artistas o grupos con los que ha trabajado en estos años son Xoel López, Freedonia, Ska-P, LaZurda, El Sombrero del Abuelo, o Tito Ramírez.</p>
+            <p>En el ámbito de la música jamaicana es miembro fundador de la banda de Ska Jazz Skalone (habiendo compartido escenario con New York Ska Jazz Ensemble y Skatalites), además de haber trabajado con artistas o bandas como Michael Prophet, Alpheus, Forward Ever Band, Jahsta, Mighty Megatons, Hammond York, Madrid Ska Foundation, o Ska-P (grabación de sus dos últimos discos), lo que le ha llevado a girar por los festivales y escenarios de toda España y parte del extranjero.</p>
+            <p>Como profesor lleva impartiendo clases de música desde hace más de 20 años, tanto a nivel particular como en diversas escuelas de música tanto públicas como privadas.</p>
+          </div>
+          <a class="boton boton--oro" href="index.html?instrumento=Saxo#reserva">Prueba una clase con Jorge</a>
+        </div>
       </div>
-      <div class="profe-p profe-p--texto" id="pablo-cano" role="tabpanel" aria-labelledby="tab-pablo-cano" tabindex="0">
-        <h3 class="profe-p__nombre">Pablo Cano</h3>
-        <p class="profe-p__cargo">Músico y profesor de bajo RSM</p>
-        <div class="profe-p__clases"><span>Da clase de</span><ul><li><a href="instrumento-y-canto.html#bajo">Bajo</a></li></ul></div>
-        <div class="profe-p__bio">
-          <p>Ha participado o participa como bajista en bandas como Alamedadosoulna (Ska-jazz), Emeterians, Blueskank, The Rootskank, Tasty Grooves, Phyton Dojo y Tucxone Army (Reggae), Pyramid Blue (Afrobeat-Latin-Funk), y Shirley Davis and the Silverbacks (Soul).</p>
-          <p>En la actualidad compagina el trabajo de bajista y director musical en J.P. Bimeni &amp; The Black Belts (Soul), con la docencia y la dirección en la plataforma educativa BajoCuerdas y Reggae School Madrid.</p>
+      <div class="profe-p profe-p--texto profe-p--gal" id="pablo-cano" role="tabpanel" aria-labelledby="tab-pablo-cano" tabindex="0">
+        <div class="gal gal--profe" data-gal>
+          <div class="gal__escena">
+            <span class="gal__marco" aria-hidden="true"></span>
+            <div class="gal__set" data-gal-set="0">
+            <div class="gal__pista" data-gal-pista tabindex="0" role="region" aria-label="Fotos y vídeo de Pablo Cano">
+              <div class="gal__diapo" data-gal-diapo><div class="video gal__video"><button class="video__btn" type="button" data-video="pUiWveuaK5w" aria-label="Reproducir el vídeo del curso de bajo, con Pablo Cano"><img src="assets/img/video-bajo-960.webp" srcset="assets/img/video-bajo-480.webp 480w, assets/img/video-bajo-960.webp 960w" sizes="(min-width: 1100px) 46vw, 92vw" width="960" height="540" alt="" loading="lazy" decoding="async"><span class="video__play" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span></button></div></div>
+              <div class="gal__diapo" data-gal-diapo><figure class="gal__foto"><img src="assets/img/hero-bajo-h2400.webp" srcset="assets/img/hero-bajo-h1600.webp 1600w, assets/img/hero-bajo-h2400.webp 2400w" sizes="(min-width: 1100px) 46vw, 92vw" width="2400" height="1350" alt="Grabando bajo y voz en el estudio" loading="lazy" decoding="async" style="object-position: 60% 40%"><figcaption class="gal__quien">Pablo Cano</figcaption></figure></div>
+              <div class="gal__diapo" data-gal-diapo><figure class="gal__foto"><img src="assets/img/prof4-pablo-720.webp" srcset="assets/img/prof4-pablo-480.webp 480w, assets/img/prof4-pablo-720.webp 720w" sizes="(min-width: 1100px) 46vw, 92vw" width="720" height="900" alt="Pablo Cano con su bajo" loading="lazy" decoding="async" style="object-position: 50% 25%"><figcaption class="gal__quien">Pablo Cano</figcaption></figure></div>
+            </div>
+            </div>
+            <button class="voces__flecha gal__flecha gal__flecha--ant" type="button" data-gal-paso="-1" aria-label="Anterior"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M14.5 5.5L8 12l6.5 6.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+            <button class="voces__flecha gal__flecha gal__flecha--sig" type="button" data-gal-paso="1" aria-label="Siguiente"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M9.5 5.5L16 12l-6.5 6.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+            <p class="gal__puntos" aria-hidden="true" data-gal-puntos></p>
+          </div>
         </div>
-        <a class="boton boton--oro" href="index.html?instrumento=Bajo#reserva">Prueba una clase con Pablo</a>
+        <div class="profe-p__info">
+          <h3 class="profe-p__nombre">Pablo Cano</h3>
+          <p class="profe-p__cargo">Músico y profesor de bajo RSM</p>
+          <div class="profe-p__clases"><span>Da clase de</span><ul><li><a href="instrumento-y-canto.html#bajo">Bajo</a></li></ul></div>
+          <div class="profe-p__bio">
+            <p>Ha participado o participa como bajista en bandas como Alamedadosoulna (Ska-jazz), Emeterians, Blueskank, The Rootskank, Tasty Grooves, Phyton Dojo y Tucxone Army (Reggae), Pyramid Blue (Afrobeat-Latin-Funk), y Shirley Davis and the Silverbacks (Soul).</p>
+            <p>En la actualidad compagina el trabajo de bajista y director musical en J.P. Bimeni &amp; The Black Belts (Soul), con la docencia y la dirección en la plataforma educativa BajoCuerdas y Reggae School Madrid.</p>
+          </div>
+          <a class="boton boton--oro" href="index.html?instrumento=Bajo#reserva">Prueba una clase con Pablo</a>
+        </div>
       </div>
-      <div class="profe-p profe-p--texto" id="general-soria" role="tabpanel" aria-labelledby="tab-general-soria" tabindex="0">
-        <h3 class="profe-p__nombre">General Soria</h3>
-        <p class="profe-p__cargo">Clases de bajo presenciales en Madrid</p>
-        <div class="profe-p__clases"><span>Da clase de</span><ul><li><a href="instrumento-y-canto.html#bajo">Bajo</a></li></ul></div>
-        <div class="profe-p__bio">
-          <p><span class="pendiente">Foto y bio por llegar</span></p>
+      <div class="profe-p profe-p--texto profe-p--gal" id="general-soria" role="tabpanel" aria-labelledby="tab-general-soria" tabindex="0">
+        <div class="gal gal--profe" data-gal>
+          <div class="gal__escena">
+            <span class="gal__marco" aria-hidden="true"></span>
+            <div class="gal__set" data-gal-set="0">
+            <div class="gal__pista" data-gal-pista tabindex="0" role="region" aria-label="Fotos y vídeo de General Soria">
+              <div class="gal__diapo" data-gal-diapo><div class="gal__falta"><span class="gal__falta-quien">General Soria</span><span class="pendiente">Fotos y vídeo de General Soria por llegar</span></div></div>
+            </div>
+            </div>
+            <button class="voces__flecha gal__flecha gal__flecha--ant" type="button" data-gal-paso="-1" aria-label="Anterior"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M14.5 5.5L8 12l6.5 6.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+            <button class="voces__flecha gal__flecha gal__flecha--sig" type="button" data-gal-paso="1" aria-label="Siguiente"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M9.5 5.5L16 12l-6.5 6.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+            <p class="gal__puntos" aria-hidden="true" data-gal-puntos></p>
+          </div>
         </div>
-        <a class="boton boton--oro" href="index.html?instrumento=Bajo#reserva">Prueba una clase de bajo</a>
+        <div class="profe-p__info">
+          <h3 class="profe-p__nombre">General Soria</h3>
+          <p class="profe-p__cargo">Clases de bajo presenciales en Madrid</p>
+          <div class="profe-p__clases"><span>Da clase de</span><ul><li><a href="instrumento-y-canto.html#bajo">Bajo</a></li></ul></div>
+          <div class="profe-p__bio">
+            <p><span class="pendiente">Foto y bio por llegar</span></p>
+          </div>
+          <a class="boton boton--oro" href="index.html?instrumento=Bajo#reserva">Prueba una clase de bajo</a>
+        </div>
       </div>
-      <div class="profe-p profe-p--texto" id="david-arribas" role="tabpanel" aria-labelledby="tab-david-arribas" tabindex="0">
-        <h3 class="profe-p__nombre">David Arribas</h3>
-        <p class="profe-p__cargo">Productor, compositor, intérprete, profesor de combo y teclado RSM</p>
-        <div class="profe-p__clases"><span>Da clase de</span><ul><li><a href="instrumento-y-canto.html#teclado">Teclado</a></li><li><a href="grupal.html#combo-rsm">Combo RSM</a></li><li><a href="produccion-y-mezcla.html">Producción</a></li></ul></div>
-        <div class="profe-p__bio">
-          <p>Desde que cayó en sus manos una guitarra con 14 años, la música ha sido su mundo, su propósito, su salvación y la manera más certera de comunicarse y expresar, además de un refugio desde el que compartir y conocer a personas maravillosas.</p>
-          <p>Como músico ha participado en bandas de diferentes estilos (principalmente Reggae y Soul) como Hotdrop, Mood Rakers, Blueskank, Sunnare, Bass Culture Players, Saravah, Rootskank, Un Cuento Propio… y comanda desde 2012 su proyecto personal Downtown Beat, donde aglutina a cantantes y músicos de la escena Reggae estatal de la talla de Emeterians, Payoh SoulRebel, Yeyo Pérez, High Paw, Natty Nature.</p>
-          <p>Actualmente, además, trabaja junto a Miguel Valenciano en el estudio Kovan Music Studio, grabando y produciendo a multitud de artistas. Compagina su trabajo de musicoterapeuta con su labor como terapeuta Gestalt y como profesor del Combo RSM, de teclado, músico de sesión y artista audiovisual en Reggae School Madrid.</p>
+      <div class="profe-p profe-p--texto profe-p--gal" id="david-arribas" role="tabpanel" aria-labelledby="tab-david-arribas" tabindex="0">
+        <div class="gal gal--profe" data-gal>
+          <div class="gal__escena">
+            <span class="gal__marco" aria-hidden="true"></span>
+            <div class="gal__set" data-gal-set="0">
+            <div class="gal__pista" data-gal-pista tabindex="0" role="region" aria-label="Fotos y vídeo de David Arribas">
+              <div class="gal__diapo" data-gal-diapo><div class="video gal__video"><button class="video__btn" type="button" data-video="AxD0fnl1Fg4" aria-label="Reproducir el vídeo de David Arribas al teclado, «Truth & Rights»"><img src="assets/img/video-teclado-960.webp" srcset="assets/img/video-teclado-480.webp 480w, assets/img/video-teclado-960.webp 960w" sizes="(min-width: 1100px) 46vw, 92vw" width="960" height="540" alt="" loading="lazy" decoding="async"><span class="video__play" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span></button></div></div>
+              <div class="gal__diapo" data-gal-diapo><figure class="gal__foto"><img src="assets/img/hero-teclado-h2400.webp" srcset="assets/img/hero-teclado-h1600.webp 1600w, assets/img/hero-teclado-h2400.webp 2400w" sizes="(min-width: 1100px) 46vw, 92vw" width="2400" height="1350" alt="Manos tocando un órgano Hammond" loading="lazy" decoding="async" style="object-position: 50% 50%"><figcaption class="gal__quien">David Arribas</figcaption></figure></div>
+              <div class="gal__diapo" data-gal-diapo><figure class="gal__foto"><img src="assets/img/prof4-david-720.webp" srcset="assets/img/prof4-david-480.webp 480w, assets/img/prof4-david-720.webp 720w" sizes="(min-width: 1100px) 46vw, 92vw" width="720" height="900" alt="David Arribas" loading="lazy" decoding="async" style="object-position: 50% 25%"><figcaption class="gal__quien">David Arribas</figcaption></figure></div>
+            </div>
+            </div>
+            <button class="voces__flecha gal__flecha gal__flecha--ant" type="button" data-gal-paso="-1" aria-label="Anterior"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M14.5 5.5L8 12l6.5 6.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+            <button class="voces__flecha gal__flecha gal__flecha--sig" type="button" data-gal-paso="1" aria-label="Siguiente"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M9.5 5.5L16 12l-6.5 6.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+            <p class="gal__puntos" aria-hidden="true" data-gal-puntos></p>
+          </div>
         </div>
-        <a class="boton boton--oro" href="index.html?instrumento=Teclado#reserva">Prueba una clase con David</a>
+        <div class="profe-p__info">
+          <h3 class="profe-p__nombre">David Arribas</h3>
+          <p class="profe-p__cargo">Productor, compositor, intérprete, profesor de combo y teclado RSM</p>
+          <div class="profe-p__clases"><span>Da clase de</span><ul><li><a href="instrumento-y-canto.html#teclado">Teclado</a></li><li><a href="grupal.html#combo-rsm">Combo RSM</a></li><li><a href="produccion-y-mezcla.html">Producción</a></li></ul></div>
+          <div class="profe-p__bio">
+            <p>Desde que cayó en sus manos una guitarra con 14 años, la música ha sido su mundo, su propósito, su salvación y la manera más certera de comunicarse y expresar, además de un refugio desde el que compartir y conocer a personas maravillosas.</p>
+            <p>Como músico ha participado en bandas de diferentes estilos (principalmente Reggae y Soul) como Hotdrop, Mood Rakers, Blueskank, Sunnare, Bass Culture Players, Saravah, Rootskank, Un Cuento Propio… y comanda desde 2012 su proyecto personal Downtown Beat, donde aglutina a cantantes y músicos de la escena Reggae estatal de la talla de Emeterians, Payoh SoulRebel, Yeyo Pérez, High Paw, Natty Nature.</p>
+            <p>Actualmente, además, trabaja junto a Miguel Valenciano en el estudio Kovan Music Studio, grabando y produciendo a multitud de artistas. Compagina su trabajo de musicoterapeuta con su labor como terapeuta Gestalt y como profesor del Combo RSM, de teclado, músico de sesión y artista audiovisual en Reggae School Madrid.</p>
+          </div>
+          <a class="boton boton--oro" href="index.html?instrumento=Teclado#reserva">Prueba una clase con David</a>
+        </div>
       </div>
-      <div class="profe-p profe-p--texto" id="miguel-valenciano" role="tabpanel" aria-labelledby="tab-miguel-valenciano" tabindex="0">
-        <h3 class="profe-p__nombre">Miguel Valenciano</h3>
-        <p class="profe-p__cargo">Músico, compositor, productor y profesor RSM</p>
-        <div class="profe-p__clases"><span>Da clase de</span><ul><li><a href="instrumento-y-canto.html#bateria">Batería</a></li></ul></div>
-        <div class="profe-p__bio">
-          <p>Ha desempeñado su labor como músico, desde el año 2000, como cantante, guitarrista, batería y percusionista en proyectos como Blueskank, The Rootskank (Nytto Dread, Al Campbell, Hermano L, Michael Prophet, Downtown Beat…), RioMente, En LaCasa, Un Cuento Propio, etc. Actualmente desempeña las labores de dirección y producción musical en Kovan Music Studio.</p>
+      <div class="profe-p profe-p--texto profe-p--gal" id="miguel-valenciano" role="tabpanel" aria-labelledby="tab-miguel-valenciano" tabindex="0">
+        <div class="gal gal--profe" data-gal>
+          <div class="gal__escena">
+            <span class="gal__marco" aria-hidden="true"></span>
+            <div class="gal__set" data-gal-set="0">
+            <div class="gal__pista" data-gal-pista tabindex="0" role="region" aria-label="Fotos y vídeo de Miguel Valenciano">
+              <div class="gal__diapo" data-gal-diapo><div class="video gal__video"><button class="video__btn" type="button" data-video="vflbxEXnPBs" aria-label="Reproducir el vídeo de Miguel Valenciano, profesor de batería"><img src="assets/img/video-bateria-2-960.webp" srcset="assets/img/video-bateria-2-480.webp 480w, assets/img/video-bateria-2-960.webp 960w" sizes="(min-width: 1100px) 46vw, 92vw" width="960" height="540" alt="" loading="lazy" decoding="async"><span class="video__play" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span></button></div></div>
+              <div class="gal__diapo" data-gal-diapo><figure class="gal__foto"><img src="assets/img/hero-bateria-h2400.webp" srcset="assets/img/hero-bateria-h1600.webp 1600w, assets/img/hero-bateria-h2400.webp 2400w" sizes="(min-width: 1100px) 46vw, 92vw" width="2400" height="1350" alt="Batería en el estudio, con cascos" loading="lazy" decoding="async" style="object-position: 50% 40%"><figcaption class="gal__quien">Miguel Valenciano</figcaption></figure></div>
+              <div class="gal__diapo" data-gal-diapo><figure class="gal__foto"><img src="assets/img/prof4-miguelv-640.webp" srcset="assets/img/prof4-miguelv-480.webp 480w, assets/img/prof4-miguelv-640.webp 640w" sizes="(min-width: 1100px) 46vw, 92vw" width="640" height="800" alt="Miguel Valenciano en directo" loading="lazy" decoding="async" style="object-position: 50% 25%"><figcaption class="gal__quien">Miguel Valenciano</figcaption></figure></div>
+            </div>
+            </div>
+            <button class="voces__flecha gal__flecha gal__flecha--ant" type="button" data-gal-paso="-1" aria-label="Anterior"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M14.5 5.5L8 12l6.5 6.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+            <button class="voces__flecha gal__flecha gal__flecha--sig" type="button" data-gal-paso="1" aria-label="Siguiente"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M9.5 5.5L16 12l-6.5 6.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+            <p class="gal__puntos" aria-hidden="true" data-gal-puntos></p>
+          </div>
         </div>
-        <a class="boton boton--oro" href="index.html?instrumento=Batería#reserva">Prueba una clase con Miguel</a>
+        <div class="profe-p__info">
+          <h3 class="profe-p__nombre">Miguel Valenciano</h3>
+          <p class="profe-p__cargo">Músico, compositor, productor y profesor RSM</p>
+          <div class="profe-p__clases"><span>Da clase de</span><ul><li><a href="instrumento-y-canto.html#bateria">Batería</a></li></ul></div>
+          <div class="profe-p__bio">
+            <p>Ha desempeñado su labor como músico, desde el año 2000, como cantante, guitarrista, batería y percusionista en proyectos como Blueskank, The Rootskank (Nytto Dread, Al Campbell, Hermano L, Michael Prophet, Downtown Beat…), RioMente, En LaCasa, Un Cuento Propio, etc. Actualmente desempeña las labores de dirección y producción musical en Kovan Music Studio.</p>
+          </div>
+          <a class="boton boton--oro" href="index.html?instrumento=Batería#reserva">Prueba una clase con Miguel</a>
+        </div>
       </div>
-      <div class="profe-p profe-p--texto" id="miguel-moreno" role="tabpanel" aria-labelledby="tab-miguel-moreno" tabindex="0">
-        <h3 class="profe-p__nombre">Miguel Moreno</h3>
-        <p class="profe-p__cargo">Músico, compositor, educador y profesor RSM</p>
-        <div class="profe-p__clases"><span>Da clase de</span><ul><li><a href="instrumento-y-canto.html#bateria">Batería</a></li></ul></div>
-        <div class="profe-p__bio">
-          <p>Desde bien pequeño dando palos en bandas relacionadas con la música jamaicana, habiendo tocado con bandas madrileñas del género como Blueskank, Los Ministers del Ronsteady, Begoña Bangmatu y Hammond York.</p>
-          <p>Su formación musical basada fundamentalmente en el jazz y en músicas modernas aunque siempre con una tendencia hacia el ska, reggae y rocksteady.</p>
-          <p>Además de la batería, tiene conocimientos de piano, percusión latina, armonía, composición e improvisación.</p>
-          <p>Con más de 10 años de experiencia impartiendo clases del instrumento en diferentes escuelas se ha forjado un método pedagógico pensado para todos los niveles.</p>
+      <div class="profe-p profe-p--texto profe-p--gal" id="miguel-moreno" role="tabpanel" aria-labelledby="tab-miguel-moreno" tabindex="0">
+        <div class="gal gal--profe" data-gal>
+          <div class="gal__escena">
+            <span class="gal__marco" aria-hidden="true"></span>
+            <div class="gal__set" data-gal-set="0">
+            <div class="gal__pista" data-gal-pista tabindex="0" role="region" aria-label="Fotos y vídeo de Miguel Moreno">
+              <div class="gal__diapo" data-gal-diapo><div class="video gal__video"><button class="video__btn" type="button" data-video="fZ8ueYWAlkU" aria-label="Reproducir el vídeo del curso de batería con Miguel Moreno"><img src="assets/img/video-bateria-1-960.webp" srcset="assets/img/video-bateria-1-480.webp 480w, assets/img/video-bateria-1-960.webp 960w" sizes="(min-width: 1100px) 46vw, 92vw" width="960" height="540" alt="" loading="lazy" decoding="async"><span class="video__play" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span></button></div></div>
+              <div class="gal__diapo" data-gal-diapo><figure class="gal__foto"><img src="assets/img/prof4-miguelm-720.webp" srcset="assets/img/prof4-miguelm-480.webp 480w, assets/img/prof4-miguelm-720.webp 720w" sizes="(min-width: 1100px) 46vw, 92vw" width="720" height="900" alt="Miguel Moreno tocando la batería al aire libre" loading="lazy" decoding="async" style="object-position: 50% 25%"><figcaption class="gal__quien">Miguel Moreno</figcaption></figure></div>
+              <div class="gal__diapo" data-gal-diapo><figure class="gal__foto"><img src="assets/img/est-bateria-1200.webp" srcset="assets/img/est-bateria-720.webp 720w, assets/img/est-bateria-1200.webp 1200w" sizes="(min-width: 1100px) 46vw, 92vw" width="1200" height="800" alt="Batería y baquetas en el estudio" loading="lazy" decoding="async" style="object-position: 50% 50%"><figcaption class="gal__quien">Miguel Moreno</figcaption></figure></div>
+            </div>
+            </div>
+            <button class="voces__flecha gal__flecha gal__flecha--ant" type="button" data-gal-paso="-1" aria-label="Anterior"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M14.5 5.5L8 12l6.5 6.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+            <button class="voces__flecha gal__flecha gal__flecha--sig" type="button" data-gal-paso="1" aria-label="Siguiente"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M9.5 5.5L16 12l-6.5 6.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+            <p class="gal__puntos" aria-hidden="true" data-gal-puntos></p>
+          </div>
         </div>
-        <a class="boton boton--oro" href="index.html?instrumento=Batería#reserva">Prueba una clase con Miguel</a>
+        <div class="profe-p__info">
+          <h3 class="profe-p__nombre">Miguel Moreno</h3>
+          <p class="profe-p__cargo">Músico, compositor, educador y profesor RSM</p>
+          <div class="profe-p__clases"><span>Da clase de</span><ul><li><a href="instrumento-y-canto.html#bateria">Batería</a></li></ul></div>
+          <div class="profe-p__bio">
+            <p>Desde bien pequeño dando palos en bandas relacionadas con la música jamaicana, habiendo tocado con bandas madrileñas del género como Blueskank, Los Ministers del Ronsteady, Begoña Bangmatu y Hammond York.</p>
+            <p>Su formación musical basada fundamentalmente en el jazz y en músicas modernas aunque siempre con una tendencia hacia el ska, reggae y rocksteady.</p>
+            <p>Además de la batería, tiene conocimientos de piano, percusión latina, armonía, composición e improvisación.</p>
+            <p>Con más de 10 años de experiencia impartiendo clases del instrumento en diferentes escuelas se ha forjado un método pedagógico pensado para todos los niveles.</p>
+          </div>
+          <a class="boton boton--oro" href="index.html?instrumento=Batería#reserva">Prueba una clase con Miguel</a>
+        </div>
       </div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ============================ INSTALACIONES Y ESTUDIOS: VISOR ============================ -->
-<!-- Como las salas de Abbey Road o RAK: la foto en grande, con el título encima; debajo, las miniaturas que eligen y
-     las flechas centradas (como en las opiniones). Pasa sola cada 6,4 s mientras se ve y nadie la toca. -->
+<!-- ============================ INSTALACIONES Y ESTUDIOS: MOSAICO ============================ -->
+<!-- v10.9 (4-12-2026), Pablo: el visor a pantalla completa era «demasiado grande y no mola nada»; «mil ejemplos de galerías
+     de fotos chulas». Ahora, un mosaico simétrico con las ocho fotos a la vista (las altas a los lados, la ancha en el
+     centro); al pasar, la foto se acerca y aparece su pie; al pulsar, se abre en grande con flechas, el dedo o el teclado. -->
 <section class="estudio seccion" id="instalaciones-y-estudios" aria-labelledby="inst-t">
   <div class="envoltura">
-    <div class="visor" data-visor>
-      <div class="visor__escena" data-revela>
-        <figure class="visor__foto activa" data-visor-foto><img src="assets/img/est-mesa-1600.webp" srcset="assets/img/est-mesa-900.webp 900w, assets/img/est-mesa-1600.webp 1600w" sizes="(min-width: 1360px) 1320px, 94vw" width="1600" height="1067" alt="Mesa de mezclas grande en penumbra cálida" loading="lazy" decoding="async"></figure>
-        <figure class="visor__foto" data-visor-foto aria-hidden="true"><img src="assets/img/est-vumetros-1200.webp" srcset="assets/img/est-vumetros-720.webp 720w, assets/img/est-vumetros-1200.webp 1200w" sizes="(min-width: 1360px) 1320px, 94vw" width="1200" height="800" alt="Vúmetros iluminados en naranja" loading="lazy" decoding="async"></figure>
-        <figure class="visor__foto" data-visor-foto aria-hidden="true"><img src="assets/img/est-hammond-1200.webp" srcset="assets/img/est-hammond-720.webp 720w, assets/img/est-hammond-1200.webp 1200w" sizes="(min-width: 1360px) 1320px, 94vw" width="1200" height="800" alt="Órgano Hammond con luz cálida" loading="lazy" decoding="async"></figure>
-        <figure class="visor__foto" data-visor-foto aria-hidden="true"><img src="assets/img/est-guitarras-1200.webp" srcset="assets/img/est-guitarras-720.webp 720w, assets/img/est-guitarras-1200.webp 1200w" sizes="(min-width: 1360px) 1320px, 94vw" width="1200" height="800" alt="Guitarras colgadas en la pared" loading="lazy" decoding="async"></figure>
-        <figure class="visor__foto" data-visor-foto aria-hidden="true"><img src="assets/img/est-bateria-1200.webp" srcset="assets/img/est-bateria-720.webp 720w, assets/img/est-bateria-1200.webp 1200w" sizes="(min-width: 1360px) 1320px, 94vw" width="1200" height="800" alt="Batería en el estudio" loading="lazy" decoding="async"></figure>
-        <figure class="visor__foto" data-visor-foto aria-hidden="true"><img src="assets/img/est-tocadiscos-1200.webp" srcset="assets/img/est-tocadiscos-720.webp 720w, assets/img/est-tocadiscos-1200.webp 1200w" sizes="(min-width: 1360px) 1320px, 94vw" width="1200" height="800" alt="Tocadiscos con un vinilo verde" loading="lazy" decoding="async"></figure>
-        <figure class="visor__foto" data-visor-foto aria-hidden="true"><img src="assets/img/est-bajo-1200.webp" srcset="assets/img/est-bajo-720.webp 720w, assets/img/est-bajo-1200.webp 1200w" sizes="(min-width: 1360px) 1320px, 94vw" width="1200" height="800" alt="Bajo Fender junto a una estantería con libros" loading="lazy" decoding="async"></figure>
-        <figure class="visor__foto" data-visor-foto aria-hidden="true"><img src="assets/img/est-vinilos-1200.webp" srcset="assets/img/est-vinilos-720.webp 720w, assets/img/est-vinilos-1200.webp 1200w" sizes="(min-width: 1360px) 1320px, 94vw" width="1200" height="800" alt="Discos de vinilo en una estantería" loading="lazy" decoding="async"></figure>
-        <div class="visor__texto">
-          <h2 class="t-seccion visor__t" id="inst-t">Instalaciones <em>y estudios</em></h2>
-          <p class="visor__p">Las clases presenciales se dan en el estudio de cada profesor, en Madrid. <span class="pendiente">Fotos de cada estudio por llegar</span></p>
-        </div>
-        <p class="visor__cuenta" aria-hidden="true"><span data-visor-n>1</span> / 8</p>
-      </div>
-      <div class="visor__mando">
-        <button class="voces__flecha" type="button" data-visor-paso="-1" aria-label="Foto anterior"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M14.5 5.5L8 12l6.5 6.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-        <ol class="visor__minis">
-        <li><button class="visor__mini" type="button" data-visor-ir="0" aria-label="Foto 1: Mesa de mezclas grande en penumbra cálida" aria-current="true"><img src="assets/img/est-mesa-900.webp" width="120" height="80" alt="" loading="lazy" decoding="async"></button></li>
-        <li><button class="visor__mini" type="button" data-visor-ir="1" aria-label="Foto 2: Vúmetros iluminados en naranja"><img src="assets/img/est-vumetros-720.webp" width="120" height="80" alt="" loading="lazy" decoding="async"></button></li>
-        <li><button class="visor__mini" type="button" data-visor-ir="2" aria-label="Foto 3: Órgano Hammond con luz cálida"><img src="assets/img/est-hammond-720.webp" width="120" height="80" alt="" loading="lazy" decoding="async"></button></li>
-        <li><button class="visor__mini" type="button" data-visor-ir="3" aria-label="Foto 4: Guitarras colgadas en la pared"><img src="assets/img/est-guitarras-720.webp" width="120" height="80" alt="" loading="lazy" decoding="async"></button></li>
-        <li><button class="visor__mini" type="button" data-visor-ir="4" aria-label="Foto 5: Batería en el estudio"><img src="assets/img/est-bateria-720.webp" width="120" height="80" alt="" loading="lazy" decoding="async"></button></li>
-        <li><button class="visor__mini" type="button" data-visor-ir="5" aria-label="Foto 6: Tocadiscos con un vinilo verde"><img src="assets/img/est-tocadiscos-720.webp" width="120" height="80" alt="" loading="lazy" decoding="async"></button></li>
-        <li><button class="visor__mini" type="button" data-visor-ir="6" aria-label="Foto 7: Bajo Fender junto a una estantería con libros"><img src="assets/img/est-bajo-720.webp" width="120" height="80" alt="" loading="lazy" decoding="async"></button></li>
-        <li><button class="visor__mini" type="button" data-visor-ir="7" aria-label="Foto 8: Discos de vinilo en una estantería"><img src="assets/img/est-vinilos-720.webp" width="120" height="80" alt="" loading="lazy" decoding="async"></button></li>
-        </ol>
-        <button class="voces__flecha" type="button" data-visor-paso="1" aria-label="Foto siguiente"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M9.5 5.5L16 12l-6.5 6.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-      </div>
-    </div>
+    <header class="cabeza-c">
+      <h2 class="t-seccion" id="inst-t" data-revela>Instalaciones <em>y estudios</em></h2>
+      <p class="cabeza-c__guia" data-revela style="--i:1">Las clases presenciales se dan en el estudio de cada profesor, en Madrid. <span class="pendiente">Fotos de cada estudio por llegar</span></p>
+    </header>
+    <ul class="mosaico-e" data-luces aria-label="Fotos del estudio">
+      <li class="mosaico-e__c mosaico-e__c--a" data-revela style="--i:0">
+        <a class="mosaico-e__foto" href="assets/img/est-guitarras-1200.webp" data-luz="0" aria-label="Ampliar: Guitarras colgadas en la pared"><img src="assets/img/est-guitarras-720.webp" srcset="assets/img/est-guitarras-720.webp 720w, assets/img/est-guitarras-1200.webp 1200w" sizes="(min-width: 1000px) 50vw, 100vw" width="1200" height="800" alt="Guitarras colgadas en la pared" loading="lazy" decoding="async" style="object-position: 62% 50%"><span class="mosaico-e__pie">Guitarras colgadas en la pared</span><span class="mosaico-e__amplia" aria-hidden="true"><svg viewBox="0 0 20 20" width="16" height="16"><path d="M12 3.5h4.5V8M8 16.5H3.5V12M16.2 3.8l-5 5M3.8 16.2l5-5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+      </li>
+      <li class="mosaico-e__c mosaico-e__c--b" data-revela style="--i:1">
+        <a class="mosaico-e__foto" href="assets/img/est-mesa-1600.webp" data-luz="1" aria-label="Ampliar: Mesa de mezclas grande en penumbra cálida"><img src="assets/img/est-mesa-900.webp" srcset="assets/img/est-mesa-900.webp 900w, assets/img/est-mesa-1600.webp 1600w" sizes="(min-width: 1000px) 50vw, 100vw" width="1600" height="1067" alt="Mesa de mezclas grande en penumbra cálida" loading="lazy" decoding="async" style="object-position: 50% 50%"><span class="mosaico-e__pie">Mesa de mezclas grande en penumbra cálida</span><span class="mosaico-e__amplia" aria-hidden="true"><svg viewBox="0 0 20 20" width="16" height="16"><path d="M12 3.5h4.5V8M8 16.5H3.5V12M16.2 3.8l-5 5M3.8 16.2l5-5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+      </li>
+      <li class="mosaico-e__c mosaico-e__c--c" data-revela style="--i:2">
+        <a class="mosaico-e__foto" href="assets/img/est-bajo-1200.webp" data-luz="2" aria-label="Ampliar: Bajo Fender junto a una estantería con libros"><img src="assets/img/est-bajo-720.webp" srcset="assets/img/est-bajo-720.webp 720w, assets/img/est-bajo-1200.webp 1200w" sizes="(min-width: 1000px) 50vw, 100vw" width="1200" height="800" alt="Bajo Fender junto a una estantería con libros" loading="lazy" decoding="async" style="object-position: 82% 50%"><span class="mosaico-e__pie">Bajo Fender junto a una estantería con libros</span><span class="mosaico-e__amplia" aria-hidden="true"><svg viewBox="0 0 20 20" width="16" height="16"><path d="M12 3.5h4.5V8M8 16.5H3.5V12M16.2 3.8l-5 5M3.8 16.2l5-5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+      </li>
+      <li class="mosaico-e__c mosaico-e__c--d" data-revela style="--i:3">
+        <a class="mosaico-e__foto" href="assets/img/est-vumetros-1200.webp" data-luz="3" aria-label="Ampliar: Vúmetros iluminados en naranja"><img src="assets/img/est-vumetros-720.webp" srcset="assets/img/est-vumetros-720.webp 720w, assets/img/est-vumetros-1200.webp 1200w" sizes="(min-width: 1000px) 50vw, 100vw" width="1200" height="800" alt="Vúmetros iluminados en naranja" loading="lazy" decoding="async" style="object-position: 50% 28%"><span class="mosaico-e__pie">Vúmetros iluminados en naranja</span><span class="mosaico-e__amplia" aria-hidden="true"><svg viewBox="0 0 20 20" width="16" height="16"><path d="M12 3.5h4.5V8M8 16.5H3.5V12M16.2 3.8l-5 5M3.8 16.2l5-5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+      </li>
+      <li class="mosaico-e__c mosaico-e__c--e" data-revela style="--i:0">
+        <a class="mosaico-e__foto" href="assets/img/est-hammond-1200.webp" data-luz="4" aria-label="Ampliar: Órgano Hammond con luz cálida"><img src="assets/img/est-hammond-720.webp" srcset="assets/img/est-hammond-720.webp 720w, assets/img/est-hammond-1200.webp 1200w" sizes="(min-width: 1000px) 50vw, 100vw" width="1200" height="800" alt="Órgano Hammond con luz cálida" loading="lazy" decoding="async" style="object-position: 40% 50%"><span class="mosaico-e__pie">Órgano Hammond con luz cálida</span><span class="mosaico-e__amplia" aria-hidden="true"><svg viewBox="0 0 20 20" width="16" height="16"><path d="M12 3.5h4.5V8M8 16.5H3.5V12M16.2 3.8l-5 5M3.8 16.2l5-5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+      </li>
+      <li class="mosaico-e__c mosaico-e__c--f" data-revela style="--i:1">
+        <a class="mosaico-e__foto" href="assets/img/est-bateria-1200.webp" data-luz="5" aria-label="Ampliar: Batería en el estudio"><img src="assets/img/est-bateria-720.webp" srcset="assets/img/est-bateria-720.webp 720w, assets/img/est-bateria-1200.webp 1200w" sizes="(min-width: 1000px) 50vw, 100vw" width="1200" height="800" alt="Batería en el estudio" loading="lazy" decoding="async" style="object-position: 50% 50%"><span class="mosaico-e__pie">Batería en el estudio</span><span class="mosaico-e__amplia" aria-hidden="true"><svg viewBox="0 0 20 20" width="16" height="16"><path d="M12 3.5h4.5V8M8 16.5H3.5V12M16.2 3.8l-5 5M3.8 16.2l5-5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+      </li>
+      <li class="mosaico-e__c mosaico-e__c--g" data-revela style="--i:2">
+        <a class="mosaico-e__foto" href="assets/img/est-tocadiscos-1200.webp" data-luz="6" aria-label="Ampliar: Tocadiscos con un vinilo verde"><img src="assets/img/est-tocadiscos-720.webp" srcset="assets/img/est-tocadiscos-720.webp 720w, assets/img/est-tocadiscos-1200.webp 1200w" sizes="(min-width: 1000px) 50vw, 100vw" width="1200" height="800" alt="Tocadiscos con un vinilo verde" loading="lazy" decoding="async" style="object-position: 40% 60%"><span class="mosaico-e__pie">Tocadiscos con un vinilo verde</span><span class="mosaico-e__amplia" aria-hidden="true"><svg viewBox="0 0 20 20" width="16" height="16"><path d="M12 3.5h4.5V8M8 16.5H3.5V12M16.2 3.8l-5 5M3.8 16.2l5-5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+      </li>
+      <li class="mosaico-e__c mosaico-e__c--h" data-revela style="--i:3">
+        <a class="mosaico-e__foto" href="assets/img/est-vinilos-1200.webp" data-luz="7" aria-label="Ampliar: Discos de vinilo en una estantería"><img src="assets/img/est-vinilos-720.webp" srcset="assets/img/est-vinilos-720.webp 720w, assets/img/est-vinilos-1200.webp 1200w" sizes="(min-width: 1000px) 50vw, 100vw" width="1200" height="800" alt="Discos de vinilo en una estantería" loading="lazy" decoding="async" style="object-position: 50% 50%"><span class="mosaico-e__pie">Discos de vinilo en una estantería</span><span class="mosaico-e__amplia" aria-hidden="true"><svg viewBox="0 0 20 20" width="16" height="16"><path d="M12 3.5h4.5V8M8 16.5H3.5V12M16.2 3.8l-5 5M3.8 16.2l5-5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+      </li>
+    </ul>
   </div>
+  <dialog class="luz" data-luz-caja aria-label="Foto del estudio en grande">
+    <figure class="luz__marco"><img class="luz__img" src="" alt="" data-luz-img><figcaption class="luz__pie"><span data-luz-pie></span> <span class="luz__n" data-luz-n></span></figcaption></figure>
+    <button class="voces__flecha luz__flecha luz__flecha--ant" type="button" data-luz-paso="-1" aria-label="Foto anterior"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M14.5 5.5L8 12l6.5 6.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <button class="voces__flecha luz__flecha luz__flecha--sig" type="button" data-luz-paso="1" aria-label="Foto siguiente"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M9.5 5.5L16 12l-6.5 6.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <button class="luz__cerrar" type="button" data-luz-cerrar aria-label="Cerrar"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+  </dialog>
 </section>
 
 <!-- ============================ TARIFAS Y MATRÍCULA ============================ -->
@@ -490,19 +633,23 @@
   </div>
 </section>
 
-<!-- ============================ CIERRE ============================ -->
-<section class="cierre cierre--centro" aria-labelledby="cierre-t">
-  <div class="envoltura cierre__int">
-    <h2 class="t-seccion" id="cierre-t" data-revela>Empieza <em>por una clase</em></h2>
-    <p class="cierre__ctas" data-revela style="--i:1"><a class="boton boton--tinta boton--grande" href="index.html#reserva">Reservar la sesión de prueba</a></p>
-    <nav class="otros" aria-label="Los cursos" data-revela style="--i:2">
-      <ul>
-        <li class="otros__lead">Los cursos:</li>
-        <li><a href="instrumento-y-canto.html">Instrumento y canto</a></li>
-        <li><a href="produccion-y-mezcla.html">Producción y Mezcla</a></li>
-        <li><a href="grupal.html">Grupal</a></li>
-      </ul>
-    </nav>
+<!-- ============================ CONOCE NUESTROS CURSOS ============================ -->
+<!-- v10.9 (4-12-2026), Pablo: fuera «Empieza por una clase»; «un bloque de conoce nuestros cursos y que salgan todos, que sea
+     sutil, no quiero un tocho, y que no esté en verde». Los ocho, con el icono de su página, en una fila. -->
+<section class="cursos-m seccion" aria-labelledby="cursos-m-t">
+  <div class="envoltura">
+    <h2 class="t-seccion cursos-m__t" id="cursos-m-t" data-revela>Conoce nuestros <em>cursos</em></h2>
+    <ul class="cursos-m__lista">
+      <li data-revela style="--i:0"><a class="curso-m" href="instrumento-y-canto.html#guitarra"><svg class="ico ico--guitarra" viewBox="0 0 64 64" width="64" height="64" aria-hidden="true" focusable="false"><g transform="rotate(-32 32 34)"><g class="ico__mece"><path d="M32 30C37.6 30 40.2 33.4 39.4 37.4C39 39.2 38 40.2 40 42.2C44.6 45.4 44.8 54.4 39.4 57.4C36.8 58.8 27.2 58.8 24.6 57.4C19.2 54.4 19.4 45.4 24 42.2C26 40.2 25 39.2 24.6 37.4C23.8 33.4 26.4 30 32 30Z"/><circle cx="32" cy="43" r="3.1"/><circle class="ico__fina" cx="32" cy="43" r="4.6"/><path d="M27.6 52.4h8.8"/><path d="M30.2 30.4V10.6h3.6v19.8"/><path class="ico__fina" d="M30.2 14.2h3.6M30.2 17.8h3.6M30.2 21.4h3.6M30.2 25h3.6"/><path d="M29.7 10.6L28.9 3.6h6.2l-.8 7"/><circle class="ico__lleno" cx="27.3" cy="5.4" r="1.15"/><circle class="ico__lleno" cx="27.6" cy="8.6" r="1.15"/><circle class="ico__lleno" cx="36.7" cy="5.4" r="1.15"/><circle class="ico__lleno" cx="36.4" cy="8.6" r="1.15"/><path class="ico__fina" d="M31.3 10.6v41.8M32.7 10.6v41.8"/></g></g><g class="ico__ondas"><path class="ico__onda" d="M49 15c2.4 2.4 2.4 6.8 0 9.2"/><path class="ico__onda ico__onda--2" d="M53.4 11.2c4.4 4.4 4.4 12.4 0 16.8"/></g></svg><span class="curso-m__n">Guitarra</span></a></li>
+      <li data-revela style="--i:1"><a class="curso-m" href="instrumento-y-canto.html#bajo"><svg class="ico ico--bajo" viewBox="0 0 64 64" width="64" height="64" aria-hidden="true" focusable="false"><g transform="rotate(28 32 34)"><g class="ico__mece"><path d="M29.8 36.4C27.6 32.6 23.4 31.8 22.2 34.2C21 36.6 23.6 38.8 23.6 41.6C23.2 45 19.6 48 20.4 52.6C21.2 57.2 26 60 32 60C38 60 42.8 57.8 43.6 53.4C44.4 48.8 40.8 45.8 40.4 42.4C40 39.6 42.6 37.4 41.8 33.4C41 30 36.6 31.2 34.2 36.4"/><path d="M30.2 36.6V7.4h3.6v29.2"/><path class="ico__fina" d="M30.2 11.4h3.6M30.2 15h3.6M30.2 18.6h3.6M30.2 22.2h3.6M30.2 25.8h3.6"/><path d="M29.5 7.4V2.6c0-.9.6-1.5 1.5-1.5h2c.9 0 1.5.6 1.5 1.5v4.8"/><circle class="ico__lleno" cx="27.4" cy="2.8" r="1.1"/><circle class="ico__lleno" cx="27.4" cy="5.8" r="1.1"/><circle class="ico__lleno" cx="36.6" cy="2.8" r="1.1"/><circle class="ico__lleno" cx="36.6" cy="5.8" r="1.1"/><rect x="27.9" y="42.4" width="8.2" height="3.2" rx="1.2"/><path d="M27.6 52.4h8.8"/><circle class="ico__lleno" cx="39.4" cy="50.2" r="1.35"/><circle class="ico__lleno" cx="40.2" cy="54" r="1.35"/><path class="ico__fina" d="M31 7.4v45M32.4 7.4v45M33.1 7.4v45M31.7 7.4v45"/></g></g><g class="ico__ondas"><path class="ico__onda" d="M15 15c-2.4 2.4-2.4 6.8 0 9.2"/><path class="ico__onda ico__onda--2" d="M10.6 11.2c-4.4 4.4-4.4 12.4 0 16.8"/></g></svg><span class="curso-m__n">Bajo</span></a></li>
+      <li data-revela style="--i:2"><a class="curso-m" href="instrumento-y-canto.html#canto"><svg class="ico ico--canto" viewBox="0 0 64 64" width="64" height="64" aria-hidden="true" focusable="false"><g class="ico__mece"><path d="M22.5 12.5c0-4.4 4.3-7.3 9.5-7.3s9.5 2.9 9.5 7.3v11c0 4.4-4.3 7.3-9.5 7.3s-9.5-2.9-9.5-7.3z"/><path class="ico__fina" d="M23 13.2h18M22.6 17h18.8M22.6 20.8h18.8M23 24.6h18M32 5.4v25.2"/><path d="M17.6 19v3.2c0 7.9 6.4 14.3 14.4 14.3s14.4-6.4 14.4-14.3V19"/><path d="M32 36.6v13"/><path d="M25.4 49.6h13.2c1.2 0 2.2 1 2.2 2.2V54H23.2v-2.2c0-1.2 1-2.2 2.2-2.2z"/></g><g class="ico__ondas"><path class="ico__onda" d="M12.4 13.4c-3 4-3 10.4 0 14.4"/><path class="ico__onda ico__onda--2" d="M7.6 9.4c-5.4 6.2-5.4 16.2 0 22.4"/><path class="ico__onda" d="M51.6 13.4c3 4 3 10.4 0 14.4"/><path class="ico__onda ico__onda--2" d="M56.4 9.4c5.4 6.2 5.4 16.2 0 22.4"/></g></svg><span class="curso-m__n">Canto</span></a></li>
+      <li data-revela style="--i:3"><a class="curso-m" href="instrumento-y-canto.html#saxo"><svg class="ico ico--saxo" viewBox="0 0 64 64" width="64" height="64" aria-hidden="true" focusable="false"><g class="ico__mece"><path d="M12 11.5L15 9h9C29 9 33 12 33 18v26.5c0 4 3 7 7 7s5-2.5 5-6.5v-4.5l-2.2-4.5h12l-3.8 4.5v6.5c0 6-4.4 11-11 11s-12.2-5-12.2-12V17.5c0-2.6-1.4-4.2-3.8-4.2h-9z"/><path d="M12 11.5l-4 1.2"/><path class="ico__fina" d="M15.4 9v4.3"/><ellipse class="ico__fina" cx="48.8" cy="36" rx="6" ry="1.4"/><circle class="ico__lleno" cx="30.4" cy="21.5" r="1.45"/><circle class="ico__lleno" cx="30.4" cy="27" r="1.45"/><circle class="ico__lleno" cx="30.4" cy="32.5" r="1.45"/><circle class="ico__lleno" cx="30.4" cy="38" r="1.45"/><path class="ico__fina" d="M33 24h2.8M33 30h2.8M33 36h2.8M35.8 22.6v14.8"/><path class="ico__fina" d="M34.2 51c2.4 2.4 6.4 2.8 9.4.8"/></g><g class="ico__nota"><ellipse class="ico__lleno" cx="56" cy="26" rx="2.4" ry="1.8" transform="rotate(-22 56 26)"/><path d="M58.2 25.2V16.6l3.2 1.6"/></g><g class="ico__nota ico__nota--2"><ellipse class="ico__lleno" cx="46" cy="23" rx="2.2" ry="1.7" transform="rotate(-22 46 23)"/><path d="M48 22.2V14.8"/></g></svg><span class="curso-m__n">Saxo</span></a></li>
+      <li data-revela style="--i:0"><a class="curso-m" href="instrumento-y-canto.html#teclado"><svg class="ico ico--teclado" viewBox="0 0 64 64" width="64" height="64" aria-hidden="true" focusable="false"><rect x="4" y="20" width="56" height="26" rx="3"/><path class="ico__fina" d="M4 30h56"/><path class="ico__fina" d="M10 22.6v2.6M13.6 22.6v4.6M17.2 22.6v1.8M20.8 22.6v3.8M24.4 22.6v3M28 22.6v1.6"/><circle class="ico__lleno" cx="10" cy="25.6" r="1.1"/><circle class="ico__lleno" cx="13.6" cy="27.6" r="1.1"/><circle class="ico__lleno" cx="17.2" cy="24.8" r="1.1"/><circle class="ico__lleno" cx="20.8" cy="26.8" r="1.1"/><circle class="ico__lleno" cx="24.4" cy="26" r="1.1"/><circle class="ico__lleno" cx="28" cy="24.6" r="1.1"/><circle class="ico__fina" cx="43" cy="25" r="2.2"/><circle class="ico__fina" cx="49.6" cy="25" r="2.2"/><circle class="ico__lleno" cx="55.4" cy="25" r="1"/><rect class="ico__tecla" x="4.9" y="39.8" width="2.9" height="5.4" rx=".6"/><rect class="ico__tecla ico__tecla--2" x="14.2" y="39.8" width="2.9" height="5.4" rx=".6"/><rect class="ico__tecla ico__tecla--3" x="23.5" y="39.8" width="2.9" height="5.4" rx=".6"/><rect class="ico__tecla ico__tecla--4" x="37.5" y="39.8" width="2.9" height="5.4" rx=".6"/><path class="ico__fina" d="M8.67 30v16M13.33 30v16M18 30v16M22.67 30v16M27.33 30v16M32 30v16M36.67 30v16M41.33 30v16M46 30v16M50.67 30v16M55.33 30v16"/><path class="ico__lleno" d="M7.17 30h3v9h-3zM11.83 30h3v9h-3zM21.17 30h3v9h-3zM25.83 30h3v9h-3zM30.5 30h3v9h-3zM39.83 30h3v9h-3zM44.5 30h3v9h-3zM53.83 30h3v9h-3z"/><path class="ico__fina" d="M15 46.4l34 11.6M49 46.4L15 58"/></svg><span class="curso-m__n">Teclado</span></a></li>
+      <li data-revela style="--i:1"><a class="curso-m" href="instrumento-y-canto.html#bateria"><svg class="ico ico--bateria" viewBox="0 0 64 64" width="64" height="64" aria-hidden="true" focusable="false"><circle cx="32" cy="46" r="11"/><circle class="ico__fina" cx="32" cy="46" r="4.2"/><path class="ico__fina" d="M24.6 55.2l-2.6 3.4M39.4 55.2l2.6 3.4"/><g class="ico__parche"><ellipse cx="32" cy="25.6" rx="6.2" ry="1.9"/><path d="M25.8 25.6v5c0 1.5 2.8 2.8 6.2 2.8s6.2-1.3 6.2-2.8v-5"/></g><path class="ico__fina" d="M32 33.6v1.6"/><ellipse cx="13.5" cy="38" rx="7" ry="2"/><path d="M6.5 38v4.4c0 1.3 3.1 2.4 7 2.4s7-1.1 7-2.4V38"/><path class="ico__fina" d="M13.5 45v11.4M9 58.6l4.5-3.4 4.5 3.4"/><ellipse cx="51" cy="41" rx="7" ry="2"/><path d="M44 41v9.6c0 1.3 3.1 2.4 7 2.4s7-1.1 7-2.4V41"/><path class="ico__fina" d="M45.4 52.8l-.9 5.6M56.6 52.8l.9 5.6"/><path d="M5 19.6h15M6.2 22h12.6"/><path class="ico__fina" d="M12.5 22v13.8"/><path d="M44 17.8q7-3.4 14 0"/><path class="ico__fina" d="M51 16.4v22.4"/><g class="ico__baqueta ico__baqueta--i"><path d="M18 4.6l9.4 15"/><circle class="ico__lleno" cx="27.9" cy="20.4" r="1.6"/></g><g class="ico__baqueta ico__baqueta--d"><path d="M46 4.6l-9.4 15"/><circle class="ico__lleno" cx="36.1" cy="20.4" r="1.6"/></g><g class="ico__ondas"><path class="ico__onda" d="M23.4 21.6l-2.2-1.4M32 19.4v-2.4M40.6 21.6l2.2-1.4"/></g></svg><span class="curso-m__n">Batería</span></a></li>
+      <li data-revela style="--i:2"><a class="curso-m" href="produccion-y-mezcla.html"><svg class="ico ico--produccion" viewBox="0 0 64 64" width="64" height="64" aria-hidden="true" focusable="false"><rect x="5" y="14" width="54" height="40" rx="4"/><circle class="ico__fina" cx="15" cy="22" r="2.2"/><circle class="ico__fina" cx="26.3" cy="22" r="2.2"/><circle class="ico__fina" cx="37.7" cy="22" r="2.2"/><circle class="ico__fina" cx="49" cy="22" r="2.2"/><path class="ico__fina" d="M15 29v19M26.3 29v19M37.7 29v19M49 29v19"/><g class="ico__mece"><rect class="ico__lleno" x="11.5" y="40" width="7" height="3.6" rx="1"/><rect class="ico__lleno" x="22.8" y="32" width="7" height="3.6" rx="1"/><rect class="ico__lleno" x="34.2" y="37" width="7" height="3.6" rx="1"/><rect class="ico__lleno" x="45.5" y="31" width="7" height="3.6" rx="1"/></g></svg><span class="curso-m__n">Producción y mezcla</span></a></li>
+      <li data-revela style="--i:3"><a class="curso-m" href="grupal.html#combo-rsm"><svg class="ico ico--combo" viewBox="0 0 64 64" width="64" height="64" aria-hidden="true" focusable="false"><rect x="8" y="11" width="48" height="44" rx="4"/><path d="M24.5 11V8.4c0-1 .8-1.8 1.8-1.8h11.4c1 0 1.8.8 1.8 1.8V11"/><path class="ico__fina" d="M8 21h48"/><circle class="ico__fina" cx="15" cy="16" r="2"/><circle class="ico__fina" cx="21.5" cy="16" r="2"/><circle class="ico__fina" cx="28" cy="16" r="2"/><circle class="ico__fina" cx="34.5" cy="16" r="2"/><circle class="ico__lleno" cx="49" cy="16" r="1.5"/><g class="ico__cono"><circle cx="32" cy="38" r="12.5"/><circle class="ico__fina" cx="32" cy="38" r="8.4"/><circle cx="32" cy="38" r="4"/><circle class="ico__lleno" cx="32" cy="38" r="1.5"/></g><path class="ico__fina" d="M13 55v2.4M51 55v2.4"/><g class="ico__ondas"><circle class="ico__onda" cx="32" cy="38" r="16.5"/></g></svg><span class="curso-m__n">Combo RSM</span></a></li>
+      <li data-revela style="--i:0"><a class="curso-m" href="grupal.html#armonia-online"><svg class="ico ico--armonia" viewBox="0 0 64 64" width="64" height="64" aria-hidden="true" focusable="false"><path class="ico__fina" d="M5 20h54M5 27h54M5 34h54M5 41h54M5 48h54"/><path class="ico__fina" d="M5 20v28M59 20v28M56.6 20v28"/><g class="ico__mece"><ellipse class="ico__nota-c" cx="22" cy="41" rx="3.6" ry="2.7" transform="rotate(-22 22 41)"/><ellipse class="ico__nota-c ico__nota-c--2" cx="22" cy="34" rx="3.6" ry="2.7" transform="rotate(-22 22 34)"/><ellipse class="ico__nota-c ico__nota-c--3" cx="22" cy="27" rx="3.6" ry="2.7" transform="rotate(-22 22 27)"/><path d="M25.4 40V10"/><ellipse class="ico__nota-c ico__nota-c--4" cx="40" cy="44.5" rx="3.6" ry="2.7" transform="rotate(-22 40 44.5)"/><ellipse class="ico__nota-c ico__nota-c--5" cx="40" cy="37.5" rx="3.6" ry="2.7" transform="rotate(-22 40 37.5)"/><ellipse class="ico__nota-c ico__nota-c--6" cx="40" cy="30.5" rx="3.6" ry="2.7" transform="rotate(-22 40 30.5)"/><path d="M43.4 43.5V13.5"/></g></svg><span class="curso-m__n">Armonía Online</span></a></li>
+    </ul>
   </div>
 </section>
 
@@ -562,7 +709,7 @@
 
 <p class="aviso-pronto" role="status" aria-live="polite" data-aviso-pronto></p>
 
-<script src="assets/js/main.js?v=10.8" defer></script>
-<script src="assets/js/paginas.js?v=10.8" defer></script>
+<script src="assets/js/main.js?v=10.9" defer></script>
+<script src="assets/js/paginas.js?v=10.9" defer></script>
 </body>
 </html>

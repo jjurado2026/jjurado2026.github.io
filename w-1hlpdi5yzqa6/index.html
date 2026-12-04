@@ -16,10 +16,10 @@
 <link rel="preload" href="assets/fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/fraunces-italic.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/global.css?v=10.8">
-<link rel="stylesheet" href="assets/css/home.css?v=10.8">
-<link rel="stylesheet" href="assets/css/secciones.css?v=10.8">
-<link rel="stylesheet" href="assets/css/paginas.css?v=10.8">
+<link rel="stylesheet" href="assets/css/global.css?v=10.9">
+<link rel="stylesheet" href="assets/css/home.css?v=10.9">
+<link rel="stylesheet" href="assets/css/secciones.css?v=10.9">
+<link rel="stylesheet" href="assets/css/paginas.css?v=10.9">
 <script>
   document.documentElement.classList.add('js');
   if (/[?&]ss\b/.test(location.search)) document.documentElement.classList.add('ss');
@@ -250,11 +250,18 @@
     </div>
   </div>
 
-  <!-- Banda con los ocho cursos: cierra la primera pantalla. v10.8: en verde y quieta (menos movimiento); cada curso lleva a su página -->
+  <!-- Banda con los ocho cursos: cierra la primera pantalla. v10.9, Pablo: «debe seguir moviéndose, con los tamaños
+       de antes; en el móvil, como antes, en una sola fila». En verde y con cada curso enlazado a su página (se para
+       al pasar el ratón o con el foco). -->
   <nav class="banda banda--verde" aria-label="Los ocho cursos de la escuela">
-    <ul class="banda__lista banda__lista--quieta">
-      <li><a href="instrumento-y-canto.html#guitarra">Guitarra</a></li><li><a href="instrumento-y-canto.html#bajo">Bajo</a></li><li><a href="instrumento-y-canto.html#canto">Canto</a></li><li><a href="instrumento-y-canto.html#saxo">Saxo</a></li><li><a href="instrumento-y-canto.html#teclado">Teclado</a></li><li><a href="instrumento-y-canto.html#bateria">Batería</a></li><li><a href="produccion-y-mezcla.html">Producción y mezcla</a></li><li><a href="grupal.html#combo-rsm">Combo RSM</a></li>
-    </ul>
+    <div class="banda__pista">
+      <ul class="banda__lista">
+        <li><a href="instrumento-y-canto.html#guitarra">Guitarra</a></li><li><a href="instrumento-y-canto.html#bajo">Bajo</a></li><li><a href="instrumento-y-canto.html#canto">Canto</a></li><li><a href="instrumento-y-canto.html#saxo">Saxo</a></li><li><a href="instrumento-y-canto.html#teclado">Teclado</a></li><li><a href="instrumento-y-canto.html#bateria">Batería</a></li><li><a href="produccion-y-mezcla.html">Producción y mezcla</a></li><li><a href="grupal.html#combo-rsm">Combo RSM</a></li>
+      </ul>
+      <ul class="banda__lista" aria-hidden="true">
+        <li><a href="instrumento-y-canto.html#guitarra" tabindex="-1">Guitarra</a></li><li><a href="instrumento-y-canto.html#bajo" tabindex="-1">Bajo</a></li><li><a href="instrumento-y-canto.html#canto" tabindex="-1">Canto</a></li><li><a href="instrumento-y-canto.html#saxo" tabindex="-1">Saxo</a></li><li><a href="instrumento-y-canto.html#teclado" tabindex="-1">Teclado</a></li><li><a href="instrumento-y-canto.html#bateria" tabindex="-1">Batería</a></li><li><a href="produccion-y-mezcla.html" tabindex="-1">Producción y mezcla</a></li><li><a href="grupal.html#combo-rsm" tabindex="-1">Combo RSM</a></li>
+      </ul>
+    </div>
   </nav>
 </section>
 
@@ -298,95 +305,116 @@
         para acompañarte hacia el músico que quieres llegar a ser. <a class="enlace" href="instrumento-y-canto.html">Ver todos los cursos</a>
       </p>
     </header>
+  </div>
 
-    <!-- v10.8 (3-12-2026), la escuela: «no gusta la mesa de mezclas; un bloque con todos los cursos visibles a la vez,
-         parecido al de Quién te da clase», en su orden. Cada curso, su foto vertical que asoma por encima de su marco,
-         con el nombre y los profes encima; abajo, la modalidad y «Ver el curso». Hacen falta fotos verticales suyas de
-         cada curso: mientras, las de su web (Combo, la banda en directo). -->
-    <ul class="cursos-r">
-      <li class="curso-r" data-revela style="--i:0">
-        <a class="curso-r__enlace" href="instrumento-y-canto.html#guitarra">
-          <span class="curso-r__marco" aria-hidden="true"></span>
-          <span class="curso-r__foto"><img src="assets/img/curso-guitarra-600.webp" srcset="assets/img/curso-guitarra-400.webp 400w, assets/img/curso-guitarra-600.webp 600w, assets/img/curso-guitarra-892.webp 892w" sizes="(min-width: 1100px) 22vw, 44vw" width="892" height="1190" alt="Guitarrista tocando una guitarra eléctrica" loading="lazy" decoding="async" style="object-position: 50% 30%"><span class="curso-r__sobre"><span class="curso-r__t">Guitarra</span><span class="curso-r__profes">Javier Ochoa</span></span></span>
-          <span class="curso-r__pie"><span class="curso-r__modo">Online · Presencial en Madrid</span><span class="curso-r__ir">Ver el curso <svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M4 10h11M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span>
-        </a>
+  <!-- v10.9 (4-12-2026), Pablo: «los cursos, del estilo al de profesores, y que al pulsar uno salga toda la info de antes».
+       El mismo carrusel 3D que «Quién te da clase»: cada curso, su foto vertical con el nombre; el del centro enseña
+       debajo su modalidad, sus profes, la descripción de su web, «Prueba una clase» y «Ver el curso» (la información de
+       la mesa de la v10.7). Se pasa pulsando una carta, arrastrando, con las flechas o el teclado; no pasa solo. -->
+  <div class="flow flow--cursos" data-flow>
+    <ul class="flow__pista" aria-label="Cursos">
+      <li class="flow__carta" data-flow-carta id="curso-guitarra">
+        <button class="flow__foto" type="button" aria-label="Ver el curso de Guitarra"><img src="assets/img/curso-guitarra-600.webp" srcset="assets/img/curso-guitarra-400.webp 400w, assets/img/curso-guitarra-600.webp 600w, assets/img/curso-guitarra-892.webp 892w" sizes="(min-width: 1000px) 320px, 62vw" width="892" height="1190" alt="Guitarrista tocando una guitarra eléctrica" loading="lazy" decoding="async" style="object-position: 50% 30%"><span class="flow__rotulo" aria-hidden="true">Guitarra</span></button>
+        <div class="flow__ficha">
+          <h3 class="flow__nombre">Guitarra</h3>
+          <p class="flow__clases">Online · Presencial en Madrid</p>
+          <ul class="flow__profes" aria-label="Profesor"><li><img src="assets/img/cara-javier-120.webp" width="40" height="40" alt="" loading="lazy" decoding="async"><span>Javier Ochoa</span></li></ul>
+          <p class="flow__con flow__d">Con Javier Ochoa podrás aprender o perfeccionar los <strong>tipos de guitarra en reggae</strong>: <em>rítmica, picking, melódica o solista</em>. Saca partido a la <strong>sonoridad</strong> de tu instrumento y conoce <strong>técnicas de expresión</strong>: <em>bend, vibratos, ligados</em>. Descubre los <strong>pedales y efectos</strong> más comunes en reggae: <em>Delay, reverb, phaser, Wah wah</em>.</p>
+          <p class="flow__enlaces"><a class="enlace" href="#reserva" data-reserva data-instrumento="Guitarra">Prueba una clase de guitarra</a><a class="enlace" href="instrumento-y-canto.html#guitarra">Ver el curso</a></p>
+        </div>
       </li>
-      <li class="curso-r" data-revela style="--i:1">
-        <a class="curso-r__enlace" href="instrumento-y-canto.html#bajo">
-          <span class="curso-r__marco" aria-hidden="true"></span>
-          <span class="curso-r__foto"><img src="assets/img/curso-bajo-600.webp" srcset="assets/img/curso-bajo-400.webp 400w, assets/img/curso-bajo-600.webp 600w, assets/img/curso-bajo-900.webp 900w" sizes="(min-width: 1100px) 22vw, 44vw" width="900" height="1200" alt="Bajo eléctrico de cuatro cuerdas" loading="lazy" decoding="async" style="object-position: 50% 40%"><span class="curso-r__sobre"><span class="curso-r__t">Bajo</span><span class="curso-r__profes">Pablo Cano · General Soria</span></span></span>
-          <span class="curso-r__pie"><span class="curso-r__modo">Online · Presencial en Madrid</span><span class="curso-r__ir">Ver el curso <svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M4 10h11M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span>
-        </a>
+      <li class="flow__carta" data-flow-carta id="curso-bajo">
+        <button class="flow__foto" type="button" aria-label="Ver el curso de Bajo"><img src="assets/img/curso-bajo-600.webp" srcset="assets/img/curso-bajo-400.webp 400w, assets/img/curso-bajo-600.webp 600w, assets/img/curso-bajo-900.webp 900w" sizes="(min-width: 1000px) 320px, 62vw" width="900" height="1200" alt="Bajo eléctrico de cuatro cuerdas" loading="lazy" decoding="async" style="object-position: 50% 40%"><span class="flow__rotulo" aria-hidden="true">Bajo</span></button>
+        <div class="flow__ficha">
+          <h3 class="flow__nombre">Bajo</h3>
+          <p class="flow__clases">Online · Presencial en Madrid</p>
+          <ul class="flow__profes" aria-label="Profesores"><li><img src="assets/img/cara-pablo-120.webp" width="40" height="40" alt="" loading="lazy" decoding="async"><span>Pablo Cano</span></li><li><span class="flow__ini" aria-hidden="true">GS</span><span>General Soria</span></li></ul>
+          <p class="flow__con flow__d">Controla el <strong>groove</strong> de las 4 cuerdas con Pablo Cano. Estudia en profundidad los <strong>subgéneros</strong> del reggae y la <strong>técnica</strong> necesaria para dominarlos. Entiende y domina tu <strong>sonido</strong> y sus posibilidades.</p>
+          <p class="flow__enlaces"><a class="enlace" href="#reserva" data-reserva data-instrumento="Bajo">Prueba una clase de bajo</a><a class="enlace" href="instrumento-y-canto.html#bajo">Ver el curso</a></p>
+        </div>
       </li>
-      <li class="curso-r" data-revela style="--i:2">
-        <a class="curso-r__enlace" href="instrumento-y-canto.html#canto">
-          <span class="curso-r__marco" aria-hidden="true"></span>
-          <span class="curso-r__foto"><img src="assets/img/curso-canto-600.webp" srcset="assets/img/curso-canto-400.webp 400w, assets/img/curso-canto-600.webp 600w, assets/img/curso-canto-900.webp 900w" sizes="(min-width: 1100px) 22vw, 44vw" width="900" height="1201" alt="Cantante con micrófono en directo" loading="lazy" decoding="async" style="object-position: 50% 30%"><span class="curso-r__sobre"><span class="curso-r__t">Canto</span><span class="curso-r__profes">Javier Ochoa</span></span></span>
-          <span class="curso-r__pie"><span class="curso-r__modo">Online · Presencial en Madrid</span><span class="curso-r__ir">Ver el curso <svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M4 10h11M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span>
-        </a>
+      <li class="flow__carta" data-flow-carta id="curso-canto">
+        <button class="flow__foto" type="button" aria-label="Ver el curso de Canto"><img src="assets/img/curso-canto-600.webp" srcset="assets/img/curso-canto-400.webp 400w, assets/img/curso-canto-600.webp 600w, assets/img/curso-canto-900.webp 900w" sizes="(min-width: 1000px) 320px, 62vw" width="900" height="1201" alt="Cantante con micrófono en directo" loading="lazy" decoding="async" style="object-position: 50% 30%"><span class="flow__rotulo" aria-hidden="true">Canto</span></button>
+        <div class="flow__ficha">
+          <h3 class="flow__nombre">Canto</h3>
+          <p class="flow__clases">Online · Presencial en Madrid</p>
+          <ul class="flow__profes" aria-label="Profesor"><li><img src="assets/img/cara-javier-120.webp" width="40" height="40" alt="" loading="lazy" decoding="async"><span>Javier Ochoa</span></li></ul>
+          <p class="flow__con flow__d">Descubre con Javier Ochoa las <strong>posibilidades expresivas</strong> de tu voz. Desarrolla de manera divertida el <strong>oído interno</strong> y la <strong>afinación.</strong> Conoce técnicas de <strong>corrección en la emisión</strong>. Explora diversas <strong>herramientas compositivas de letras</strong>. Si eres solista o eres corista, aprende a poder <strong>armonizar voces</strong>. Para voces melódicas o recitadas. Aprende a usar el <strong>micrófono</strong> y <strong>efectos</strong> para voz.</p>
+          <p class="flow__enlaces"><a class="enlace" href="#reserva" data-reserva data-instrumento="Canto">Prueba una clase de canto</a><a class="enlace" href="instrumento-y-canto.html#canto">Ver el curso</a></p>
+        </div>
       </li>
-      <li class="curso-r" data-revela style="--i:3">
-        <a class="curso-r__enlace" href="instrumento-y-canto.html#saxo">
-          <span class="curso-r__marco" aria-hidden="true"></span>
-          <span class="curso-r__foto"><img src="assets/img/curso-saxo-600.webp" srcset="assets/img/curso-saxo-400.webp 400w, assets/img/curso-saxo-600.webp 600w, assets/img/curso-saxo-900.webp 900w" sizes="(min-width: 1100px) 22vw, 44vw" width="900" height="1200" alt="Saxofonista tocando en directo" loading="lazy" decoding="async" style="object-position: 50% 30%"><span class="curso-r__sobre"><span class="curso-r__t">Saxo</span><span class="curso-r__profes">Jorge Rodríguez · Pol Prats</span></span></span>
-          <span class="curso-r__pie"><span class="curso-r__modo">Online · Presencial en Madrid y Barcelona</span><span class="curso-r__ir">Ver el curso <svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M4 10h11M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span>
-        </a>
+      <li class="flow__carta" data-flow-carta id="curso-saxo">
+        <button class="flow__foto" type="button" aria-label="Ver el curso de Saxo"><img src="assets/img/curso-saxo-600.webp" srcset="assets/img/curso-saxo-400.webp 400w, assets/img/curso-saxo-600.webp 600w, assets/img/curso-saxo-900.webp 900w" sizes="(min-width: 1000px) 320px, 62vw" width="900" height="1200" alt="Saxofonista tocando en directo" loading="lazy" decoding="async" style="object-position: 50% 30%"><span class="flow__rotulo" aria-hidden="true">Saxo</span></button>
+        <div class="flow__ficha">
+          <h3 class="flow__nombre">Saxo</h3>
+          <p class="flow__clases">Online · Presencial en Madrid y Barcelona</p>
+          <ul class="flow__profes" aria-label="Profesores"><li><img src="assets/img/cara-jorge-120.webp" width="40" height="40" alt="" loading="lazy" decoding="async"><span>Jorge Rodríguez <small>Madrid</small></span></li><li><span class="flow__ini" aria-hidden="true">PP</span><span>Pol Prats <small>Barcelona</small></span></li></ul>
+          <p class="flow__con flow__d">Aprende con <strong>Jorge Rodríguez</strong> las posibilidades <strong>expresivas del saxofón</strong> y su gran aportación al reggae. Trabaja la <strong>técnica</strong> del instrumento con los <strong>grandes clásicos</strong> del género. Aprende de cero o perfecciona tu nivel con este gran profesor y músico <strong>residente en Madrid</strong>.</p>
+          <p class="flow__enlaces"><a class="enlace" href="#reserva" data-reserva data-instrumento="Saxo">Prueba una clase de saxo</a><a class="enlace" href="instrumento-y-canto.html#saxo">Ver el curso</a></p>
+        </div>
       </li>
-      <li class="curso-r" data-revela style="--i:0">
-        <a class="curso-r__enlace" href="instrumento-y-canto.html#teclado">
-          <span class="curso-r__marco" aria-hidden="true"></span>
-          <span class="curso-r__foto"><img src="assets/img/curso-teclado-600.webp" srcset="assets/img/curso-teclado-400.webp 400w, assets/img/curso-teclado-600.webp 600w, assets/img/curso-teclado-900.webp 900w" sizes="(min-width: 1100px) 22vw, 44vw" width="900" height="1200" alt="Manos tocando un teclado" loading="lazy" decoding="async" style="object-position: 50% 40%"><span class="curso-r__sobre"><span class="curso-r__t">Teclado</span><span class="curso-r__profes">David Arribas</span></span></span>
-          <span class="curso-r__pie"><span class="curso-r__modo">Online · Presencial en Madrid y Barcelona (piano)</span><span class="curso-r__ir">Ver el curso <svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M4 10h11M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span>
-        </a>
+      <li class="flow__carta" data-flow-carta id="curso-teclado">
+        <button class="flow__foto" type="button" aria-label="Ver el curso de Teclado"><img src="assets/img/curso-teclado-600.webp" srcset="assets/img/curso-teclado-400.webp 400w, assets/img/curso-teclado-600.webp 600w, assets/img/curso-teclado-900.webp 900w" sizes="(min-width: 1000px) 320px, 62vw" width="900" height="1200" alt="Manos tocando un teclado" loading="lazy" decoding="async" style="object-position: 50% 40%"><span class="flow__rotulo" aria-hidden="true">Teclado</span></button>
+        <div class="flow__ficha">
+          <h3 class="flow__nombre">Teclado</h3>
+          <p class="flow__clases">Online · Presencial en Madrid y Barcelona (piano)</p>
+          <ul class="flow__profes" aria-label="Profesor"><li><img src="assets/img/cara-david-120.webp" width="40" height="40" alt="" loading="lazy" decoding="async"><span>David Arribas</span></li></ul>
+          <p class="flow__con flow__d">Conoce con David Arribas los <strong>tipos de teclados</strong> característicos en reggae: <em>Piano, Hammond, Clavi, Sinte y Rhodes</em>. Aprende conceptos de <strong>armonía</strong> que podrás aplicar en tus composiciones. Explora la <strong>sonoridad</strong> de cada teclado y sus posibilidades expresivas. Desarrolla distintas técnicas de <strong>independencia de manos</strong> y descubre estrategias de <strong>improvisación</strong>.</p>
+          <p class="flow__enlaces"><a class="enlace" href="#reserva" data-reserva data-instrumento="Teclado">Prueba una clase de teclado</a><a class="enlace" href="instrumento-y-canto.html#teclado">Ver el curso</a></p>
+        </div>
       </li>
-      <li class="curso-r" data-revela style="--i:1">
-        <a class="curso-r__enlace" href="instrumento-y-canto.html#bateria">
-          <span class="curso-r__marco" aria-hidden="true"></span>
-          <span class="curso-r__foto"><img src="assets/img/curso-bateria-600.webp" srcset="assets/img/curso-bateria-400.webp 400w, assets/img/curso-bateria-600.webp 600w" sizes="(min-width: 1100px) 22vw, 44vw" width="600" height="801" alt="Batería en el estudio" loading="lazy" decoding="async" style="object-position: 50% 40%"><span class="curso-r__sobre"><span class="curso-r__t">Batería</span><span class="curso-r__profes">Miguel Valenciano · Miguel Moreno</span></span></span>
-          <span class="curso-r__pie"><span class="curso-r__modo">Online · Presencial en Madrid</span><span class="curso-r__ir">Ver el curso <svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M4 10h11M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span>
-        </a>
+      <li class="flow__carta" data-flow-carta id="curso-bateria">
+        <button class="flow__foto" type="button" aria-label="Ver el curso de Batería"><img src="assets/img/curso-bateria-600.webp" srcset="assets/img/curso-bateria-400.webp 400w, assets/img/curso-bateria-600.webp 600w" sizes="(min-width: 1000px) 320px, 62vw" width="600" height="801" alt="Batería en el estudio" loading="lazy" decoding="async" style="object-position: 50% 40%"><span class="flow__rotulo" aria-hidden="true">Batería</span></button>
+        <div class="flow__ficha">
+          <h3 class="flow__nombre">Batería</h3>
+          <p class="flow__clases">Online · Presencial en Madrid</p>
+          <ul class="flow__profes" aria-label="Profesores"><li><img src="assets/img/cara-miguelv-120.webp" width="40" height="40" alt="" loading="lazy" decoding="async"><span>Miguel Valenciano</span></li><li><img src="assets/img/cara-miguelm-120.webp" width="40" height="40" alt="" loading="lazy" decoding="async"><span>Miguel Moreno</span></li></ul>
+          <p class="flow__con flow__d">Estudia con Miguel Valenciano o Miguel Moreno los <strong>subestilos del Reggae</strong>: <em>one drop, early dancehall, flying cymbal, stepper</em>. Aprende los <strong>fills</strong> más característicos de cada subestilo. Controla la <strong>técnica</strong> del instrumento.</p>
+          <p class="flow__enlaces"><a class="enlace" href="#reserva" data-reserva data-instrumento="Batería">Prueba una clase de batería</a><a class="enlace" href="instrumento-y-canto.html#bateria">Ver el curso</a></p>
+        </div>
       </li>
-      <li class="curso-r" data-revela style="--i:2">
-        <a class="curso-r__enlace" href="produccion-y-mezcla.html">
-          <span class="curso-r__marco" aria-hidden="true"></span>
-          <span class="curso-r__foto"><img src="assets/img/curso-produccion-512.webp" srcset="assets/img/curso-produccion-400.webp 400w, assets/img/curso-produccion-512.webp 512w" sizes="(min-width: 1100px) 22vw, 44vw" width="512" height="683" alt="Mesa de mezclas del estudio" loading="lazy" decoding="async" style="object-position: 50% 40%"><span class="curso-r__sobre"><span class="curso-r__t">Producción y mezcla</span><span class="curso-r__profes">Javier Ochoa · David Arribas</span></span></span>
-          <span class="curso-r__pie"><span class="curso-r__modo">Online · Presencial en Madrid</span><span class="curso-r__ir">Ver el curso <svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M4 10h11M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span>
-        </a>
+      <li class="flow__carta" data-flow-carta id="curso-produccion">
+        <button class="flow__foto" type="button" aria-label="Ver el curso de Producción y mezcla"><img src="assets/img/curso-produccion-512.webp" srcset="assets/img/curso-produccion-400.webp 400w, assets/img/curso-produccion-512.webp 512w" sizes="(min-width: 1000px) 320px, 62vw" width="512" height="683" alt="Mesa de mezclas del estudio" loading="lazy" decoding="async" style="object-position: 50% 40%"><span class="flow__rotulo" aria-hidden="true">Producción y mezcla</span></button>
+        <div class="flow__ficha">
+          <h3 class="flow__nombre">Producción y mezcla</h3>
+          <p class="flow__clases">Online · Presencial en Madrid</p>
+          <ul class="flow__profes" aria-label="Profesores"><li><img src="assets/img/cara-javier-120.webp" width="40" height="40" alt="" loading="lazy" decoding="async"><span>Javier Ochoa</span></li><li><img src="assets/img/cara-david-120.webp" width="40" height="40" alt="" loading="lazy" decoding="async"><span>David Arribas</span></li></ul>
+          <p class="flow__con flow__d">Aprende con Javier Ochoa técnicas de <strong>composición y arreglos musicales</strong> orientado a la producción discográfica. Realizaremos un detallado <strong>estudio de cada instrumento</strong> y su rol en la canción. Aprende <strong>técnicas de grabación</strong> de instrumentos. Técnicas de edición y preparación para la mezcla. <strong>Mezcla analógica / mezcla digital</strong>. Trabajamos con <em>Cubase, Pro Tools, Ableton, Reason, Reaper y Logic pro</em>.</p>
+          <p class="flow__enlaces"><a class="enlace" href="#reserva" data-reserva data-instrumento="Producción y mezcla">Prueba una clase de producción</a><a class="enlace" href="produccion-y-mezcla.html">Ver el curso</a></p>
+        </div>
       </li>
-      <li class="curso-r" data-revela style="--i:3">
-        <a class="curso-r__enlace" href="grupal.html#combo-rsm">
-          <span class="curso-r__marco" aria-hidden="true"></span>
-          <span class="curso-r__foto"><img src="assets/img/agenda-grupales-720.webp" srcset="assets/img/agenda-grupales-480.webp 480w, assets/img/agenda-grupales-720.webp 720w" sizes="(min-width: 1100px) 22vw, 44vw" width="720" height="900" alt="La banda de la escuela en directo" loading="lazy" decoding="async" style="object-position: 50% 30%"><span class="curso-r__sobre"><span class="curso-r__t">Combo RSM</span><span class="curso-r__profes">Maga Lion · David Arribas</span></span></span>
-          <span class="curso-r__pie"><span class="curso-r__modo">Solo presencial · Centro de Madrid</span><span class="curso-r__ir">Ver el curso <svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M4 10h11M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span>
-        </a>
+      <li class="flow__carta" data-flow-carta id="curso-combo">
+        <button class="flow__foto" type="button" aria-label="Ver el curso de Combo RSM"><img src="assets/img/agenda-grupales-720.webp" srcset="assets/img/agenda-grupales-480.webp 480w, assets/img/agenda-grupales-720.webp 720w" sizes="(min-width: 1000px) 320px, 62vw" width="720" height="900" alt="La banda de la escuela en directo" loading="lazy" decoding="async" style="object-position: 50% 30%"><span class="flow__rotulo" aria-hidden="true">Combo RSM</span></button>
+        <div class="flow__ficha">
+          <h3 class="flow__nombre">Combo RSM</h3>
+          <p class="flow__clases">Solo presencial · Centro de Madrid · Semanal, 2 h · Backline incluido</p>
+          <ul class="flow__profes" aria-label="Profesores"><li><img src="assets/img/cara-maga-120.webp" width="40" height="40" alt="" loading="lazy" decoding="async"><span>Maga Lion</span></li><li><img src="assets/img/cara-david-120.webp" width="40" height="40" alt="" loading="lazy" decoding="async"><span>David Arribas</span></li></ul>
+          <p class="flow__con flow__d">El <strong>«Combo RSM»</strong> es un curso de clases presenciales en el que formarás parte de una banda de reggae, acompañado de <strong>dos profesores con una larga trayectoria en el género y en la educación musical:</strong> Maga Lion (Emeterians) y David Arribas (Downtown Beat). Si siempre has tenido <strong>ganas de tener un grupo musical de reggae</strong> y no sabías por dónde empezar, este es tu curso.</p>
+          <p class="flow__con"><strong>Lo que pide el curso:</strong> dos horas libres a la semana, vivir en Madrid, instrumento propio y conocimientos básicos.</p>
+          <p class="flow__enlaces"><a class="enlace" href="#reserva" data-reserva data-instrumento="Combo RSM">Quiero entrar en el Combo</a><a class="enlace" href="grupal.html#combo-rsm">Ver el curso</a></p>
+        </div>
       </li>
     </ul>
+    <button class="flow__flecha flow__flecha--atras" type="button" data-flow-paso="-1" aria-label="Curso anterior"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M14.5 5.5L8 12l6.5 6.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <button class="flow__flecha flow__flecha--adelante" type="button" data-flow-paso="1" aria-label="Curso siguiente"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M9.5 5.5L16 12l-6.5 6.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
   </div>
 </section>
 
 <!-- ============================ ARTISTAS · CON QUIÉN HAN TOCADO ============================ -->
-<!-- v10.8 (3-12-2026), la escuela: «reducir y simplificar; dejar solo los más relevantes, unos 12, de una manera más
-     chula, en 2 columnas y todos visibles siempre». Doce, por orden alfabético (de arriba abajo, primero la columna de la
-     izquierda), cada uno con el profe que tocó con él (del «Ha tocado con» de cada profe). Quietos: solo entran al bajar. -->
+<!-- v10.9 (4-12-2026), Pablo: la lista en dos columnas con rayas era «ultra básica, muy fea». Ahora, un cartel de festival:
+     los doce artistas centrados, por filas y de mayor a menor como en un cartel, cada uno con el profe que tocó con él
+     (del «Ha tocado con» de cada profe). Todos a la vista. -->
 <section class="artistas seccion fondo-verde" id="con-quien" aria-labelledby="artistas-t">
   <div class="envoltura">
-    <header class="cabeza cabeza--doble">
+    <header class="cabeza">
       <h2 class="t-seccion" id="artistas-t" data-revela>Artistas con los que <em>hemos tocado</em></h2>
       <p class="cabeza__guia" data-revela>Discos, giras y escenarios de quienes te dan clase.</p>
     </header>
-    <ol class="creds" aria-label="Artistas con los que han tocado los profesores">
-      <li class="cred" data-revela style="--i:0"><span class="cred__a">Al Campbell</span><span class="cred__con">con Miguel Valenciano</span></li>
-      <li class="cred" data-revela style="--i:1"><span class="cred__a">Brian Travers (UB40)</span><span class="cred__con">con Maga Lion</span></li>
-      <li class="cred" data-revela style="--i:2"><span class="cred__a">Clinton Fearon</span><span class="cred__con">con Maga Lion</span></li>
-      <li class="cred" data-revela style="--i:3"><span class="cred__a">J.P. Bimeni &amp; The Black Belts</span><span class="cred__con">con Pablo Cano</span></li>
-      <li class="cred" data-revela style="--i:4"><span class="cred__a">Ky-Mani Marley</span><span class="cred__con">con Maga Lion</span></li>
-      <li class="cred" data-revela style="--i:5"><span class="cred__a">Luciano</span><span class="cred__con">con Maga Lion</span></li>
-      <li class="cred" data-revela style="--i:0"><span class="cred__a">Macaco</span><span class="cred__con">con Maga Lion</span></li>
-      <li class="cred" data-revela style="--i:1"><span class="cred__a">Michael Prophet</span><span class="cred__con">con Jorge Rodríguez y Miguel Valenciano</span></li>
-      <li class="cred" data-revela style="--i:2"><span class="cred__a">Morodo</span><span class="cred__con">con Maga Lion</span></li>
-      <li class="cred" data-revela style="--i:3"><span class="cred__a">Nytto Dread</span><span class="cred__con">con Javier Ochoa y Miguel Valenciano</span></li>
-      <li class="cred" data-revela style="--i:4"><span class="cred__a">Ska-P</span><span class="cred__con">con Jorge Rodríguez</span></li>
-      <li class="cred" data-revela style="--i:5"><span class="cred__a">Xoel López</span><span class="cred__con">con Jorge Rodríguez</span></li>
+    <ol class="cartel-a" aria-label="Artistas con los que han tocado los profesores">
+      <li class="cartel-a__fila cartel-a__fila--1" data-revela style="--i:0"><ul><li class="cartel-a__n"><span class="cartel-a__a">Ky-Mani Marley</span><span class="cartel-a__con">con Maga Lion</span></li><li class="cartel-a__n"><span class="cartel-a__a">Ska-P</span><span class="cartel-a__con">con Jorge Rodríguez</span></li></ul></li>
+      <li class="cartel-a__fila cartel-a__fila--2" data-revela style="--i:1"><ul><li class="cartel-a__n"><span class="cartel-a__a">Brian Travers (UB40)</span><span class="cartel-a__con">con Maga Lion</span></li><li class="cartel-a__n"><span class="cartel-a__a">Luciano</span><span class="cartel-a__con">con Maga Lion</span></li><li class="cartel-a__n"><span class="cartel-a__a">Clinton Fearon</span><span class="cartel-a__con">con Maga Lion</span></li></ul></li>
+      <li class="cartel-a__fila cartel-a__fila--3" data-revela style="--i:2"><ul><li class="cartel-a__n"><span class="cartel-a__a">Macaco</span><span class="cartel-a__con">con Maga Lion</span></li><li class="cartel-a__n"><span class="cartel-a__a">Morodo</span><span class="cartel-a__con">con Maga Lion</span></li><li class="cartel-a__n"><span class="cartel-a__a">Michael Prophet</span><span class="cartel-a__con">con Jorge Rodríguez y Miguel Valenciano</span></li><li class="cartel-a__n"><span class="cartel-a__a">Al Campbell</span><span class="cartel-a__con">con Miguel Valenciano</span></li></ul></li>
+      <li class="cartel-a__fila cartel-a__fila--4" data-revela style="--i:3"><ul><li class="cartel-a__n"><span class="cartel-a__a">Nytto Dread</span><span class="cartel-a__con">con Javier Ochoa y Miguel Valenciano</span></li><li class="cartel-a__n"><span class="cartel-a__a">J.P. Bimeni &amp; The Black Belts</span><span class="cartel-a__con">con Pablo Cano</span></li><li class="cartel-a__n"><span class="cartel-a__a">Xoel López</span><span class="cartel-a__con">con Jorge Rodríguez</span></li></ul></li>
     </ol>
   </div>
 </section>
@@ -644,7 +672,7 @@
 
 <!-- ============================ ALUMNADO · OPINIONES ============================ -->
 <!-- v10.8 (3-12-2026), la escuela: de 4 a 10 opiniones, sacadas de su ficha de Google (literales), cada una con sus 5
-     estrellas; arriba, la nota real (5,0, 25 reseñas). Iniciales en lugar de caras: las 10 iguales.
+     estrellas; v10.9: sin la nota de Google (Pablo: «25 reseñas son pocas, da mala imagen»). Iniciales en lugar de caras: las 10 iguales.
      v9.1 (24-11-2026): tarjetas oscuras en fila, que se ve que siguen (la siguiente asoma); las opiniones largas
      se recortan a cinco líneas con «Ver más», que las despliega. Se deslizan con el dedo
      o el trackpad, se arrastran con el ratón o se pasan con las flechas; las caras de abajo llevan a cada una. Pasan
@@ -653,7 +681,6 @@
   <div class="envoltura">
     <header class="cabeza">
       <h2 class="t-seccion" id="alumnado-t" data-revela>Lo cuentan <em>quienes ya tocan</em></h2>
-      <p class="cabeza__guia voces__nota" data-revela style="--i:1"><span class="voces__estrellas" aria-hidden="true">★★★★★</span> 5,0 en Google, con 25 reseñas</p>
     </header>
   </div>
   <div class="voces__carril" data-voces-carril data-revela tabindex="0" role="region" aria-label="Opiniones del alumnado: se deslizan de lado">
@@ -863,7 +890,7 @@
         <p class="campo__error" data-error="rgpd" hidden>Necesitamos tu consentimiento para poder responderte.</p>
         <details class="rgpd">
           <summary>Información básica sobre protección de datos</summary>
-          <p><strong>Responsable:</strong> Reggae School Madrid. <strong>Finalidad:</strong> responder a tu
+          <p><strong>Responsable:</strong> Javier Ochoa Fernández (Reggae School Madrid). <strong>Finalidad:</strong> responder a tu
           solicitud de sesión de prueba. <strong>Legitimación:</strong> tu consentimiento.
           <strong>Destinatarios:</strong> no se ceden a terceros. <strong>Derechos:</strong> acceso,
           rectificación, supresión y los demás que recoge la ley, escribiendo a
@@ -1047,9 +1074,9 @@
 
 <p class="aviso-pronto" role="status" aria-live="polite" data-aviso-pronto></p>
 
-<script src="assets/js/riddim.js?v=10.8" defer></script>
-<script src="assets/js/main.js?v=10.8" defer></script>
-<script src="assets/js/secciones.js?v=10.8" defer></script>
-<script src="assets/js/paginas.js?v=10.8" defer></script>
+<script src="assets/js/riddim.js?v=10.9" defer></script>
+<script src="assets/js/main.js?v=10.9" defer></script>
+<script src="assets/js/secciones.js?v=10.9" defer></script>
+<script src="assets/js/paginas.js?v=10.9" defer></script>
 </body>
 </html>
