@@ -1424,8 +1424,9 @@ main > section:not(:first-child), main > article:not(:first-child) {
   color: var(--crudo);
   transition: border-color 300ms var(--salida);
 }
-.cu-etiquetas li::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--oro); transition: transform 400ms var(--rebote); }
-@media (hover: hover) { .cu-etiquetas li:hover { border-color: rgba(242, 181, 49, .55); } .cu-etiquetas li:hover::before { transform: scale(1.8); } }
+/* v10.9 (Pablo): sin los puntos amarillos; el borde, amarillo directamente */
+.cu-etiquetas li { border-color: var(--oro); }
+.cu-etiquetas { grid-auto-rows: 1fr; }
 
 /* Vídeos dentro de la ficha (producciones de la escuela) */
 .cu-videos { display: grid; gap: 14px; }
@@ -2080,12 +2081,12 @@ html:not(.js) .paginas { display: none; }
 @media (max-width: 559px) { .jamf .entrada-j { grid-template-columns: minmax(0, 1fr); } }
 
 /* ---------- La escuela · la banda ---------- */
-.banda { position: relative; isolation: isolate; margin-top: var(--cab-alto); background: var(--negro); }
-.banda__listones { display: flex; gap: 4px; height: clamp(460px, 76svh, 780px); }
+.retratos { position: relative; isolation: isolate; margin-top: var(--cab-alto); background: var(--negro); }
+.retratos__listones { display: flex; gap: 4px; height: clamp(460px, 76svh, 780px); }
 .liston { position: relative; flex: 1 1 0; min-width: 0; overflow: hidden; background: var(--carbon); color: var(--crudo); text-decoration: none; -webkit-tap-highlight-color: transparent; }
 .liston img { width: 100%; height: 100%; object-fit: cover; object-position: var(--pos, 50% 20%); transition: transform 1200ms var(--salida); }
 .liston::after { content: ""; position: absolute; inset: 0; background: var(--negro); opacity: 0; pointer-events: none; transition: opacity 420ms var(--salida); }
-@media (hover: hover) { .banda__listones:hover .liston:not(:hover)::after { opacity: .55; } }
+@media (hover: hover) { .retratos__listones:hover .liston:not(:hover)::after { opacity: .55; } }
 .liston:hover img, .liston:focus-visible img { transform: scale(1.06); }
 .liston:focus-visible { outline: 2px solid var(--oro-texto); outline-offset: -4px; }
 /* Al pasar, el retrato dice quién es (arriba, para no chocar con el título) */
@@ -2095,21 +2096,21 @@ html:not(.js) .paginas { display: none; }
 @media (hover: none), (prefers-reduced-motion: reduce) { .liston__pie { opacity: 1; transform: none; } }
 .liston__nombre { font-family: var(--f-display); font-weight: 800; font-size: clamp(1rem, .9rem + .35vw, 1.2rem); line-height: 1.1; }
 .liston__inst { font-size: .82rem; line-height: 1.3; color: var(--oro-texto); }
-.js:not(.ss) .liston { animation: banda-entra 900ms var(--salida) backwards; animation-delay: calc(120ms + var(--i) * 90ms); }
-.js:not(.ss) .liston img { animation: banda-foto 1800ms var(--salida) backwards; animation-delay: calc(120ms + var(--i) * 90ms); }
-@keyframes banda-entra { from { opacity: 0; } to { opacity: 1; } }
-@keyframes banda-foto { from { transform: scale(1.12); } to { transform: scale(1); } }
+.js:not(.ss) .liston { animation: retratos-entra 900ms var(--salida) backwards; animation-delay: calc(120ms + var(--i) * 90ms); }
+.js:not(.ss) .liston img { animation: retratos-foto 1800ms var(--salida) backwards; animation-delay: calc(120ms + var(--i) * 90ms); }
+@keyframes retratos-entra { from { opacity: 0; } to { opacity: 1; } }
+@keyframes retratos-foto { from { transform: scale(1.12); } to { transform: scale(1); } }
 @media (prefers-reduced-motion: reduce) { .js .liston, .js .liston img { animation: none; } }
-.banda__texto { position: absolute; inset: auto 0 0; z-index: 2; padding: clamp(110px, 14vw, 200px) 0 clamp(28px, 4vw, 56px); background: linear-gradient(180deg, transparent, rgba(19, 19, 19, .72) 42%, var(--negro)); pointer-events: none; }
-.banda__int { display: grid; justify-items: center; gap: clamp(8px, 1.2vw, 14px); text-align: center; }
-.banda__int .ruta { justify-content: center; color: var(--crudo); pointer-events: auto; }
-.banda__int .ruta a { color: rgba(241, 233, 214, .86); }
-.banda__h1 { font-size: clamp(3.1rem, 1.3rem + 6.4vw, 7.4rem); line-height: .94; text-shadow: 0 2px 30px rgba(0, 0, 0, .4); }
-.banda__lema { font-family: var(--f-display); font-style: italic; font-weight: 800; font-size: clamp(1.4rem, 1.1rem + 1.2vw, 2.3rem); line-height: 1; color: var(--oro-texto); }
+.retratos__texto { position: absolute; inset: auto 0 0; z-index: 2; padding: clamp(110px, 14vw, 200px) 0 clamp(28px, 4vw, 56px); background: linear-gradient(180deg, transparent, rgba(19, 19, 19, .72) 42%, var(--negro)); pointer-events: none; }
+.retratos__int { display: grid; justify-items: center; gap: clamp(8px, 1.2vw, 14px); text-align: center; }
+.retratos__int .ruta { justify-content: center; color: var(--crudo); pointer-events: auto; }
+.retratos__int .ruta a { color: rgba(241, 233, 214, .86); }
+.retratos__h1 { font-size: clamp(3.1rem, 1.3rem + 6.4vw, 7.4rem); line-height: .94; text-shadow: 0 2px 30px rgba(0, 0, 0, .4); }
+.retratos__lema { font-family: var(--f-display); font-style: italic; font-weight: 800; font-size: clamp(1.4rem, 1.1rem + 1.2vw, 2.3rem); line-height: 1; color: var(--oro-texto); }
 /* En el móvil, los retratos se deslizan de lado bajo el título */
 @media (max-width: 699px) {
-  .banda__listones { height: min(66svh, 560px); gap: 3px; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scrollbar-width: none; }
-  .banda__listones::-webkit-scrollbar { display: none; }
+  .retratos__listones { height: min(66svh, 560px); gap: 3px; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scrollbar-width: none; }
+  .retratos__listones::-webkit-scrollbar { display: none; }
   .liston { flex: 0 0 42vw; scroll-snap-align: start; }
 }
 
@@ -2191,3 +2192,591 @@ html:not(.js) .visor__mando { display: none; }
   .visor__escena { aspect-ratio: 4 / 5; max-height: none; }
   .visor__texto { right: clamp(20px, 3.4vw, 52px); bottom: 56px; }
 }
+
+/* =====================================================================
+   v10.7 · PROFE SIN FOTO TODAVÍA (1-12-2026) — General Soria, profe nuevo de
+   bajo (presencial en Madrid). Hasta que lleguen su foto y su bio, sus
+   iniciales ocupan el sitio de la foto, en el mismo tamaño, con un filete de oro.
+   ===================================================================== */
+.cu-profe .cu-profe__ini,
+.pistas .pista__cara--ini {
+  display: grid;
+  place-items: center;
+  margin: 0;
+  border-radius: 9px;
+  background: rgba(242, 181, 49, .1);
+  box-shadow: inset 0 0 0 1px rgba(242, 181, 49, .45);
+  font-family: var(--f-display);
+  font-weight: 800;
+  line-height: 1;
+  color: var(--oro-texto);
+}
+.cu-profe .cu-profe__ini { width: 58px; height: 72px; font-size: 1.3rem; transition: transform 700ms var(--muelle); }
+@media (hover: hover) { .cu-profe:hover .cu-profe__ini { transform: scale(1.06) rotate(-2deg); } }
+.cu-profe .pendiente { display: table; margin: 6px 0 0; }
+.pistas .pista__cara--ini { width: 48px; height: 60px; font-size: 1.05rem; }
+@media (max-width: 959px) { .pistas .pista__cara--ini { width: 40px; height: 50px; font-size: .9rem; } }
+
+/* =====================================================================
+   v10.8 · FEEDBACK DE LA ESCUELA Y UNIDAD (3-12-2026)
+   · Menos movimiento: solo entradas al bajar (una vez); fuera brillos,
+     sellos que giran, pulsos, ecualizadores y luces en bucle.
+   · Cabecera: la reserva es el botón; «Área de alumnos», un enlace.
+     Sin botón flotante en el ordenador. Menú sin puntos de oro.
+   · Portada: franja de cursos verde y quieta; los ocho cursos a la vista
+     (foto vertical que asoma de su marco, nombre y profes encima); doce
+     artistas en dos columnas; tarifas con Online / Presencial centrado y
+     la sesión de prueba ampliada; diez opiniones de Google con estrellas.
+   · Cursos: galería por profe (vídeo y fotos en carrusel; los nombres,
+     debajo) y una franja verde en cada ficha.
+   · Unidad: todas las páginas interiores abren con la misma cabecera.
+   ===================================================================== */
+
+/* ---------- Menos movimiento ---------- */
+.al-instante, .al-instante * { transition: none !important; }
+.js:not(.ss) .boton--oro::after { animation: none; }
+.js:not(.ss) .eco.suena .eco__rep, .js:not(.ss) .eco__rep { animation-iteration-count: 1 !important; }
+.js:not(.ss) .video.visto .video__onda { animation: none; }
+.js:not(.ss) .entrada-j.visto::after,
+.js:not(.ss) .regalo--centro .tarjeta-r.visto::after,
+.js:not(.ss) .producto--regalo.visto .tarjeta-r--mini::after,
+.js:not(.ss) .entrada-j.visto .entrada-j__sello svg,
+.js:not(.ss) .entrada-j__punto::after,
+.js:not(.ss) .jam__punto::after { animation: none; }
+.js:not(.ss) .pista[aria-selected="true"] .pista__eq i { animation: none; transform: scaleY(.7); }
+.js:not(.ss) [aria-pressed="true"] > .cu-eq i { animation: none; transform: scaleY(.7); }
+.boton__luz { display: none; }
+/* Los iconos de los cursos «suenan» solo al pasar o con el foco; el elegido, quieto */
+.js:not(.ss) .cu-carta[aria-selected="true"]:not(:hover):not(:focus-visible) .ico *,
+.js:not(.ss) .suena .ico * { animation: none !important; }
+.js:not(.ss) .cu-carta[aria-selected="true"]:not(:hover):not(:focus-visible) .ico :is(.ico__ondas, .ico__nota) { opacity: 0; }
+
+/* ---------- Cabecera y menú ---------- */
+.cab__cta { white-space: nowrap; }
+.nav__enlace, .nav__padre { white-space: nowrap; }
+/* Entre 1000 y 1199 px no caben el menú y la reserva: el botón «Menú» y, a su lado, la reserva */
+@media (min-width: 1000px) and (max-width: 1199px) {
+  .nav { display: none !important; }
+  .menu-btn { display: inline-flex !important; }
+  .cab__cta { margin-left: auto; margin-right: 10px; }
+}
+@media (min-width: 1200px) and (max-width: 1319px) {
+  .nav__enlace, .nav__padre { padding-inline: 9px; font-size: .9rem; }
+  .cab__cta { padding-inline: 14px; font-size: .9rem; }
+}
+/* Sin botón flotante en el ordenador (en el móvil, sí) */
+@media (min-width: 1000px) { .fija { display: none !important; } }
+/* Sin los puntos de oro en las opciones del desplegable */
+.nav__sub ul a { padding-left: 10px; }
+.nav__sub ul a::before { display: none; }
+
+/* ---------- Portada · hero ---------- */
+.hero__h1 .linea { display: block; }
+.hero__apoyo strong:first-child { color: var(--crudo); }
+/* Franja de cursos: verde (v10.9: otra vez en movimiento, ver abajo) */
+.banda--verde { background: var(--verde); border-top: 0; }
+
+/* ---------- Tarifas ---------- */
+.entrada__tipo { font-size: clamp(1.6rem, 1.2rem + 1.4vw, 2.4rem) !important; line-height: 1 !important; }
+/* El sello, recto y quieto */
+.sello, .js:not(.ss) .entrada .sello, .js:not(.ss) .entrada.visto .sello, .js:not(.ss) .entrada.visto:hover .sello, .entrada.visto.en-foco .sello, .entrada:hover .sello { transform: none !important; opacity: 1 !important; transition: none !important; }
+/* Online / Presencial, centrado como «Cómo se aprende aquí» */
+.modos { display: grid; justify-items: center; gap: clamp(18px, 2.4vw, 28px); margin-top: clamp(40px, 5vw, 64px); text-align: center; }
+.modos__fila { display: grid; gap: clamp(20px, 3vw, 40px); width: 100%; max-width: 920px; }
+@media (min-width: 760px) { .modos__fila { grid-template-columns: 1fr 1fr; } }
+.modo { display: grid; justify-items: center; gap: 10px; }
+.modo__t { font-family: var(--f-display); font-weight: 800; font-size: clamp(1.5rem, 1.2rem + 1vw, 2.1rem); line-height: 1.05; color: var(--crudo); }
+.modo p { max-width: 30em; color: var(--texto-suave); }
+.modo strong { color: var(--blanco); }
+.modos__nota { font-family: var(--f-display); font-style: italic; font-weight: 800; font-size: clamp(1.5rem, 1.1rem + 1.6vw, 2.5rem); line-height: 1.1; color: var(--oro-texto); text-wrap: balance; }
+.modos__matricula { color: var(--crudo); font-weight: 600; }
+/* La sesión de prueba: una entrada a lo ancho (cuerpo crudo y talón de oro), como las de las tarifas */
+.prueba-g { position: relative; display: grid; margin-top: clamp(32px, 4vw, 56px); border-radius: var(--radio); overflow: hidden; background: var(--crudo); color: var(--tinta); }
+@media (min-width: 860px) { .prueba-g { grid-template-columns: minmax(0, 1fr) clamp(240px, 30%, 340px); } }
+.prueba-g__cuerpo { display: grid; align-content: center; gap: 14px; padding: clamp(24px, 3.4vw, 44px); }
+.prueba-g__t { font-family: var(--f-display); font-weight: 800; font-size: clamp(1.8rem, 1.3rem + 1.8vw, 2.8rem); line-height: 1; color: var(--tinta); }
+.prueba-g__t em { font-style: italic; color: var(--verde-tinta); }
+.prueba-g__d { max-width: 40em; color: #4f4839; }
+.prueba-g__incluye { display: grid; gap: 8px 22px; margin: 4px 0 0; padding: 0; list-style: none; }
+@media (min-width: 560px) { .prueba-g__incluye { grid-template-columns: 1fr 1fr; } }
+.prueba-g__incluye li { position: relative; padding-left: 28px; font-weight: 600; line-height: 1.4; }
+.prueba-g__incluye li::before { content: ""; position: absolute; left: 0; top: .2em; width: 18px; height: 18px; border-radius: 50%; background: var(--verde); }
+.prueba-g__incluye li::after { content: ""; position: absolute; left: 6px; top: calc(.2em + 4px); width: 5px; height: 9px; border: solid var(--crudo); border-width: 0 2px 2px 0; transform: rotate(45deg); }
+.prueba-g__talon { position: relative; display: grid; justify-items: center; align-content: center; gap: 10px; padding: clamp(24px, 3vw, 36px) 20px; background: var(--oro); text-align: center; }
+@media (min-width: 860px) { .prueba-g__talon { border-left: 2px dashed rgba(29, 30, 30, .38); } }
+@media (max-width: 859px) { .prueba-g__talon { border-top: 2px dashed rgba(29, 30, 30, .38); } }
+.prueba-g__precio { display: flex; align-items: flex-start; gap: 4px; margin: 0; font-family: var(--f-display); font-weight: 900; line-height: .9; color: var(--tinta); }
+.prueba-g__cifra { font-size: clamp(3.6rem, 2.6rem + 3vw, 5.4rem); }
+.prueba-g__eur { margin-top: .2em; font-size: clamp(1.6rem, 1.2rem + 1vw, 2.2rem); }
+.prueba-g__sin { margin: 0 0 6px; font-weight: 700; color: var(--tinta); }
+
+/* ---------- Opiniones de Google ---------- */
+.voces__nota { display: inline-flex; align-items: center; gap: 10px; }
+.voces__estrellas { color: var(--oro); letter-spacing: .08em; font-size: 1.1rem; }
+.voz__estrellas { display: flex; gap: 3px; margin: 0 0 12px; color: var(--oro); }
+.voz__ini { display: grid; place-items: center; flex: none; width: 48px; height: 48px; border-radius: 50%; background: rgba(242, 181, 49, .12); box-shadow: inset 0 0 0 1.5px rgba(242, 181, 49, .5); font-family: var(--f-display); font-weight: 800; font-size: 1rem; color: var(--oro-texto); }
+
+/* ---------- Cursos · galería por profe ---------- */
+.gal { display: grid; gap: clamp(14px, 1.8vw, 20px); width: 100%; min-width: 0; }
+.gal [hidden] { display: none !important; }
+.gal__escena { position: relative; isolation: isolate; padding: 0 14px 14px 0; }
+/* El marco de oro, desplazado: la foto asoma por arriba y por la izquierda */
+.gal__marco { position: absolute; inset: 14px 0 0 14px; z-index: -1; border: 1.5px solid rgba(242, 181, 49, .55); border-radius: var(--radio); }
+.gal__pista { display: flex; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scrollbar-width: none; border-radius: var(--radio); background: #000; box-shadow: 0 26px 50px -30px rgba(0, 0, 0, .95); }
+.gal__pista::-webkit-scrollbar { display: none; }
+.gal__pista.arrastrando { scroll-snap-type: none; cursor: grabbing; }
+.gal__pista:focus-visible { outline: 2px solid var(--oro-texto); outline-offset: 3px; }
+.gal__diapo { position: relative; flex: 0 0 100%; aspect-ratio: 16 / 9; scroll-snap-align: start; }
+.gal__diapo .video, .gal__diapo .video__btn { height: 100%; border-radius: 0; }
+.gal__foto { position: relative; height: 100%; margin: 0; }
+.gal__foto img { width: 100%; height: 100%; object-fit: cover; -webkit-user-drag: none; user-select: none; }
+.gal__foto::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 60%, rgba(0, 0, 0, .6)); pointer-events: none; }
+.gal__quien { position: absolute; left: 16px; bottom: 14px; z-index: 1; font-family: var(--f-display); font-weight: 800; font-size: clamp(1rem, .9rem + .4vw, 1.25rem); color: var(--crudo); text-shadow: 0 2px 14px rgba(0, 0, 0, .6); }
+.gal__falta { display: grid; place-content: center; justify-items: center; gap: 12px; height: 100%; padding: 20px; background: var(--carbon); text-align: center; }
+.gal__falta-quien { font-family: var(--f-display); font-weight: 800; font-size: 1.25rem; color: var(--crudo); }
+.gal__flecha { position: absolute; top: calc(50% - 7px); z-index: 2; transform: translateY(-50%); }
+.gal__flecha--ant { left: 12px; }
+.gal__flecha--sig { right: 26px; }
+.gal__puntos { position: absolute; left: 0; right: 14px; bottom: 26px; z-index: 2; display: flex; justify-content: center; gap: 7px; margin: 0; pointer-events: none; }
+.gal__puntos i { width: 8px; height: 8px; border-radius: 50%; background: rgba(241, 233, 214, .45); transition: transform 300ms var(--muelle); }
+.gal__puntos i.on { background: var(--oro); transform: scale(1.25); }
+@media (max-width: 699px) { .gal__flecha { width: 40px; height: 40px; } }
+
+/* ---------- Cursos · la franja verde de cada ficha ---------- */
+.cu-verde { margin-block: clamp(36px, 4.4vw, 60px); padding-block: clamp(40px, 5vw, 72px); background: var(--verde); }
+.cu-verde .cu-ficha__bloque { margin-top: 0; }
+.cu-verde .cu-bloque { background: rgba(19, 19, 19, .22); border-color: rgba(241, 233, 214, .2); }
+.cu-verde .cu-bloque--prueba { background: rgba(19, 19, 19, .34); }
+
+/* ---------- Unidad · cabeceras de las páginas interiores ----------
+   La misma en todas (cursos, talleres, la escuela, noticias, contacto): foto suya a lo ancho, del mismo alto, con la
+   ruta, el título (del mismo tamaño) y la entradilla centrados abajo. */
+.cp { min-height: clamp(420px, 64svh, 620px); }
+.retratos__listones { height: clamp(420px, 64svh, 620px); }
+.cp--mesa { --pos: 50% 55%; }
+.cp--bateria { --pos: 50% 35%; }
+.cu-elige { padding-top: clamp(28px, 3vw, 44px); background: var(--negro); }
+.cu-elige + .cu-tabs .cu-ficha:first-child, .cu-elige + .cu-tabs > .cu-ficha { scroll-margin-top: 0; }
+.cp + .cartelera { padding-top: clamp(40px, 5vw, 72px); }
+.cartelera .cartel { margin-top: 0; }
+@media (max-width: 699px) { .retratos__listones { height: min(64svh, 540px); } }
+
+/* =====================================================================
+   v10.9 · 4-12-2026 · BATERÍA DE PABLO
+   · Portada: la franja de cursos vuelve a moverse (tamaños de antes, verde,
+     una fila también en el móvil); hero centrado en el móvil; los cursos en
+     el carrusel 3D de los profes, con toda su información en el del centro;
+     los artistas como cartel de festival; sin la nota de Google.
+   ===================================================================== */
+
+/* ---------- Portada · franja de cursos en movimiento ---------- */
+.banda a { color: var(--crudo); text-decoration: none; transition: color 220ms var(--salida); -webkit-tap-highlight-color: transparent; }
+.banda a:hover, .banda a:focus-visible { color: var(--oro); }
+.banda a:active { opacity: .7; }
+.banda:focus-within .banda__pista { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) { .banda { overflow-x: auto; } }
+
+/* ---------- Portada · hero centrado también en el móvil ---------- */
+@media (max-width: 699px) {
+  .hero__texto { justify-items: center; text-align: center; }
+  .hero__ctas { justify-content: center; }
+}
+
+/* ---------- Carruseles 3D: la altura la marca la ficha más alta (la mide el JS) ---------- */
+.flow { height: calc(var(--ancho) * 1.25 + 24px + var(--ficha, 188px)); }
+@media (max-width: 699px) { .flow { height: calc(var(--ancho) * 1.25 + 24px + var(--ficha, 238px)); } }
+.flow__foto { position: relative; }
+/* Flechas también en el móvil (encima de las cartas del lado) */
+.js .flow__flecha { display: grid; }
+@media (max-width: 699px) {
+  .flow__flecha { width: 44px; height: 44px; top: calc(var(--ancho) * 1.25 / 2 - 22px); background: rgba(19, 19, 19, .7); }
+  .flow__flecha--atras { left: 10px; }
+  .flow__flecha--adelante { right: 10px; }
+}
+
+/* (v10.9.1: el carrusel 3D de los cursos se quitó; las fichas usan las clases flow__ de debajo) */
+.flow__profes { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 22px; margin: 4px 0 2px; padding: 0; list-style: none; }
+.flow__profes li { display: inline-flex; align-items: center; gap: 10px; font-weight: 600; font-size: .95rem; color: var(--crudo); }
+.flow__profes img, .flow__ini { flex: none; width: 40px; height: 40px; border-radius: 50%; object-fit: cover; }
+.flow__ini { display: grid; place-items: center; border: 1px solid var(--linea); background: var(--carbon); color: var(--oro-texto); font-size: .78rem; font-weight: 700; }
+.flow__profes small { margin-left: 6px; font-size: .82rem; font-weight: 500; color: var(--texto-suave); }
+.flow__d { max-width: 40em; }
+.flow__enlaces { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 30px; margin-top: 6px; }
+
+/* ---------- Portada · artistas: cartel de festival ---------- */
+.cartel-a { display: grid; gap: clamp(22px, 3vw, 40px); max-width: 1240px; margin: 0 auto; padding: 0; list-style: none; text-align: center; }
+.cartel-a__fila ul { display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-start; gap: clamp(16px, 2vw, 24px) 0; margin: 0; padding: 0; list-style: none; }
+.cartel-a__n { position: relative; display: grid; justify-items: center; gap: 6px; padding-inline: clamp(12px, 2vw, 30px); }
+.cartel-a__a { font-family: var(--f-display); font-weight: 800; font-size: 1em; line-height: 1.05; color: var(--crudo); white-space: nowrap; }
+.cartel-a__con { font-size: clamp(.82rem, .78rem + .2vw, .95rem); font-weight: 600; line-height: 1.3; color: var(--oro-texto); }
+.cartel-a__fila--1 { font-size: clamp(2.2rem, 1.3rem + 3.6vw, 4.8rem); }
+.cartel-a__fila--2 { font-size: clamp(1.6rem, 1rem + 2vw, 2.9rem); }
+.cartel-a__fila--3 { font-size: clamp(1.4rem, 1rem + 1.6vw, 2.4rem); }
+.cartel-a__fila--4 { font-size: clamp(1.3rem, .95rem + 1.3vw, 2.1rem); }
+@media (min-width: 1000px) {
+  .cartel-a__fila ul { flex-wrap: nowrap; }
+  /* Entre nombre y nombre, un punto de oro a la altura del nombre, como en los carteles */
+  .cartel-a__n + .cartel-a__n::before { content: ""; position: absolute; left: -4px; top: calc(.525em - 4px); width: 8px; height: 8px; border-radius: 50%; background: var(--oro); }
+}
+@media (max-width: 699px) { .cartel-a__n { padding-inline: 10px; } }
+
+/* ---------- Cursos · las tarjetas de los profes eligen su carrusel ----------
+   (Pablo: «quita los nombres debajo del carrusel; que se elija clicando los nombres de la derecha») */
+.cu-profe__txt { display: block; margin-top: 0 !important; }
+button.cu-profe { width: 100%; margin: 0; font: inherit; text-align: left; color: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.cu-profe--elige { grid-template-columns: 58px minmax(0, 1fr) 36px; }
+.cu-profe .cu-profe__ver {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  margin: 0;
+  border: 1px solid rgba(241, 233, 214, .28);
+  border-radius: 50%;
+  color: var(--crudo);
+  isolation: isolate;
+  transition: color 260ms var(--salida), border-color 260ms var(--salida);
+}
+.cu-profe__ver::before { content: ""; position: absolute; inset: -1px; z-index: -1; border-radius: 50%; background: var(--oro); transform: scale(0); transition: transform 420ms var(--muelle); }
+.cu-profe__ver svg { transition: transform 320ms var(--muelle); }
+.cu-profe--elige[aria-pressed="true"] { border-color: var(--oro); }
+.cu-profe--elige[aria-pressed="true"] .cu-profe__ver { color: var(--tinta); border-color: var(--oro); }
+.cu-profe--elige[aria-pressed="true"] .cu-profe__ver::before { transform: none; }
+@media (hover: hover) {
+  .cu-profe--elige:hover .cu-profe__ver { border-color: var(--oro); }
+  .cu-profe--elige:hover .cu-profe__ver svg { transform: scale(1.2); }
+}
+.cu-profe--elige:focus-visible { outline: 2px solid var(--oro); outline-offset: 3px; }
+.cu-profe--elige:active .cu-profe__txt, .cu-profe--elige:active img { opacity: .8; }
+/* En el móvil, al tocar: la foto se mueve igual que con el ratón */
+@media (hover: none) { .cu-profe--elige:active img, .cu-profe--elige:active .cu-profe__ini { transform: scale(1.06) rotate(-2deg); } }
+
+/* ---------- La escuela · equipo docente ----------
+   (Pablo: «la descripción y los nombres en la columna izquierda; a la derecha toda la info del profe y su carrusel»)
+   La columna de los nombres se queda fija al bajar mientras se lee la del profe. */
+.temas.temas--equipo { align-items: start; }
+@media (min-width: 960px) {
+  .temas.temas--equipo { grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: clamp(36px, 4.4vw, 72px); }
+  .temas--equipo .temas__bio { display: block; }
+}
+@media (min-width: 960px) and (min-height: 760px) {
+  .temas__lado { position: sticky; top: calc(var(--cab-alto) + 28px); }
+}
+.temas__cabeza { display: grid; gap: 14px; margin-bottom: clamp(22px, 2.6vw, 32px); }
+.temas__guia { color: var(--texto-suave); font-size: clamp(.98rem, .94rem + .2vw, 1.08rem); line-height: 1.65; }
+@media (max-width: 959px) { .temas__cabeza { justify-items: center; text-align: center; } .temas__guia { max-width: 40em; } }
+/* Nombres más compactos: la columna cabe entera en la pantalla */
+.temas--equipo .pista { grid-template-columns: 40px minmax(0, 1fr) 18px; gap: 14px; padding-block: 9px; }
+.temas--equipo .pista__cara, .temas--equipo .pista__cara--ini { width: 40px; height: 50px; border-radius: 8px; }
+.temas--equipo .pista__cara--ini { font-size: .9rem; }
+.temas--equipo .pista__n { font-size: clamp(1.05rem, .96rem + .35vw, 1.25rem); }
+/* El profe, sin caja: su galería arriba y su información debajo */
+.temas--equipo .temas__bio { padding: 0; border: 0; }
+.profe-p.profe-p--gal { display: grid; gap: clamp(22px, 2.6vw, 34px); justify-items: stretch; scroll-margin-top: calc(var(--cab-alto) + 16px); }
+.profe-p--gal[hidden] { display: none; }
+.profe-p__info { display: grid; justify-items: start; gap: 14px; }
+.gal--profe .gal__diapo { aspect-ratio: 16 / 10; }
+@media (max-width: 959px) { .temas--equipo .pistas { margin-bottom: 8px; } }
+/* En el móvil, la cara y el nombre (las clases, en su ficha): filas iguales */
+@media (max-width: 599px) { .temas--equipo .pista__i, .temas--equipo .pista__eq { display: none; } .temas--equipo .pista { grid-template-columns: 40px minmax(0, 1fr); min-height: 70px; } }
+
+/* ---------- La escuela · instalaciones: mosaico simétrico y visor ----------
+   Ordenador: las dos altas a los lados, la ancha arriba en el centro y otra ancha abajo, en el centro.
+   Móvil: dos columnas, también simétrico (ancha · dos · dos altas · dos · ancha). */
+.mosaico-e {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-auto-rows: clamp(118px, 30vw, 200px);
+  grid-template-areas: "b b" "d e" "a c" "a c" "f h" "g g";
+  gap: clamp(8px, 1vw, 14px);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+@media (min-width: 760px) {
+  .mosaico-e { grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-rows: clamp(130px, 12.5vw, 180px); grid-template-areas: "a b b c" "a d e c" "f g g h"; }
+}
+.mosaico-e__c { min-width: 0; }
+.mosaico-e__c--a { grid-area: a; } .mosaico-e__c--b { grid-area: b; } .mosaico-e__c--c { grid-area: c; } .mosaico-e__c--d { grid-area: d; }
+.mosaico-e__c--e { grid-area: e; } .mosaico-e__c--f { grid-area: f; } .mosaico-e__c--g { grid-area: g; } .mosaico-e__c--h { grid-area: h; }
+.mosaico-e__foto { position: relative; display: block; height: 100%; overflow: hidden; isolation: isolate; border-radius: 14px; background: var(--carbon); -webkit-tap-highlight-color: transparent; }
+.mosaico-e__foto img { width: 100%; height: 100%; object-fit: cover; transition: transform 900ms var(--salida); -webkit-user-drag: none; }
+.mosaico-e__foto::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(19, 19, 19, 0) 48%, rgba(19, 19, 19, .84)); opacity: 0; transition: opacity 420ms var(--salida); pointer-events: none; }
+.mosaico-e__pie { position: absolute; left: 14px; right: 58px; bottom: 13px; z-index: 1; font-weight: 600; font-size: .92rem; line-height: 1.3; color: var(--crudo); opacity: 0; transform: translateY(10px); transition: opacity 420ms var(--salida), transform 560ms var(--muelle); }
+.mosaico-e__amplia { position: absolute; right: 10px; bottom: 10px; z-index: 1; display: grid; place-items: center; width: 36px; height: 36px; border: 1px solid rgba(241, 233, 214, .35); border-radius: 50%; background: rgba(19, 19, 19, .6); color: var(--crudo); opacity: 0; transform: scale(.7); transition: opacity 320ms var(--salida), transform 480ms var(--muelle); }
+.mosaico-e__foto:is(:hover, :focus-visible, .en-foco) img { transform: scale(1.06); }
+.mosaico-e__foto:is(:hover, :focus-visible, .en-foco)::after,
+.mosaico-e__foto:is(:hover, :focus-visible, .en-foco) .mosaico-e__pie,
+.mosaico-e__foto:is(:hover, :focus-visible, .en-foco) .mosaico-e__amplia { opacity: 1; transform: none; }
+.mosaico-e__foto:focus-visible { outline: 2px solid var(--oro); outline-offset: 3px; }
+.mosaico-e__foto:active img { transform: scale(1.02); }
+/* En el móvil, el botón de ampliar siempre a la vista (invita a tocar) */
+@media (hover: none) { .mosaico-e__amplia { opacity: 1; transform: none; } }
+@media (max-width: 699px) { .mosaico-e__pie { display: none; } }
+
+.luz {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  margin: 0;
+  padding: clamp(16px, 4vw, 56px);
+  border: 0;
+  background: rgba(12, 12, 12, .96);
+  color: var(--crudo);
+  overscroll-behavior: contain;
+}
+.luz[open] { display: grid; place-items: center; }
+.luz::backdrop { background: rgba(0, 0, 0, .7); }
+.luz__marco { display: grid; justify-items: center; gap: 14px; max-width: min(1400px, 100%); margin: 0; touch-action: pan-y; }
+.luz__img { width: auto; height: auto; max-width: 100%; max-height: calc(100svh - 170px); border-radius: 12px; object-fit: contain; transition: opacity 280ms var(--salida), transform 520ms var(--muelle); -webkit-user-drag: none; user-select: none; }
+.luz__img.cambia { opacity: 0; transform: scale(.97); }
+.luz__pie { font-size: .95rem; color: var(--texto-suave); text-align: center; }
+.luz__n { margin-left: 8px; font-weight: 600; color: var(--oro-texto); }
+.luz__flecha { position: absolute; top: 50%; transform: translateY(-50%); }
+.luz__flecha--ant { left: clamp(10px, 2.4vw, 32px); }
+.luz__flecha--sig { right: clamp(10px, 2.4vw, 32px); }
+.luz__cerrar { position: absolute; top: clamp(12px, 2.4vw, 28px); right: clamp(12px, 2.4vw, 32px); display: grid; place-items: center; width: 48px; height: 48px; padding: 0; border: 1px solid rgba(241, 233, 214, .3); border-radius: 50%; background: rgba(19, 19, 19, .6); color: var(--crudo); cursor: pointer; transition: border-color 220ms var(--salida), color 220ms var(--salida); -webkit-tap-highlight-color: transparent; }
+.luz__cerrar svg { transition: transform 420ms var(--muelle); }
+.luz__cerrar:hover { border-color: var(--oro); color: var(--oro); }
+.luz__cerrar:hover svg { transform: rotate(90deg); }
+.luz__cerrar:focus-visible { outline: 2px solid var(--oro); outline-offset: 3px; }
+.luz__cerrar:active { opacity: .8; }
+@media (max-width: 699px) {
+  .luz__img { max-height: calc(100svh - 220px); }
+  .luz__flecha { top: auto; bottom: 28px; transform: none; }
+  .luz__flecha--ant { left: calc(50% - 64px); }
+  .luz__flecha--sig { right: calc(50% - 64px); }
+}
+html.con-luz { overflow: hidden; }
+
+/* ---------- La escuela · conoce nuestros cursos: sutil, en una fila, sin verde ---------- */
+.cursos-m__t { margin-bottom: clamp(22px, 2.6vw, 34px); text-align: center; font-size: clamp(1.7rem, 1.25rem + 1.6vw, 2.6rem); }
+.cursos-m__lista { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 0; padding: 0; list-style: none; }
+@media (min-width: 1100px) { .cursos-m__lista { grid-template-columns: repeat(9, minmax(0, 1fr)); gap: 10px; } }
+.cursos-m__lista li { min-width: 0; }
+.curso-m {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 10px;
+  height: 100%;
+  min-height: 112px;
+  padding: 16px 8px;
+  border: 1px solid var(--linea);
+  border-radius: 16px;
+  color: var(--crudo);
+  text-align: center;
+  text-decoration: none;
+  transition: border-color 300ms var(--salida);
+  -webkit-tap-highlight-color: transparent;
+}
+.curso-m .ico { width: 38px; height: 38px; transition: transform 520ms var(--muelle), color 300ms var(--salida); }
+.curso-m__n { display: grid; align-items: center; min-height: 2.3em; font-family: var(--f-display); font-weight: 800; font-size: clamp(.92rem, .88rem + .2vw, 1.05rem); line-height: 1.15; }
+.curso-m:hover { border-color: var(--oro); }
+.curso-m:hover .ico { color: var(--oro-texto); transform: translateY(-4px) scale(1.06); }
+.curso-m:focus-visible { outline: 2px solid var(--oro); outline-offset: 3px; }
+.curso-m:active { opacity: .8; }
+@media (max-width: 599px) { .curso-m { min-height: 100px; padding: 14px 6px; } .curso-m .ico { width: 32px; height: 32px; } }
+@media (prefers-reduced-motion: reduce) { .mosaico-e__foto img, .curso-m .ico, .luz__img { transition: none; } }
+
+/* ---------- Páginas legales (v10.9): los datos del titular, en filas ---------- */
+.legal__datos { display: grid; margin: 4px 0 6px; border-top: 1px solid var(--linea); }
+.legal__datos > div { display: grid; grid-template-columns: minmax(0, 15em) minmax(0, 1fr); gap: 4px 20px; padding: 12px 0; border-bottom: 1px solid var(--linea); }
+.legal__datos dt { font-size: .92rem; color: var(--texto-suave); }
+.legal__datos dd { margin: 0; font-weight: 600; color: var(--crudo); overflow-wrap: anywhere; }
+@media (max-width: 599px) { .legal__datos > div { grid-template-columns: minmax(0, 1fr); } }
+/* Pantallas muy estrechas: el nombre largo del cartel puede partirse (equilibrado) en lugar de salirse */
+@media (max-width: 400px) { .cartel-a__a { white-space: normal; text-wrap: balance; } }
+
+/* =====================================================================
+   v10.9.1 · 4-12-2026 · PORTADA · LOS CURSOS, CON UN ESTILO PROPIO
+   Pablo: «no puede ser igual que profesores». Los ocho en una fila de cartas
+   verticales (formato historia) y, al pulsar una, un díptico: la carta va al
+   centro y se abre la hoja con su ficha. Solo transform y opacity.
+   ===================================================================== */
+.cartas-c { margin-top: clamp(8px, 1vw, 16px); }
+.cartas-c__fila {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: clamp(150px, 42vw, 220px);
+  gap: 12px;
+  margin: 0;
+  padding: 6px var(--gutter) 12px;
+  list-style: none;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: var(--gutter);
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+.cartas-c__fila::-webkit-scrollbar { display: none; }
+.cartas-c__fila > li { min-width: 0; scroll-snap-align: start; }
+.cartas-c__fila.arrastrando { scroll-snap-type: none; cursor: grabbing; }
+.cartas-c__fila.arrastrando .carta-c { cursor: grabbing; }
+@media (min-width: 1200px) {
+  .cartas-c__fila {
+    grid-auto-flow: row;
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+    gap: 14px;
+    max-width: 1560px;
+    margin-inline: auto;
+    padding-inline: max(var(--gutter), 2.5vw);
+    overflow: visible;
+  }
+}
+
+.carta-c {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 9 / 16;
+  padding: 0;
+  overflow: hidden;
+  isolation: isolate;
+  border: 0;
+  border-radius: 16px;
+  background: var(--carbon);
+  color: var(--crudo);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.carta-c img { width: 100%; height: 100%; object-fit: cover; transition: transform 900ms var(--salida); -webkit-user-drag: none; user-select: none; pointer-events: none; }
+.carta-c::after { content: ""; position: absolute; inset: 0; z-index: 0; background: linear-gradient(180deg, rgba(19, 19, 19, .28), rgba(19, 19, 19, 0) 22%, rgba(19, 19, 19, 0) 50%, rgba(19, 19, 19, .9)); pointer-events: none; }
+.carta-c__n {
+  position: absolute;
+  left: 10px; right: 10px; bottom: 16px;
+  z-index: 1;
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+  font-family: var(--f-display);
+  font-weight: 800;
+  font-size: clamp(1rem, .92rem + .3vw, 1.2rem);
+  line-height: 1.12;
+  text-align: center;
+  text-wrap: balance;
+  transition: transform 520ms var(--muelle);
+}
+.carta-c__n::after { content: ""; width: 38px; height: 2px; border-radius: 2px; background: var(--oro); transform: scaleX(.35); transition: transform 520ms var(--muelle); }
+.carta-c__mas {
+  position: absolute;
+  top: 10px; right: 10px;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 32px; height: 32px;
+  border: 1px solid rgba(241, 233, 214, .45);
+  border-radius: 50%;
+  background: rgba(19, 19, 19, .5);
+  transition: transform 520ms var(--muelle);
+}
+.carta-c:is(:hover, :focus-visible) img { transform: scale(1.07); }
+.carta-c:is(:hover, :focus-visible) .carta-c__n { transform: translateY(-4px); }
+.carta-c:is(:hover, :focus-visible) .carta-c__n::after { transform: none; }
+.carta-c:is(:hover, :focus-visible) .carta-c__mas { transform: rotate(90deg); border-color: var(--oro); color: var(--oro); }
+.carta-c:focus-visible { outline: 2px solid var(--oro); outline-offset: 3px; }
+.carta-c:active img { transform: scale(1.02); }
+/* Mientras su copia vuela al díptico, la carta de la fila no se ve */
+.carta-c.fuera { opacity: 0; }
+/* Táctil: la raya de oro, entera desde el principio (invita a tocar) */
+@media (hover: none) { .carta-c__n::after { transform: none; } }
+
+/* ---------- El díptico ---------- */
+.diptico {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  background: transparent;
+  color: var(--crudo);
+  overscroll-behavior: contain;
+}
+.diptico[open] { display: grid; place-items: center; }
+.diptico::backdrop { background: transparent; }
+.diptico__fondo { position: fixed; inset: 0; background: rgba(12, 12, 12, .94); opacity: 0; transition: opacity 420ms var(--salida); }
+.diptico.visible .diptico__fondo { opacity: 1; }
+.diptico__libro {
+  --alto: min(680px, calc(100svh - 96px));
+  position: relative;
+  display: grid;
+  grid-template-columns: calc(var(--alto) * 9 / 16) clamp(380px, 33vw, 480px);
+  height: var(--alto);
+  perspective: 2200px;
+}
+.diptico__tapa { position: relative; z-index: 1; overflow: hidden; border-radius: 16px 0 0 16px; background: var(--carbon); transform-origin: 0 0; transition: transform 560ms var(--salida); }
+.diptico__tapa img { width: 100%; height: 100%; object-fit: cover; transition: opacity 260ms var(--salida); -webkit-user-drag: none; user-select: none; }
+.diptico__tapa img.cambia { opacity: 0; }
+/* La hoja: doblada sobre la foto (de espaldas, no se ve) y se abre girando sobre el lomo */
+.diptico__hoja {
+  position: relative;
+  display: grid;
+  align-content: center;
+  min-width: 0;
+  padding: clamp(28px, 2.8vw, 44px);
+  border: 1px solid var(--linea);
+  border-left: 1px solid rgba(242, 181, 49, .55);
+  border-radius: 0 16px 16px 0;
+  background: var(--carbon);
+  transform-origin: 0 50%;
+  transform: rotateY(-179deg);
+  backface-visibility: hidden;
+  transition: transform 760ms var(--salida);
+}
+.diptico.abierto .diptico__hoja { transform: none; }
+.diptico__ficha { display: grid; gap: 12px; justify-items: center; text-align: center; }
+.diptico__ficha[hidden] { display: none; }
+.diptico__ficha .flow__con { font-size: .94rem; line-height: 1.55; }
+.diptico__ficha .flow__enlaces { margin-top: 8px; }
+.diptico__flecha { position: absolute; top: 50%; z-index: 2; translate: 0 -50%; opacity: 0; transition: opacity 320ms var(--salida); }
+.diptico__flecha--ant { left: clamp(12px, 2.4vw, 36px); }
+.diptico__flecha--sig { right: clamp(12px, 2.4vw, 36px); }
+.diptico__cerrar { z-index: 2; opacity: 0; transition: opacity 320ms var(--salida); }
+.diptico.visible :is(.diptico__flecha, .diptico__cerrar) { opacity: 1; }
+
+/* Móvil: la carta a pantalla completa y la ficha sobre la foto, como una historia */
+@media (max-width: 899px) {
+  .diptico__libro { --alto: min(100svh, calc(100vw * 16 / 9)); grid-template-columns: calc(var(--alto) * 9 / 16); }
+  .diptico__tapa { border-radius: 14px; }
+  .diptico__tapa::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(19, 19, 19, .55), rgba(19, 19, 19, 0) 18%); pointer-events: none; }
+  .diptico__hoja {
+    position: absolute;
+    left: 0; right: 0; bottom: 0;
+    z-index: 2;
+    max-height: 100%;
+    overflow-y: auto;
+    padding: 72px 20px calc(26px + env(safe-area-inset-bottom, 0px));
+    border: 0;
+    border-radius: 0 0 14px 14px;
+    background: linear-gradient(180deg, rgba(19, 19, 19, 0), rgba(19, 19, 19, .82) 64px, rgba(19, 19, 19, .97));
+    transform: translateY(28px);
+    opacity: 0;
+    backface-visibility: visible;
+    transition: transform 620ms var(--muelle), opacity 360ms var(--salida);
+  }
+  .diptico.abierto .diptico__hoja { opacity: 1; }
+  .diptico__ficha { gap: 10px; }
+  .diptico__ficha .flow__nombre { font-size: 1.7rem; }
+  .diptico__ficha .flow__con { font-size: .9rem; line-height: 1.5; }
+  .diptico__flecha { top: 12px; translate: none; width: 44px; height: 44px; background: rgba(19, 19, 19, .7); }
+  .diptico__flecha--ant { left: 12px; }
+  .diptico__flecha--sig { left: 64px; right: auto; }
+  .diptico__cerrar { top: 12px; right: 12px; width: 44px; height: 44px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .carta-c img, .carta-c__n, .carta-c__n::after, .carta-c__mas, .diptico__tapa, .diptico__hoja { transition: none; }
+}
+.diptico__flecha[data-diptico-paso="-1"]:hover svg { transform: translateX(-3px); }
+.diptico__flecha[data-diptico-paso="1"]:hover svg { transform: translateX(3px); }
+/* v10.9.1 · Antes de un salto a una sección se pintan todas, para que caiga donde toca (main.js) */
+html.cv-fuera main > section, html.cv-fuera main > article { content-visibility: visible; }

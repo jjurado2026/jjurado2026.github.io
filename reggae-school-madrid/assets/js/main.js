@@ -32,20 +32,24 @@
     revelables.forEach(el => el.classList.add('visto'));
     ecos.forEach(el => el.classList.add('suena'));
   } else {
-    // v9.1: cada vez que se vuelve a una sección, sus animaciones se repiten. Entran al asomar (con margen
-    // abajo) y se rearman solo cuando el bloque ha salido entero de la pantalla, para que nada parpadee.
+    // v10.8 (3-12-2026), la escuela: «menos movimiento; solo animaciones de entrada al bajar, y que al volver a
+    // subir no se vuelva a animar». Cada bloque entra una sola vez, al asomar por abajo. Lo que aparece por arriba
+    // (al subir, o al llegar con un ancla) se pone en su sitio sin animarse.
     const clase = (el) => (el.hasAttribute('data-eco') ? 'suena' : 'visto');
     const io = new IntersectionObserver((entradas) => {
-      entradas.forEach(e => { if (e.isIntersecting) e.target.classList.add(clase(e.target)); });
+      entradas.forEach(e => {
+        if (!e.isIntersecting) return;
+        const el = e.target;
+        if (e.boundingClientRect.top < 0) {
+          el.classList.add('al-instante');
+          requestAnimationFrame(() => requestAnimationFrame(() => el.classList.remove('al-instante')));
+        }
+        el.classList.add(clase(el));
+        io.unobserve(el);
+      });
     }, { rootMargin: '0px 0px -12% 0px', threshold: 0 }); // vale para bloques más altos que la pantalla (móvil en horizontal)
-    const fuera = new IntersectionObserver((entradas) => {
-      entradas.forEach(e => { if (!e.isIntersecting) e.target.classList.remove(clase(e.target)); });
-    }, { threshold: 0 });
-    revelables.forEach(el => { io.observe(el); fuera.observe(el); });
-    ecos.forEach(el => { el.style.setProperty('--retardo', '300ms'); io.observe(el); fuera.observe(el); });
-    // El hero, igual: al volver arriba, el titular y los botones entran otra vez
-    const heroSec = $('.hero');
-    if (heroSec) new IntersectionObserver(([e]) => heroSec.classList.toggle('fuera', !e.isIntersecting), { threshold: 0 }).observe(heroSec);
+    revelables.forEach(el => io.observe(el));
+    ecos.forEach(el => { el.style.setProperty('--retardo', '300ms'); io.observe(el); });
   }
 
   /* ---------------- Cabecera fija y barra móvil ---------------- */
@@ -522,12 +526,51 @@
      En pantallas táctiles no hay «pasar el ratón»: las fotos y tarjetas que reaccionan al cursor
      reaccionan solas al cruzar la franja central de la pantalla (.en-foco). Con ratón, nada cambia. */
   if (window.matchMedia('(hover: none)').matches && !reducido.matches && !document.documentElement.classList.contains('ss') && 'IntersectionObserver' in window) {
-    const enFoco = $$('.video__btn, .nota__enlace, .mosaico, .formatos--lista .formato, .red, .voz, .flow__carta, .entrada');
+    const enFoco = $$('.video__btn, .nota__enlace, .mosaico, .formatos--lista .formato, .red, .voz, .flow__carta, .entrada, .mosaico-e__foto');
     if (enFoco.length) {
       const ob = new IntersectionObserver((es) => es.forEach((e) => e.target.classList.toggle('en-foco', e.isIntersecting)), { rootMargin: '-38% 0px -38% 0px' });
       enFoco.forEach((el) => ob.observe(el));
     }
   }
 
+
+  /* ---------- v10.9.1 · Saltos a una sección (#reserva, #presentacion, #agenda…) ----------
+     Las secciones fuera de pantalla no se pintan hasta acercarse (content-visibility: auto), así que el navegador
+     calculaba el salto con alturas estimadas y se pasaba o se quedaba corto (la reserva caía 1.000 px más abajo).
+     Antes de saltar se pintan todas (html.cv-fuera) y el salto se hace a mano; igual al llegar con #algo en la
+     dirección (desde «Prueba una clase» de las páginas de cursos). Las pestañas de cursos y tienda siguen a lo suyo. */
+  {
+    const salta = (id) => {
+      const el = id && document.getElementById(id);
+      if (!el || !el.closest('main > section, main > article') || el.closest('.cu-ficha, [role="tabpanel"], dialog')) return null;
+      return el;
+    };
+    // La cabecera cambia de alto al bajar (y con ella el margen del salto): al terminar, si ha quedado desplazado, se ajusta
+    const destino = (el) => scrollY + el.getBoundingClientRect().top - (parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0);
+    const saltar = (el, suave) => {
+      document.documentElement.classList.add('cv-fuera');
+      requestAnimationFrame(() => requestAnimationFrame(() => {
+        const ir = (modo) => window.scrollTo({ top: Math.max(0, destino(el)), behavior: modo });
+        ir(suave && !reducido.matches ? 'smooth' : 'auto');
+        let hecho = false;
+        const ajustar = () => { if (hecho) return; hecho = true; if (Math.abs(destino(el) - scrollY) > 2) ir('auto'); };
+        if ('onscrollend' in window) window.addEventListener('scrollend', ajustar, { once: true });
+        setTimeout(ajustar, 1800);
+      }));
+    };
+    document.addEventListener('click', (e) => {
+      if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      const a = e.target.closest('a[href^="#"]');
+      if (!a) return;
+      const id = decodeURIComponent(a.getAttribute('href').slice(1));
+      const el = salta(id);
+      if (!el) return;
+      e.preventDefault();
+      if (location.hash !== `#${id}`) history.pushState(null, '', `#${id}`);
+      saltar(el, true);
+    });
+    const alLlegar = salta(decodeURIComponent(location.hash.slice(1)));
+    if (alLlegar) window.addEventListener('load', () => saltar(alLlegar, false), { once: true });
+  }
   alDesplazar();
 })();
