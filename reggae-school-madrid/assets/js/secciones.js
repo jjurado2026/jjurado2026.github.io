@@ -626,3 +626,46 @@
     }
   });
 })();
+
+/* Reggae School Madrid — v11.1 · Portada: artistas como créditos (10-12-2026)
+   Opción C de la web de pruebas. La sección mide tres pantallas y media; mientras se baja, su escena se queda fija
+   y la lista sube por una ventana al ritmo del scroll, con el nombre del centro encendido. La foto (Maga Lion) no
+   cambia. Con «reducir movimiento», en capturas (?ss) o sin JS no se activa: la lista se ve entera. */
+(() => {
+  'use strict';
+  const cr = document.querySelector('[data-creditos]');
+  if (!cr) return;
+  const d = document.documentElement;
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches || d.classList.contains('ss')) return;
+  const filas = [...cr.querySelectorAll('.cr__fila')];
+  const lista = cr.querySelector('.cr__lista');
+  const ventana = cr.querySelector('.cr__ventana');
+  if (filas.length < 2 || !lista || !ventana) return;
+  cr.classList.add('vivo');
+
+  let centros = [], act = -1, pedido = false;
+  const medir = () => { centros = filas.map((f) => f.offsetTop + f.offsetHeight / 2); };
+  const pintar = () => {
+    pedido = false;
+    const r = cr.getBoundingClientRect();
+    if (r.bottom < -innerHeight || r.top > innerHeight * 2) return;
+    if (!centros[centros.length - 1]) medir();
+    const h = cr.offsetHeight - innerHeight;
+    const p = h > 0 ? Math.min(1, Math.max(0, -r.top / h)) : 0;
+    const t = p * (filas.length - 1);
+    const i = Math.min(Math.floor(t), filas.length - 2);
+    const c = centros[i] + (centros[i + 1] - centros[i]) * (t - i);
+    lista.style.setProperty('--cr-y', `${(ventana.clientHeight / 2 - c).toFixed(1)}px`);
+    const a = Math.round(t);
+    if (a === act) return;
+    act = a;
+    filas.forEach((f, j) => f.classList.toggle('activa', j === a));
+  };
+  const pedir = () => { if (!pedido) { pedido = true; requestAnimationFrame(pintar); } };
+  const rehacer = () => { medir(); act = -1; pedir(); };
+  addEventListener('scroll', pedir, { passive: true });
+  addEventListener('resize', rehacer);
+  addEventListener('load', rehacer);
+  document.fonts?.ready.then(rehacer);
+  rehacer();
+})();

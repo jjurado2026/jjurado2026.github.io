@@ -271,28 +271,30 @@
 <!-- ============================ EQUIPO DOCENTE ============================ -->
 <!-- v10.9 (4-12-2026), Pablo: «Equipo docente, la descripción y los nombres en la columna izquierda; en la derecha toda
      la info del profe, y también su carrusel de fotos y vídeos, no solo texto». La galería de cada profe es la de sus
-     cursos (la misma que en su página); General Soria, con el aviso hasta que llegue su material. -->
+     cursos (la misma que en su página); General Soria, con el aviso hasta que llegue su material.
+     v11 (10-12-2026), Juan: la referencia que pasó Javier (weareuo.com/pages/sobre-nosotros-1) «era para la página de la
+     escuela, no para la home». La lista de nombres pasa a ser la rejilla de retratos de la web de pruebas, centrada y con
+     todos (5 + 4 con la sesión de prueba): en blanco y negro, toman color al pasar y sale con quién han tocado. Al pulsar
+     uno, debajo se abre su ficha de siempre (galería, cargo, cursos y bio literal). (paginas.js, [data-equipo-rt]) -->
 <section class="equipo-p seccion" id="equipo-docente" aria-labelledby="equipo-t">
   <div class="envoltura">
-    <div class="temas temas--equipo">
-      <div class="temas__lado">
-        <header class="temas__cabeza">
-          <h2 class="t-seccion" id="equipo-t" data-revela>Equipo <em>docente</em></h2>
-          <p class="temas__guia" data-revela style="--i:1">Desde que Javier Ochoa fundó Reggae School Madrid en 2020, su idea perseguía el sueño de formar un equipo de docentes músicos especializados en el género. Poco a poco fueron incorporándose los que hoy forman un equipo multidisciplinar que trabaja para ofrecer la mejor experiencia educativa.</p>
-        </header>
-      <div class="pistas" role="tablist" aria-label="Profesorado" aria-orientation="vertical" data-pestas data-revela style="--i:2">
-        <button class="pista" type="button" role="tab" id="tab-javier-ochoa" aria-controls="javier-ochoa" aria-selected="true"><img class="pista__cara" src="assets/img/prof4-javier-480.webp" width="48" height="60" alt="" loading="lazy" decoding="async"><span class="pista__txt"><span class="pista__n">Javier Ochoa</span><span class="pista__i">Guitarra · Canto · Producción</span></span><span class="pista__eq" aria-hidden="true"><i></i><i></i><i></i></span></button>
-        <button class="pista" type="button" role="tab" id="tab-maga-lion" aria-controls="maga-lion" aria-selected="false" tabindex="-1"><img class="pista__cara" src="assets/img/prof4-maga-480.webp" width="48" height="60" alt="" loading="lazy" decoding="async"><span class="pista__txt"><span class="pista__n">Maga Lion</span><span class="pista__i">Combo RSM</span></span><span class="pista__eq" aria-hidden="true"><i></i><i></i><i></i></span></button>
-        <button class="pista" type="button" role="tab" id="tab-jorge-rodriguez" aria-controls="jorge-rodriguez" aria-selected="false" tabindex="-1"><img class="pista__cara" src="assets/img/prof4-jorge-480.webp" width="48" height="60" alt="" loading="lazy" decoding="async"><span class="pista__txt"><span class="pista__n">Jorge Rodríguez</span><span class="pista__i">Saxo</span></span><span class="pista__eq" aria-hidden="true"><i></i><i></i><i></i></span></button>
-        <button class="pista" type="button" role="tab" id="tab-pablo-cano" aria-controls="pablo-cano" aria-selected="false" tabindex="-1"><img class="pista__cara" src="assets/img/prof4-pablo-480.webp" width="48" height="60" alt="" loading="lazy" decoding="async"><span class="pista__txt"><span class="pista__n">Pablo Cano</span><span class="pista__i">Bajo</span></span><span class="pista__eq" aria-hidden="true"><i></i><i></i><i></i></span></button>
-        <button class="pista" type="button" role="tab" id="tab-general-soria" aria-controls="general-soria" aria-selected="false" tabindex="-1"><span class="pista__cara pista__cara--ini" aria-hidden="true">GS</span><span class="pista__txt"><span class="pista__n">General Soria</span><span class="pista__i">Bajo</span></span><span class="pista__eq" aria-hidden="true"><i></i><i></i><i></i></span></button>
-        <button class="pista" type="button" role="tab" id="tab-david-arribas" aria-controls="david-arribas" aria-selected="false" tabindex="-1"><img class="pista__cara" src="assets/img/prof4-david-480.webp" width="48" height="60" alt="" loading="lazy" decoding="async"><span class="pista__txt"><span class="pista__n">David Arribas</span><span class="pista__i">Teclado · Combo RSM · Producción</span></span><span class="pista__eq" aria-hidden="true"><i></i><i></i><i></i></span></button>
-        <button class="pista" type="button" role="tab" id="tab-miguel-valenciano" aria-controls="miguel-valenciano" aria-selected="false" tabindex="-1"><img class="pista__cara" src="assets/img/prof4-miguelv-480.webp" width="48" height="60" alt="" loading="lazy" decoding="async"><span class="pista__txt"><span class="pista__n">Miguel Valenciano</span><span class="pista__i">Batería</span></span><span class="pista__eq" aria-hidden="true"><i></i><i></i><i></i></span></button>
-        <button class="pista" type="button" role="tab" id="tab-miguel-moreno" aria-controls="miguel-moreno" aria-selected="false" tabindex="-1"><img class="pista__cara" src="assets/img/prof4-miguelm-480.webp" width="48" height="60" alt="" loading="lazy" decoding="async"><span class="pista__txt"><span class="pista__n">Miguel Moreno</span><span class="pista__i">Batería</span></span><span class="pista__eq" aria-hidden="true"><i></i><i></i><i></i></span></button>
-      </div>
-      </div>
-      <div class="paneles temas__bio" data-revela style="--i:1">
-      <div class="profe-p profe-p--texto profe-p--gal" id="javier-ochoa" role="tabpanel" aria-labelledby="tab-javier-ochoa" tabindex="0">
+    <header class="cabeza cabeza--apilada">
+      <h2 class="t-seccion" id="equipo-t" data-revela>Equipo <em>docente</em></h2>
+      <p class="cabeza__guia" data-revela style="--i:1">Desde que Javier Ochoa fundó Reggae School Madrid en 2020, su idea perseguía el sueño de formar un equipo de docentes músicos especializados en el género. Poco a poco fueron incorporándose los que hoy forman un equipo multidisciplinar que trabaja para ofrecer la mejor experiencia educativa.</p>
+    </header>
+    <ul class="rt" aria-label="Profesorado: elige uno para ver su ficha" data-equipo-rt data-revela style="--i:2">
+      <li class="rt__item"><button class="rt__carta" type="button" aria-controls="javier-ochoa" aria-pressed="true" aria-labelledby="rt-javier-n" aria-describedby="rt-javier-con"><span class="rt__foto"><img src="assets/img/prof4-javier-480.webp" srcset="assets/img/prof4-javier-480.webp 480w, assets/img/prof4-javier-720.webp 720w" sizes="(min-width: 1200px) 240px, (min-width: 600px) 30vw, 46vw" width="480" height="600" alt="" loading="lazy" decoding="async"></span><span class="rt__velo" aria-hidden="true"></span><span class="rt__dorso"><span class="rt__grande" aria-hidden="true">Javier Ochoa</span><span class="rt__con" id="rt-javier-con"><strong>Ha tocado con</strong> The Rootskank (Nytto Dread, Payoh SoulRebel), Blueskank, Hotdrop y el sound system Echo Chamber Roots Hi-Fi. Produce en el sello Estudios Estrella.</span></span></button><p class="rt__nombre" id="rt-javier-n">Javier Ochoa</p><p class="rt__rol">Guitarra, canto y producción. Fundador y director</p></li>
+      <li class="rt__item"><button class="rt__carta" type="button" aria-controls="maga-lion" aria-pressed="false" aria-labelledby="rt-maga-n" aria-describedby="rt-maga-con"><span class="rt__foto"><img src="assets/img/prof4-maga-480.webp" srcset="assets/img/prof4-maga-480.webp 480w, assets/img/prof4-maga-720.webp 720w" sizes="(min-width: 1200px) 240px, (min-width: 600px) 30vw, 46vw" width="480" height="600" alt="" loading="lazy" decoding="async"></span><span class="rt__velo" aria-hidden="true"></span><span class="rt__dorso"><span class="rt__grande" aria-hidden="true">Maga Lion</span><span class="rt__con" id="rt-maga-con"><strong>Ha tocado con</strong> Ky-Mani Marley, Brian Travers (UB40), Clinton Fearon, Luciano, Mellow Mood, Macaco, Morodo y Chalart 58. Fundador de Emeterians.</span></span></button><p class="rt__nombre" id="rt-maga-n">Maga Lion</p><p class="rt__rol">Combo RSM</p></li>
+      <li class="rt__item"><button class="rt__carta" type="button" aria-controls="jorge-rodriguez" aria-pressed="false" aria-labelledby="rt-jorge-n" aria-describedby="rt-jorge-con"><span class="rt__foto"><img src="assets/img/prof4-jorge-480.webp" srcset="assets/img/prof4-jorge-480.webp 480w, assets/img/prof4-jorge-720.webp 720w" sizes="(min-width: 1200px) 240px, (min-width: 600px) 30vw, 46vw" width="480" height="600" alt="" loading="lazy" decoding="async"></span><span class="rt__velo" aria-hidden="true"></span><span class="rt__dorso"><span class="rt__grande" aria-hidden="true">Jorge Rodríguez</span><span class="rt__con" id="rt-jorge-con"><strong>Ha tocado con</strong> Ska-P (grabó sus dos últimos discos), Xoel López, Freedonia, Michael Prophet y Alpheus. Fundador de Skalone.</span></span></button><p class="rt__nombre" id="rt-jorge-n">Jorge Rodríguez</p><p class="rt__rol">Saxo</p></li>
+      <li class="rt__item"><button class="rt__carta" type="button" aria-controls="pablo-cano" aria-pressed="false" aria-labelledby="rt-pablo-n" aria-describedby="rt-pablo-con"><span class="rt__foto"><img src="assets/img/prof4-pablo-480.webp" srcset="assets/img/prof4-pablo-480.webp 480w, assets/img/prof4-pablo-720.webp 720w" sizes="(min-width: 1200px) 240px, (min-width: 600px) 30vw, 46vw" width="480" height="600" alt="" loading="lazy" decoding="async"></span><span class="rt__velo" aria-hidden="true"></span><span class="rt__dorso"><span class="rt__grande" aria-hidden="true">Pablo Cano</span><span class="rt__con" id="rt-pablo-con"><strong>Ha tocado con</strong> J.P. Bimeni &amp; The Black Belts, donde es director musical, Shirley Davis and the Silverbacks, Emeterians y Alamedadosoulna.</span></span></button><p class="rt__nombre" id="rt-pablo-n">Pablo Cano</p><p class="rt__rol">Bajo</p></li>
+      <li class="rt__item"><button class="rt__carta rt__carta--ini" type="button" aria-controls="general-soria" aria-pressed="false" aria-labelledby="rt-gs-n" aria-describedby="rt-gs-con"><span class="rt__ini" aria-hidden="true">GS</span><span class="rt__velo" aria-hidden="true"></span><span class="rt__dorso"><span class="rt__grande" aria-hidden="true">General Soria</span><span class="rt__con" id="rt-gs-con">Foto y bio por llegar</span></span></button><p class="rt__nombre" id="rt-gs-n">General Soria</p><p class="rt__rol">Bajo</p></li>
+      <li class="rt__item"><button class="rt__carta" type="button" aria-controls="david-arribas" aria-pressed="false" aria-labelledby="rt-david-n" aria-describedby="rt-david-con"><span class="rt__foto"><img src="assets/img/prof4-david-480.webp" srcset="assets/img/prof4-david-480.webp 480w, assets/img/prof4-david-720.webp 720w" sizes="(min-width: 1200px) 240px, (min-width: 600px) 30vw, 46vw" width="480" height="600" alt="" loading="lazy" decoding="async"></span><span class="rt__velo" aria-hidden="true"></span><span class="rt__dorso"><span class="rt__grande" aria-hidden="true">David Arribas</span><span class="rt__con" id="rt-david-con"><strong>Ha tocado con</strong> Hotdrop, Blueskank y Rootskank. Desde 2012 lleva Downtown Beat, con Emeterians, Payoh SoulRebel y Natty Nature.</span></span></button><p class="rt__nombre" id="rt-david-n">David Arribas</p><p class="rt__rol">Teclado, Combo RSM y producción</p></li>
+      <li class="rt__item"><button class="rt__carta" type="button" aria-controls="miguel-valenciano" aria-pressed="false" aria-labelledby="rt-miguelv-n" aria-describedby="rt-miguelv-con"><span class="rt__foto"><img src="assets/img/prof4-miguelv-480.webp" srcset="assets/img/prof4-miguelv-480.webp 480w, assets/img/prof4-miguelv-640.webp 640w" sizes="(min-width: 1200px) 240px, (min-width: 600px) 30vw, 46vw" width="480" height="600" alt="" loading="lazy" decoding="async"></span><span class="rt__velo" aria-hidden="true"></span><span class="rt__dorso"><span class="rt__grande" aria-hidden="true">Miguel Valenciano</span><span class="rt__con" id="rt-miguelv-con"><strong>Ha tocado con</strong> The Rootskank (Nytto Dread, Al Campbell, Hermano L, Michael Prophet), Blueskank y RioMente. Produce en Kovan Music Studio.</span></span></button><p class="rt__nombre" id="rt-miguelv-n">Miguel Valenciano</p><p class="rt__rol">Batería</p></li>
+      <li class="rt__item"><button class="rt__carta" type="button" aria-controls="miguel-moreno" aria-pressed="false" aria-labelledby="rt-miguelm-n" aria-describedby="rt-miguelm-con"><span class="rt__foto"><img src="assets/img/prof4-miguelm-480.webp" srcset="assets/img/prof4-miguelm-480.webp 480w, assets/img/prof4-miguelm-720.webp 720w" sizes="(min-width: 1200px) 240px, (min-width: 600px) 30vw, 46vw" width="480" height="600" alt="" loading="lazy" decoding="async"></span><span class="rt__velo" aria-hidden="true"></span><span class="rt__dorso"><span class="rt__grande" aria-hidden="true">Miguel Moreno</span><span class="rt__con" id="rt-miguelm-con"><strong>Ha tocado con</strong> Blueskank, Los Ministers del Ronsteady, Begoña Bangmatu y Hammond York.</span></span></button><p class="rt__nombre" id="rt-miguelm-n">Miguel Moreno</p><p class="rt__rol">Batería</p></li>
+      <li class="rt__item rt__item--prueba"><div class="rt__carta rt__carta--prueba"><p class="rt__prueba-t">Sesión de <em>prueba</em></p><p class="rt__prueba-d">Para conocer al profesor de tu instrumento y el método antes de apuntarte.</p><a class="boton boton--oro" href="index.html#reserva">Reserva tu sesión de prueba</a></div><p class="rt__nombre">25 €</p><p class="rt__rol">Sin compromiso</p></li>
+    </ul>
+    <div class="paneles equipo-p__ficha" data-equipo-fichas>
+      <div class="profe-p profe-p--texto profe-p--gal" id="javier-ochoa" role="region" aria-label="Javier Ochoa" tabindex="-1">
         <div class="gal gal--profe" data-gal>
           <div class="gal__escena">
             <span class="gal__marco" aria-hidden="true"></span>
@@ -319,7 +321,7 @@
           <a class="boton boton--oro" href="index.html?instrumento=Guitarra#reserva">Prueba una clase con Javier</a>
         </div>
       </div>
-      <div class="profe-p profe-p--texto profe-p--gal" id="maga-lion" role="tabpanel" aria-labelledby="tab-maga-lion" tabindex="0">
+      <div class="profe-p profe-p--texto profe-p--gal" id="maga-lion" role="region" aria-label="Maga Lion" tabindex="-1" hidden>
         <div class="gal gal--profe" data-gal>
           <div class="gal__escena">
             <span class="gal__marco" aria-hidden="true"></span>
@@ -349,7 +351,7 @@
           <a class="boton boton--oro" href="index.html?instrumento=Combo RSM#reserva">Prueba una clase con Maga</a>
         </div>
       </div>
-      <div class="profe-p profe-p--texto profe-p--gal" id="jorge-rodriguez" role="tabpanel" aria-labelledby="tab-jorge-rodriguez" tabindex="0">
+      <div class="profe-p profe-p--texto profe-p--gal" id="jorge-rodriguez" role="region" aria-label="Jorge Rodríguez" tabindex="-1" hidden>
         <div class="gal gal--profe" data-gal>
           <div class="gal__escena">
             <span class="gal__marco" aria-hidden="true"></span>
@@ -378,7 +380,7 @@
           <a class="boton boton--oro" href="index.html?instrumento=Saxo#reserva">Prueba una clase con Jorge</a>
         </div>
       </div>
-      <div class="profe-p profe-p--texto profe-p--gal" id="pablo-cano" role="tabpanel" aria-labelledby="tab-pablo-cano" tabindex="0">
+      <div class="profe-p profe-p--texto profe-p--gal" id="pablo-cano" role="region" aria-label="Pablo Cano" tabindex="-1" hidden>
         <div class="gal gal--profe" data-gal>
           <div class="gal__escena">
             <span class="gal__marco" aria-hidden="true"></span>
@@ -405,7 +407,7 @@
           <a class="boton boton--oro" href="index.html?instrumento=Bajo#reserva">Prueba una clase con Pablo</a>
         </div>
       </div>
-      <div class="profe-p profe-p--texto profe-p--gal" id="general-soria" role="tabpanel" aria-labelledby="tab-general-soria" tabindex="0">
+      <div class="profe-p profe-p--texto profe-p--gal" id="general-soria" role="region" aria-label="General Soria" tabindex="-1" hidden>
         <div class="gal gal--profe" data-gal>
           <div class="gal__escena">
             <span class="gal__marco" aria-hidden="true"></span>
@@ -429,7 +431,7 @@
           <a class="boton boton--oro" href="index.html?instrumento=Bajo#reserva">Prueba una clase de bajo</a>
         </div>
       </div>
-      <div class="profe-p profe-p--texto profe-p--gal" id="david-arribas" role="tabpanel" aria-labelledby="tab-david-arribas" tabindex="0">
+      <div class="profe-p profe-p--texto profe-p--gal" id="david-arribas" role="region" aria-label="David Arribas" tabindex="-1" hidden>
         <div class="gal gal--profe" data-gal>
           <div class="gal__escena">
             <span class="gal__marco" aria-hidden="true"></span>
@@ -457,7 +459,7 @@
           <a class="boton boton--oro" href="index.html?instrumento=Teclado#reserva">Prueba una clase con David</a>
         </div>
       </div>
-      <div class="profe-p profe-p--texto profe-p--gal" id="miguel-valenciano" role="tabpanel" aria-labelledby="tab-miguel-valenciano" tabindex="0">
+      <div class="profe-p profe-p--texto profe-p--gal" id="miguel-valenciano" role="region" aria-label="Miguel Valenciano" tabindex="-1" hidden>
         <div class="gal gal--profe" data-gal>
           <div class="gal__escena">
             <span class="gal__marco" aria-hidden="true"></span>
@@ -483,7 +485,7 @@
           <a class="boton boton--oro" href="index.html?instrumento=Batería#reserva">Prueba una clase con Miguel</a>
         </div>
       </div>
-      <div class="profe-p profe-p--texto profe-p--gal" id="miguel-moreno" role="tabpanel" aria-labelledby="tab-miguel-moreno" tabindex="0">
+      <div class="profe-p profe-p--texto profe-p--gal" id="miguel-moreno" role="region" aria-label="Miguel Moreno" tabindex="-1" hidden>
         <div class="gal gal--profe" data-gal>
           <div class="gal__escena">
             <span class="gal__marco" aria-hidden="true"></span>
@@ -511,7 +513,6 @@
           </div>
           <a class="boton boton--oro" href="index.html?instrumento=Batería#reserva">Prueba una clase con Miguel</a>
         </div>
-      </div>
       </div>
     </div>
   </div>
