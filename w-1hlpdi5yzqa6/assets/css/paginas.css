@@ -2811,47 +2811,63 @@ html.con-luz { overflow: hidden; }
 html.cv-fuera main > section, html.cv-fuera main > article { content-visibility: visible; }
 
 /* =====================================================================
-   v11 · 10-12-2026 · PORTADA · ARTISTAS · RED
-   De la web de pruebas (opción H). Lo que pidió la escuela: unos doce, en dos
-   columnas y todos a la vista siempre. Los profes en el centro, unidos con
-   sus artistas por líneas (secciones.js las dibuja); al pasar o tocar un nombre
-   se encienden sus uniones. Las líneas entran una vez; nada más se mueve.
+   v11.1 · 10-12-2026 · PORTADA · ARTISTAS · CRÉDITOS
+   Opción C de la web de pruebas, la que eligió Juan. Al bajar, la sección se
+   queda quieta y los doce nombres suben como los créditos de un disco; se
+   enciende el del centro. Una sola foto y fija, como la de la Vermut Reggae
+   Jam: Maga Lion (lo pidió Juan). Sin movimiento (reducir movimiento,
+   capturas o sin JS) la lista se ve entera y la foto acompaña a su lado.
    ===================================================================== */
-.rd { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .7fr) minmax(0, 1fr); align-items: stretch; gap: 0 clamp(40px, 7vw, 120px); max-width: 1240px; margin: clamp(8px, 1.4vw, 20px) auto 0; }
-.rd__lineas { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
-.rd__lineas path { fill: none; stroke: rgba(241, 233, 214, .3); stroke-width: 1.4; opacity: 0; transition: opacity 700ms var(--salida), stroke 240ms var(--salida); }
-.rd.visto .rd__lineas path { opacity: 1; transition-delay: calc(var(--i, 0) * 50ms), 0s; }
-.rd.al-instante .rd__lineas path { transition: none; }
-.rd.foco .rd__lineas path { opacity: .14; transition-delay: 0s; }
-.rd.foco .rd__lineas path.on { stroke: var(--oro-texto); stroke-width: 2.2; opacity: 1; }
-.rd__col, .rd__centro { display: grid; margin: 0; padding: 0; list-style: none; }
-.rd__col { align-content: space-between; gap: 8px; }
-.rd__col--izq { justify-items: end; text-align: right; }
-.rd__col--der { justify-items: start; }
-.rd__ab, .rd__pb { padding: 4px 0; border: 0; background: none; color: var(--crudo); font: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; transition: color 220ms var(--salida), opacity 220ms var(--salida); }
-.rd__ab { font-family: var(--f-display); font-weight: 800; font-size: clamp(1.25rem, .85rem + 1.2vw, 2.1rem); line-height: 1.1; text-align: inherit; }
-.rd__ab:focus-visible, .rd__pb:focus-visible { outline: 2px solid var(--oro-texto); outline-offset: 4px; border-radius: 6px; }
-.rd__ab:active, .rd__pb:active { opacity: .75; }
-.rd.foco .rd__a:not(.on) .rd__ab { opacity: .38; }
-.rd__a.on .rd__ab { color: var(--oro-texto); }
-.rd__centro { gap: clamp(10px, 1.6vh, 16px); justify-items: center; align-content: space-between; }
-.rd__pb { display: grid; justify-items: center; gap: 6px; font-size: .92rem; font-weight: 600; }
-.rd__pb img { width: 62px; height: 62px; border: 2px solid transparent; border-radius: 50%; object-fit: cover; transition: border-color 220ms var(--salida), transform 420ms var(--muelle); }
-.rd__p.on .rd__pb img { border-color: var(--oro-texto); transform: scale(1.08); }
-.rd.foco .rd__p:not(.on) .rd__pb { opacity: .42; }
-@media (max-width: 699px) {
-  .rd { grid-template-columns: auto minmax(0, 1fr); gap: 0 40px; }
-  .rd__centro { grid-column: 1; grid-row: 1 / 3; gap: 22px; align-content: center; }
-  .rd__col--izq { grid-column: 2; grid-row: 1; justify-items: start; text-align: left; }
-  .rd__col--der { grid-column: 2; grid-row: 2; margin-top: clamp(8px, 1.8vh, 18px); }
-  .rd__pb { font-size: .8rem; }
-  .rd__pb img { width: 52px; height: 52px; }
+main > section.artistas { content-visibility: visible; }
+.cr__int { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(28px, 5vw, 96px); align-items: center; }
+.cr .cabeza { margin-bottom: clamp(16px, 3vh, 32px); }
+.cr__lista { margin: 0; padding: 0; list-style: none; }
+.cr__fila { display: grid; justify-items: center; gap: 4px; padding: clamp(8px, 1.3vh, 14px) 0; text-align: center; }
+.cr__a { font-family: var(--f-display); font-weight: 800; font-size: clamp(1.9rem, 1.2rem + 2.2vw, 3.5rem); line-height: 1.02; color: var(--blanco); text-wrap: balance; }
+.cr__con { color: var(--oro-texto); font-weight: 600; font-size: clamp(.9rem, .86rem + .2vw, 1rem); line-height: 1.35; }
+.cr__foto { position: relative; justify-self: center; width: min(100%, calc(min(68svh, 620px) * .8)); aspect-ratio: 4 / 5; margin: 0; overflow: hidden; border-radius: var(--radio); background: var(--carbon); }
+.cr__foto img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; transition: transform 1400ms var(--salida); }
+.cr__foto:hover img { transform: scale(1.04); }
+/* Quieta: la foto acompaña a la lista mientras se baja */
+@media (min-width: 1200px), (min-width: 900px) and (orientation: landscape) {
+  .cr:not(.vivo) .cr__int { align-items: start; }
+  .cr:not(.vivo) .cr__foto { position: sticky; top: calc(var(--cab-alto) + 28px); }
+}
+/* Con movimiento: la escena se fija y la lista pasa por la ventana (secciones.js) */
+.artistas.seccion:has(.cr.vivo) { padding-block: 0; }
+.cr.vivo { height: calc(100svh + 210vh); }
+.cr.vivo .cr__escena { position: sticky; top: 0; display: flex; align-items: center; height: 100svh; padding-top: var(--cab-alto); overflow: hidden; }
+.cr.vivo .cr__int { width: 100%; }
+.cr.vivo .cr__ventana {
+  position: relative; height: clamp(240px, 46svh, 470px); overflow: hidden;
+  -webkit-mask-image: linear-gradient(transparent, #000 24%, #000 76%, transparent);
+  mask-image: linear-gradient(transparent, #000 24%, #000 76%, transparent);
+}
+.cr.vivo .cr__lista { transform: translateY(var(--cr-y, 0px)); }
+.cr.vivo .cr__fila { opacity: .28; transition: opacity 260ms var(--salida); }
+.cr.vivo .cr__fila.activa { opacity: 1; }
+/* Móvil y tableta en vertical: una columna, la foto entre el título y la lista */
+@media (max-width: 899px), (max-width: 1199px) and (orientation: portrait) {
+  .cr__int { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+  .cr__izq { display: contents; }
+  .cr .cabeza { order: 0; margin-bottom: 0; }
+  .cr__foto { order: 1; width: min(72%, 300px); }
+  .cr__ventana { order: 2; }
+  .cr.vivo .cr__foto { width: calc(28svh * .8); }
+  .cr.vivo .cr__ventana { height: 34svh; }
+}
+@media (min-width: 600px) and (max-width: 1199px) and (orientation: portrait) {
+  .cr.vivo .cr__foto { width: calc(32svh * .8); }
+}
+@media (max-width: 899px) and (max-height: 720px) {
+  .cr.vivo .cr__foto { width: calc(23svh * .8); }
+  .cr.vivo .cr__ventana { height: 31svh; }
 }
 
 /* =====================================================================
    v11 · 10-12-2026 · LA ESCUELA · EQUIPO DOCENTE EN RETRATOS
    Juan: la referencia que pasó Javier (weareuo.com, sin copiarla) era para esta
-   página. Retratos en blanco y negro que toman color al pasar; debajo del nombre,
+   página. Retratos en color (v11.1, lo pidió la escuela); debajo del nombre,
    lo que da; dentro, con quién ha tocado. Pulsar uno abre su ficha debajo.
    5 + 4 en el ordenador (la novena es la sesión de prueba), 3 + 3 + 3 en tableta,
    de dos en dos en el móvil (la prueba, a lo ancho).
@@ -2869,8 +2885,6 @@ html.cv-fuera main > section, html.cv-fuera main > article { content-visibility:
 .rt__carta:focus-visible { outline: 2px solid var(--oro-texto); outline-offset: 4px; }
 .rt__foto, .rt__foto img { position: absolute; inset: 0; width: 100%; height: 100%; }
 .rt__foto img { object-fit: cover; transition: opacity 560ms var(--salida), transform 1000ms var(--salida); }
-.rt__gris { filter: grayscale(1) contrast(1.06) brightness(.9); }
-.rt__color { opacity: 0; }
 .rt__velo { position: absolute; inset: 0; background: linear-gradient(to top, rgba(19, 19, 19, .94) 0%, rgba(19, 19, 19, .78) 40%, rgba(19, 19, 19, .12) 74%, rgba(19, 19, 19, 0)); opacity: 0; transition: opacity 420ms var(--salida); }
 .rt__dorso { position: absolute; right: 0; bottom: 0; left: 0; display: grid; gap: 10px; padding: clamp(14px, 1.6vw, 24px); opacity: 0; transform: translateY(16px); transition: opacity 300ms var(--salida), transform 600ms var(--muelle); }
 .rt__grande { font-family: var(--f-display); font-style: italic; font-weight: 700; font-size: clamp(1.35rem, 1rem + 1vw, 2.1rem); line-height: 1; color: var(--oro-texto); }
@@ -2881,7 +2895,6 @@ html.cv-fuera main > section, html.cv-fuera main > article { content-visibility:
   font-family: var(--f-display); font-weight: 800; font-size: clamp(3rem, 2.2rem + 3vw, 5.4rem); color: var(--oro-texto);
   transition: transform 1000ms var(--salida);
 }
-.rt__carta:is(:hover, :focus-visible, [aria-pressed="true"]) .rt__color { opacity: 1; }
 .rt__carta:is(:hover, :focus-visible, [aria-pressed="true"]) img, .rt__carta--ini:is(:hover, :focus-visible, [aria-pressed="true"]) .rt__ini { transform: scale(1.03); }
 .rt__carta:is(:hover, :focus-visible, [aria-pressed="true"]) .rt__velo { opacity: 1; }
 .rt__carta:is(:hover, :focus-visible, [aria-pressed="true"]) .rt__dorso { opacity: 1; transform: none; }

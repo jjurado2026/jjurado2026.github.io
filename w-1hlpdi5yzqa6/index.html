@@ -406,38 +406,38 @@
 <!-- v11 (10-12-2026): el cartel seguía sin gustar («nada, nada»). De las seis opciones de la web de pruebas, la H · Red,
      porque es lo que pidió la escuela: unos doce, «en dos columnas o algo así y todos visibles siempre», y con poco
      movimiento. Los doce artistas en dos columnas y los profes en el centro, unidos por líneas; al pasar (o tocar) un
-     artista o un profe se encienden sus uniones. Las líneas entran una sola vez. (secciones.js, [data-red]) -->
+     artista o un profe se encienden sus uniones. Las líneas entran una sola vez. Sustituida en la v11.1 (abajo). -->
 <section class="artistas seccion fondo-verde" id="con-quien" aria-labelledby="artistas-t">
-  <div class="envoltura">
-    <header class="cabeza">
-      <h2 class="t-seccion" id="artistas-t" data-revela>Artistas con los que <em>hemos tocado</em></h2>
-      <p class="cabeza__guia" data-revela>Discos, giras y escenarios de quienes te dan clase.</p>
-    </header>
-    <div class="rd" data-red>
-      <svg class="rd__lineas" aria-hidden="true"></svg>
-      <ol class="rd__col rd__col--izq" aria-label="Artistas">
-      <li class="rd__a" data-profes="maga"><button class="rd__ab" type="button">Ky-Mani Marley<span class="visually-hidden">, con Maga Lion</span></button></li>
-      <li class="rd__a" data-profes="jorge"><button class="rd__ab" type="button">Ska-P<span class="visually-hidden">, con Jorge Rodríguez</span></button></li>
-      <li class="rd__a" data-profes="maga"><button class="rd__ab" type="button">Brian Travers (UB40)<span class="visually-hidden">, con Maga Lion</span></button></li>
-      <li class="rd__a" data-profes="maga"><button class="rd__ab" type="button">Luciano<span class="visually-hidden">, con Maga Lion</span></button></li>
-      <li class="rd__a" data-profes="maga"><button class="rd__ab" type="button">Clinton Fearon<span class="visually-hidden">, con Maga Lion</span></button></li>
-      <li class="rd__a" data-profes="maga"><button class="rd__ab" type="button">Macaco<span class="visually-hidden">, con Maga Lion</span></button></li>
-      </ol>
-      <ul class="rd__centro" aria-label="Profesores">
-      <li class="rd__p" data-k="maga"><button class="rd__pb" type="button"><img src="assets/img/cara-maga-120.webp" width="72" height="72" alt="" loading="lazy" decoding="async"><span>Maga Lion</span></button></li>
-      <li class="rd__p" data-k="jorge"><button class="rd__pb" type="button"><img src="assets/img/cara-jorge-120.webp" width="72" height="72" alt="" loading="lazy" decoding="async"><span>Jorge Rodríguez</span></button></li>
-      <li class="rd__p" data-k="miguelv"><button class="rd__pb" type="button"><img src="assets/img/cara-miguelv-120.webp" width="72" height="72" alt="" loading="lazy" decoding="async"><span>Miguel Valenciano</span></button></li>
-      <li class="rd__p" data-k="javier"><button class="rd__pb" type="button"><img src="assets/img/cara-javier-120.webp" width="72" height="72" alt="" loading="lazy" decoding="async"><span>Javier Ochoa</span></button></li>
-      <li class="rd__p" data-k="pablo"><button class="rd__pb" type="button"><img src="assets/img/cara-pablo-120.webp" width="72" height="72" alt="" loading="lazy" decoding="async"><span>Pablo Cano</span></button></li>
-      </ul>
-      <ol class="rd__col rd__col--der" aria-label="Más artistas" start="7">
-      <li class="rd__a" data-profes="maga"><button class="rd__ab" type="button">Morodo<span class="visually-hidden">, con Maga Lion</span></button></li>
-      <li class="rd__a" data-profes="jorge miguelv"><button class="rd__ab" type="button">Michael Prophet<span class="visually-hidden">, con Jorge Rodríguez y Miguel Valenciano</span></button></li>
-      <li class="rd__a" data-profes="miguelv"><button class="rd__ab" type="button">Al Campbell<span class="visually-hidden">, con Miguel Valenciano</span></button></li>
-      <li class="rd__a" data-profes="javier miguelv"><button class="rd__ab" type="button">Nytto Dread<span class="visually-hidden">, con Javier Ochoa y Miguel Valenciano</span></button></li>
-      <li class="rd__a" data-profes="pablo"><button class="rd__ab" type="button">J.P. Bimeni &amp; The Black Belts<span class="visually-hidden">, con Pablo Cano</span></button></li>
-      <li class="rd__a" data-profes="jorge"><button class="rd__ab" type="button">Xoel López<span class="visually-hidden">, con Jorge Rodríguez</span></button></li>
-      </ol>
+  <!-- v11.1 (10-12-2026): opción C de la web de pruebas, los créditos que pasan al bajar, con una sola foto fija (Maga Lion), como en la Vermut Reggae Jam. -->
+  <div class="cr" data-creditos>
+    <div class="cr__escena">
+      <div class="envoltura cr__int">
+        <div class="cr__izq">
+          <header class="cabeza">
+            <h2 class="t-seccion" id="artistas-t" data-revela>Artistas con los que <em>hemos tocado</em></h2>
+            <p class="cabeza__guia" data-revela>Discos, giras y escenarios de quienes te dan clase.</p>
+          </header>
+          <div class="cr__ventana">
+            <ol class="cr__lista" aria-label="Artistas con los que han tocado los profesores">
+              <li class="cr__fila"><span class="cr__a">Ky-Mani Marley</span><span class="cr__con">con Maga Lion</span></li>
+              <li class="cr__fila"><span class="cr__a">Ska-P</span><span class="cr__con">con Jorge Rodríguez</span></li>
+              <li class="cr__fila"><span class="cr__a">Brian Travers (UB40)</span><span class="cr__con">con Maga Lion</span></li>
+              <li class="cr__fila"><span class="cr__a">Luciano</span><span class="cr__con">con Maga Lion</span></li>
+              <li class="cr__fila"><span class="cr__a">Clinton Fearon</span><span class="cr__con">con Maga Lion</span></li>
+              <li class="cr__fila"><span class="cr__a">Macaco</span><span class="cr__con">con Maga Lion</span></li>
+              <li class="cr__fila"><span class="cr__a">Morodo</span><span class="cr__con">con Maga Lion</span></li>
+              <li class="cr__fila"><span class="cr__a">Michael Prophet</span><span class="cr__con">con Jorge Rodríguez y Miguel Valenciano</span></li>
+              <li class="cr__fila"><span class="cr__a">Al Campbell</span><span class="cr__con">con Miguel Valenciano</span></li>
+              <li class="cr__fila"><span class="cr__a">Nytto Dread</span><span class="cr__con">con Javier Ochoa y Miguel Valenciano</span></li>
+              <li class="cr__fila"><span class="cr__a">J.P. Bimeni &amp; The Black Belts</span><span class="cr__con">con Pablo Cano</span></li>
+              <li class="cr__fila"><span class="cr__a">Xoel López</span><span class="cr__con">con Jorge Rodríguez</span></li>
+            </ol>
+          </div>
+        </div>
+        <figure class="cr__foto">
+          <img src="assets/img/prof4-maga-480.webp" srcset="assets/img/prof4-maga-480.webp 480w, assets/img/prof4-maga-720.webp 720w" sizes="(min-width: 900px) 34vw, 60vw" width="480" height="600" alt="Retrato de Maga Lion con gorro amarillo y los brazos cruzados" loading="lazy" decoding="async">
+        </figure>
+      </div>
     </div>
   </div>
 </section>
