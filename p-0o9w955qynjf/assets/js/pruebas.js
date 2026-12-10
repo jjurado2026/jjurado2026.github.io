@@ -7,12 +7,12 @@
   const $$ = (s, c = document) => [...c.querySelectorAll(s)];
   const reducido = matchMedia('(prefers-reduced-motion: reduce)');
   const fino = matchMedia('(hover: hover) and (pointer: fine)');
-  // 10-12-2026: el hero vuelve a ser el de la web buena («déjalo igual que estaba»); cursos (C mejorada), artistas (H · Red)
-  // y los retratos del equipo (en La escuela) ya están en la web buena. Quedan las demás opciones de artistas para comparar.
+  // 10-12-2026: el hero vuelve a ser el de la web buena («déjalo igual que estaba»); cursos (C mejorada) y los retratos
+  // del equipo (en La escuela, en color) ya están en la web buena. v11.1: artistas C · Créditos, con la foto fija de Maga
+  // Lion, también; quedan las demás opciones de artistas para comparar.
   const GRUPOS = {
     secciones: ['Presentación, jam y método', 'nuevo', [['actual', 'Actual'], ['nuevo', 'Nuevas']]],
-    artistas: ['Artistas', 'actual', [['actual', 'H · Red (la de la web)'], ['c', 'C · Créditos'], ['d', 'D · Pases'], ['e', 'E · Paneles'], ['f', 'F · Gigante'], ['g', 'G · Carteles']]],
-    retratos: ['Retratos de La escuela', 'bn', [['bn', 'Blanco y negro'], ['color', 'Color']]],
+    artistas: ['Artistas', 'actual', [['actual', 'C · Créditos (la de la web)'], ['d', 'D · Pases'], ['e', 'E · Paneles'], ['f', 'F · Gigante'], ['g', 'G · Carteles']]],
     mov: ['Movimiento', 'nuevo', [['actual', 'Actual'], ['nuevo', 'Nuevo']]],
   };
   const valido = (g, v) => GRUPOS[g][2].some(o => o[0] === v);
@@ -54,7 +54,7 @@
   fijarIds();
 
   // ---------- Panel «Opciones» ----------
-  const grupos = Object.keys(GRUPOS).filter(g => g === 'mov' || (g === 'retratos' ? !!document.querySelector('[data-equipo-rt]') : !!document.querySelector(`[data-variante="${g}"]`)));
+  const grupos = Object.keys(GRUPOS).filter(g => g === 'mov' || !!document.querySelector(`[data-variante="${g}"]`));
   panel = document.createElement('div');
   panel.className = 'pp';
   panel.innerHTML = `<button class="pp__abre" type="button" aria-expanded="false" aria-controls="pp-caja" aria-label="Opciones de la web de pruebas" title="Opciones"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="16" cy="7" r="2.2" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="10" cy="17" r="2.2" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button>
@@ -494,29 +494,7 @@
     });
   });
 
-  // ---------- ARTISTAS C · Créditos ----------
-  $$('[data-creditos]').forEach(cr => {
-    const filas = $$('.cr__fila', cr), lista = $('.cr__lista', cr), ventana = $('.cr__ventana', cr);
-    const fotos = $$('.cr__foto', cr);
-    let centros = [], act = -1;
-    const medir = () => { centros = filas.map(f => f.offsetTop + f.offsetHeight / 2); };
-    const fn = (p) => {
-      if (!centros.length || !centros[centros.length - 1]) medir();
-      const t = p * (filas.length - 1), i = Math.min(Math.floor(t), filas.length - 2), fr = t - i;
-      const c = centros[i] + (centros[i + 1] - centros[i]) * fr;
-      lista.style.setProperty('--cr-y', `${(ventana.clientHeight / 2 - c).toFixed(1)}px`);
-      const a = Math.round(t);
-      if (a === act) return;
-      act = a;
-      filas.forEach((f, j) => f.classList.toggle('activa', j === a));
-      const ks = filas[a].dataset.profes.split(' ');
-      fotos.forEach(f => {
-        f.classList.toggle('on', f.dataset.k === ks[0]);
-        f.classList.toggle('dos', ks.length > 1 && f.dataset.k === ks[1]);
-      });
-    };
-    if (enScroll(cr, fn, medir)) cr.classList.add('vivo');
-  });
+  // ARTISTAS C · Créditos: desde la v11.1 en la web buena (secciones.js, [data-creditos]).
 
   // ---------- ARTISTAS D · Pases: se balancean al pasar el cursor o al tocarlos ----------
   $$('[data-pases]').forEach(ul => {

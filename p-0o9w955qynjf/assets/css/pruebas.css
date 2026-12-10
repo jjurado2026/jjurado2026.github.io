@@ -341,10 +341,7 @@
 .mu__caras > :first-child { margin-left: 0; }
 @media (max-width: 759px) { .mu__tag { font-size: .85rem; } }
 
-/* PROFESORES · RETRATOS: desde el 10-12-2026 no están en la home de pruebas. Juan: la referencia de Javier «era para
-   la página de la escuela». Viven en paginas.css (La escuela · Equipo docente); aquí solo el cambio a color. */
-html[data-p-retratos="color"] .rt .rt__color { opacity: 1; }
-html[data-p-retratos="color"] .rt .rt__gris { opacity: 0; }
+/* PROFESORES · RETRATOS: viven en paginas.css (La escuela · Equipo docente), en color desde la v11.1 (Juan). */
 
 /* =====================================================================
    MOVIMIENTO NUEVO (?mov=nuevo): pequeños detalles al pasar y al pulsar, sin bucles nuevos.
@@ -553,36 +550,7 @@ html[data-p-retratos="color"] .rt .rt__gris { opacity: 0; }
   .p-mueve .cmp__paso { opacity: 1; }
 }
 
-/* ---------- ARTISTAS C · Créditos ---------- */
-.cr__int { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(28px, 5vw, 96px); align-items: center; }
-.cr .cabeza { margin-bottom: clamp(16px, 3vh, 32px); }
-.cr__lista { margin: 0; padding: 0; list-style: none; }
-.cr__fila { display: grid; gap: 4px; padding: clamp(8px, 1.3vh, 14px) 0; }
-.cr__a { font-family: var(--f-display); font-weight: 800; font-size: clamp(1.9rem, 1.2rem + 2.2vw, 3.5rem); line-height: 1.02; color: var(--blanco); }
-.cr__con { color: var(--oro-texto); font-weight: 600; font-size: clamp(.9rem, .86rem + .2vw, 1rem); }
-.cr__fotos { position: relative; height: min(68svh, 620px); aspect-ratio: 4 / 5; justify-self: center; }
-.cr__foto { position: absolute; inset: 0; margin: 0; overflow: hidden; border-radius: var(--radio); background: var(--carbon); opacity: 0; transform: scale(.96); transition: opacity 420ms var(--salida), transform 700ms var(--salida); }
-.cr__foto img { width: 100%; height: 100%; object-fit: cover; }
-.cr__foto.on { opacity: 1; transform: none; }
-.cr__foto.dos { z-index: 2; opacity: 1; transform: translate(-30%, 34%) scale(.44); outline: 6px solid var(--negro); }
-.cr:not(.vivo) .cr__foto:first-child { opacity: 1; transform: none; }
-.cr.vivo .cr__fila { opacity: .26; transition: opacity 260ms var(--salida); }
-.cr.vivo .cr__fila.activa { opacity: 1; }
-.p-mueve .p-art-c.seccion { padding-block: 0; }
-.p-mueve .cr { height: calc(100svh + 210vh); }
-.p-mueve .cr__escena { position: sticky; top: 0; display: flex; align-items: center; height: 100svh; padding-top: var(--cab-alto); overflow: hidden; }
-.p-mueve .cr__int { width: 100%; }
-.p-mueve .cr__ventana { position: relative; height: clamp(240px, 46svh, 470px); overflow: hidden; -webkit-mask-image: linear-gradient(transparent, #000 24%, #000 76%, transparent); mask-image: linear-gradient(transparent, #000 24%, #000 76%, transparent); }
-.p-mueve .cr__lista { transform: translateY(var(--cr-y, 0px)); }
-@media (max-width: 899px) {
-  .cr__int { grid-template-columns: minmax(0, 1fr); gap: 14px; }
-  .cr__izq { display: contents; }
-  .cr .cabeza { order: 0; margin-bottom: 0; }
-  .cr__fotos { order: 1; height: 28svh; aspect-ratio: 4 / 5; }
-  .cr__ventana { order: 2; }
-  .p-mueve .cr__ventana { height: 34svh; }
-  .cr__fila { justify-items: center; text-align: center; }
-}
+/* ARTISTAS C · Créditos: desde el 10-12-2026 (v11.1) está en la web buena, con la foto fija de Maga Lion (paginas.css). */
 
 /* ---------- ARTISTAS D · Pases ---------- */
 .ps { --fila: clamp(240px, 20vw, 290px); --g: clamp(12px, 1.6vw, 24px); display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); grid-auto-rows: var(--fila); gap: 40px var(--g); margin: 0; padding: 0; list-style: none; }
