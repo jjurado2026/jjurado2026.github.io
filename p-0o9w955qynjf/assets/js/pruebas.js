@@ -7,12 +7,12 @@
   const $$ = (s, c = document) => [...c.querySelectorAll(s)];
   const reducido = matchMedia('(prefers-reduced-motion: reduce)');
   const fino = matchMedia('(hover: hover) and (pointer: fine)');
+  // 10-12-2026: el hero vuelve a ser el de la web buena («déjalo igual que estaba»); cursos (C mejorada), artistas (H · Red)
+  // y los retratos del equipo (en La escuela) ya están en la web buena. Quedan las demás opciones de artistas para comparar.
   const GRUPOS = {
-    hero: ['Hero', 'ventana', [['actual', 'Actual'], ['ventana', 'Ventana']]],
     secciones: ['Presentación, jam y método', 'nuevo', [['actual', 'Actual'], ['nuevo', 'Nuevas']]],
-    cursos: ['Cursos', 'a', [['actual', 'Actual'], ['a', 'A · Índice'], ['b', 'B · Discos'], ['c', 'C · Curva'], ['d', 'D · Baraja']]],
-    artistas: ['Artistas', 'c', [['actual', 'Actual'], ['c', 'C · Créditos'], ['d', 'D · Pases'], ['e', 'E · Paneles'], ['f', 'F · Gigante'], ['g', 'G · Carteles'], ['h', 'H · Red']]],
-    profes: ['Profesores', 'a', [['actual', 'Actual'], ['a', 'Retratos en b/n'], ['b', 'Retratos en color']]],
+    artistas: ['Artistas', 'actual', [['actual', 'H · Red (la de la web)'], ['c', 'C · Créditos'], ['d', 'D · Pases'], ['e', 'E · Paneles'], ['f', 'F · Gigante'], ['g', 'G · Carteles']]],
+    retratos: ['Retratos de La escuela', 'bn', [['bn', 'Blanco y negro'], ['color', 'Color']]],
     mov: ['Movimiento', 'nuevo', [['actual', 'Actual'], ['nuevo', 'Nuevo']]],
   };
   const valido = (g, v) => GRUPOS[g][2].some(o => o[0] === v);
@@ -54,7 +54,7 @@
   fijarIds();
 
   // ---------- Panel «Opciones» ----------
-  const grupos = Object.keys(GRUPOS).filter(g => g === 'mov' || document.querySelector(`[data-variante="${g}"]`));
+  const grupos = Object.keys(GRUPOS).filter(g => g === 'mov' || (g === 'retratos' ? !!document.querySelector('[data-equipo-rt]') : !!document.querySelector(`[data-variante="${g}"]`)));
   panel = document.createElement('div');
   panel.className = 'pp';
   panel.innerHTML = `<button class="pp__abre" type="button" aria-expanded="false" aria-controls="pp-caja" aria-label="Opciones de la web de pruebas" title="Opciones"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="16" cy="7" r="2.2" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="10" cy="17" r="2.2" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button>

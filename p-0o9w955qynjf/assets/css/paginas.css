@@ -2598,36 +2598,50 @@ html.con-luz { overflow: hidden; }
    verticales (formato historia) y, al pulsar una, un díptico: la carta va al
    centro y se abre la hoja con su ficha. Solo transform y opacity.
    ===================================================================== */
-.cartas-c { margin-top: clamp(8px, 1vw, 16px); }
+/* v11 · 10-12-2026 · Juan: «la opción C [Curva] pero mejorada, con texto dentro de la foto»; la escuela: los ocho
+   cursos a la vista a la vez. Las cartas forman una pantalla curva, cóncava: cada una se gira hacia el centro de
+   su fila y se adelanta según su sitio (--k), como si estuviesen en un cilindro de radio paso / --drad.
+   Ordenador: una fila de 8 · tableta: dos de 4 · móvil: cuatro de 2. Al entrar, la fila se curva una sola vez. */
+.cartas-c { container-type: inline-size; margin-top: clamp(14px, 2vw, 28px); }
 .cartas-c__fila {
+  --cols: 2; --hueco: 12px; --d: 15deg; --drad: .2618;
+  --ancho: calc((min(100cqi - 2 * var(--gutter), 1400px) - (var(--cols) - 1) * var(--hueco)) / var(--cols));
+  --paso: calc(var(--ancho) + var(--hueco));
   display: grid;
-  grid-auto-flow: column;
-  grid-auto-columns: clamp(150px, 42vw, 220px);
-  gap: 12px;
+  grid-template-columns: repeat(var(--cols), var(--ancho));
+  justify-content: center;
+  gap: 18px var(--hueco);
   margin: 0;
-  padding: 6px var(--gutter) 12px;
+  padding: 0 0 8px;
   list-style: none;
-  overflow-x: auto;
-  overscroll-behavior-x: contain;
-  scroll-snap-type: x mandatory;
-  scroll-padding-inline: var(--gutter);
-  scrollbar-width: none;
-  -webkit-overflow-scrolling: touch;
 }
-.cartas-c__fila::-webkit-scrollbar { display: none; }
-.cartas-c__fila > li { min-width: 0; scroll-snap-align: start; }
-.cartas-c__fila.arrastrando { scroll-snap-type: none; cursor: grabbing; }
-.cartas-c__fila.arrastrando .carta-c { cursor: grabbing; }
+.cartas-c__fila > li { --k: var(--k2); min-width: 0; }
+@media (min-width: 700px) {
+  .cartas-c__fila { --cols: 4; --hueco: 14px; --d: 11deg; --drad: .192; row-gap: 26px; }
+  .cartas-c__fila > li { --k: var(--k4); }
+}
 @media (min-width: 1200px) {
-  .cartas-c__fila {
-    grid-auto-flow: row;
-    grid-template-columns: repeat(8, minmax(0, 1fr));
-    gap: 14px;
-    max-width: 1560px;
-    margin-inline: auto;
-    padding-inline: max(var(--gutter), 2.5vw);
-    overflow: visible;
-  }
+  .cartas-c__fila { --cols: 8; --d: 8deg; --drad: .1396; }
+  .cartas-c__fila > li { --k: var(--k8); }
+}
+/* El ángulo de cada carta y lo que se adelanta (z). Cada carta lleva su propia perspectiva, así que al adelantarse
+   crece lo mismo que estrecha al girar: no hace falta acercarlas al centro y no se pisan. */
+.cartas-c__fila > li {
+  --a: calc(var(--k) * var(--d));
+  --z: calc((1 - cos(var(--a))) / var(--drad) * var(--paso));
+  --curva: perspective(calc(var(--paso) * 7)) translate3d(0, 0, var(--z)) rotateY(calc(var(--a) * -1));
+}
+.cartas-c__fila > li > .carta-c { transform: var(--curva); }
+.js:not(.ss) .cartas-c__fila[data-revela] { opacity: 1; transform: none; }
+.js:not(.ss) .cartas-c__fila[data-revela]:not(.visto) > li > .carta-c { opacity: 0; }
+.js:not(.ss) .cartas-c__fila[data-revela].visto > li > .carta-c {
+  animation: carta-curva 1150ms var(--muelle) backwards;
+  animation-delay: calc(120ms + max(var(--k), var(--k) * -1) * 85ms);
+}
+.cartas-c__fila.al-instante > li > .carta-c { animation: none !important; }
+@keyframes carta-curva {
+  from { opacity: 0; transform: perspective(calc(var(--paso) * 7)) translate3d(0, 34px, 0) rotateY(0deg); }
+  40% { opacity: 1; }
 }
 
 .carta-c {
@@ -2639,30 +2653,44 @@ html.con-luz { overflow: hidden; }
   overflow: hidden;
   isolation: isolate;
   border: 0;
-  border-radius: 16px;
+  border-radius: 14px;
   background: var(--carbon);
   color: var(--crudo);
   cursor: pointer;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, .35), 0 26px 44px -24px rgba(0, 0, 0, .9);
   -webkit-tap-highlight-color: transparent;
+  backface-visibility: hidden;
 }
 .carta-c img { width: 100%; height: 100%; object-fit: cover; transition: transform 900ms var(--salida); -webkit-user-drag: none; user-select: none; pointer-events: none; }
-.carta-c::after { content: ""; position: absolute; inset: 0; z-index: 0; background: linear-gradient(180deg, rgba(19, 19, 19, .28), rgba(19, 19, 19, 0) 22%, rgba(19, 19, 19, 0) 50%, rgba(19, 19, 19, .9)); pointer-events: none; }
-.carta-c__n {
+.carta-c::after {
+  content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none;
+  background: linear-gradient(180deg, rgba(19, 19, 19, .3), rgba(19, 19, 19, 0) 20%, rgba(19, 19, 19, 0) 42%, rgba(19, 19, 19, .72) 68%, rgba(19, 19, 19, .94));
+  transition: opacity 520ms var(--salida);
+}
+.carta-c__txt {
   position: absolute;
-  left: 10px; right: 10px; bottom: 16px;
+  left: 12px; right: 12px; bottom: 16px;
   z-index: 1;
   display: grid;
   justify-items: center;
-  gap: 10px;
-  font-family: var(--f-display);
-  font-weight: 800;
-  font-size: clamp(1rem, .92rem + .3vw, 1.2rem);
-  line-height: 1.12;
+  gap: 8px;
   text-align: center;
-  text-wrap: balance;
   transition: transform 520ms var(--muelle);
 }
-.carta-c__n::after { content: ""; width: 38px; height: 2px; border-radius: 2px; background: var(--oro); transform: scaleX(.35); transition: transform 520ms var(--muelle); }
+.carta-c__n {
+  display: grid;
+  justify-items: center;
+  gap: 9px;
+  font-family: var(--f-display);
+  font-weight: 800;
+  font-size: clamp(1.05rem, .62rem + 1.9cqi, 1.32rem);
+  line-height: 1.1;
+  text-wrap: balance;
+}
+.carta-c__n::after { content: ""; width: 34px; height: 2px; border-radius: 2px; background: var(--oro); transform: scaleX(.4); transition: transform 520ms var(--muelle); }
+.carta-c__con { display: grid; gap: 2px; font-family: var(--f-texto); font-weight: 600; font-size: .8rem; line-height: 1.3; color: var(--crudo); text-wrap: balance; }
+@media (min-width: 1200px) { .carta-c__con { font-size: clamp(.74rem, .5rem + .9cqi, .84rem); } }
+@media (min-width: 700px) and (max-width: 1199px) { .carta-c__n { font-size: clamp(1.1rem, .8rem + 1.3cqi, 1.4rem); } .carta-c__con { font-size: .84rem; } }
 .carta-c__mas {
   position: absolute;
   top: 10px; right: 10px;
@@ -2675,14 +2703,15 @@ html.con-luz { overflow: hidden; }
   background: rgba(19, 19, 19, .5);
   transition: transform 520ms var(--muelle);
 }
-.carta-c:is(:hover, :focus-visible) img { transform: scale(1.07); }
-.carta-c:is(:hover, :focus-visible) .carta-c__n { transform: translateY(-4px); }
+.carta-c:is(:hover, :focus-visible) img { transform: scale(1.06); }
+.carta-c:is(:hover, :focus-visible)::after { opacity: .82; }
+.carta-c:is(:hover, :focus-visible) .carta-c__txt { transform: translateY(-4px); }
 .carta-c:is(:hover, :focus-visible) .carta-c__n::after { transform: none; }
 .carta-c:is(:hover, :focus-visible) .carta-c__mas { transform: rotate(90deg); border-color: var(--oro); color: var(--oro); }
 .carta-c:focus-visible { outline: 2px solid var(--oro); outline-offset: 3px; }
 .carta-c:active img { transform: scale(1.02); }
 /* Mientras su copia vuela al díptico, la carta de la fila no se ve */
-.carta-c.fuera { opacity: 0; }
+.carta-c.fuera { opacity: 0 !important; }
 /* Táctil: la raya de oro, entera desde el principio (invita a tocar) */
 @media (hover: none) { .carta-c__n::after { transform: none; } }
 
@@ -2774,9 +2803,112 @@ html.con-luz { overflow: hidden; }
   .diptico__cerrar { top: 12px; right: 12px; width: 44px; height: 44px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .carta-c img, .carta-c__n, .carta-c__n::after, .carta-c__mas, .diptico__tapa, .diptico__hoja { transition: none; }
+  .carta-c img, .carta-c__txt, .carta-c__n::after, .carta-c__mas, .carta-c::after, .diptico__tapa, .diptico__hoja { transition: none; }
 }
 .diptico__flecha[data-diptico-paso="-1"]:hover svg { transform: translateX(-3px); }
 .diptico__flecha[data-diptico-paso="1"]:hover svg { transform: translateX(3px); }
 /* v10.9.1 · Antes de un salto a una sección se pintan todas, para que caiga donde toca (main.js) */
 html.cv-fuera main > section, html.cv-fuera main > article { content-visibility: visible; }
+
+/* =====================================================================
+   v11 · 10-12-2026 · PORTADA · ARTISTAS · RED
+   De la web de pruebas (opción H). Lo que pidió la escuela: unos doce, en dos
+   columnas y todos a la vista siempre. Los profes en el centro, unidos con
+   sus artistas por líneas (secciones.js las dibuja); al pasar o tocar un nombre
+   se encienden sus uniones. Las líneas entran una vez; nada más se mueve.
+   ===================================================================== */
+.rd { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .7fr) minmax(0, 1fr); align-items: stretch; gap: 0 clamp(40px, 7vw, 120px); max-width: 1240px; margin: clamp(8px, 1.4vw, 20px) auto 0; }
+.rd__lineas { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.rd__lineas path { fill: none; stroke: rgba(241, 233, 214, .3); stroke-width: 1.4; opacity: 0; transition: opacity 700ms var(--salida), stroke 240ms var(--salida); }
+.rd.visto .rd__lineas path { opacity: 1; transition-delay: calc(var(--i, 0) * 50ms), 0s; }
+.rd.al-instante .rd__lineas path { transition: none; }
+.rd.foco .rd__lineas path { opacity: .14; transition-delay: 0s; }
+.rd.foco .rd__lineas path.on { stroke: var(--oro-texto); stroke-width: 2.2; opacity: 1; }
+.rd__col, .rd__centro { display: grid; margin: 0; padding: 0; list-style: none; }
+.rd__col { align-content: space-between; gap: 8px; }
+.rd__col--izq { justify-items: end; text-align: right; }
+.rd__col--der { justify-items: start; }
+.rd__ab, .rd__pb { padding: 4px 0; border: 0; background: none; color: var(--crudo); font: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; transition: color 220ms var(--salida), opacity 220ms var(--salida); }
+.rd__ab { font-family: var(--f-display); font-weight: 800; font-size: clamp(1.25rem, .85rem + 1.2vw, 2.1rem); line-height: 1.1; text-align: inherit; }
+.rd__ab:focus-visible, .rd__pb:focus-visible { outline: 2px solid var(--oro-texto); outline-offset: 4px; border-radius: 6px; }
+.rd__ab:active, .rd__pb:active { opacity: .75; }
+.rd.foco .rd__a:not(.on) .rd__ab { opacity: .38; }
+.rd__a.on .rd__ab { color: var(--oro-texto); }
+.rd__centro { gap: clamp(10px, 1.6vh, 16px); justify-items: center; align-content: space-between; }
+.rd__pb { display: grid; justify-items: center; gap: 6px; font-size: .92rem; font-weight: 600; }
+.rd__pb img { width: 62px; height: 62px; border: 2px solid transparent; border-radius: 50%; object-fit: cover; transition: border-color 220ms var(--salida), transform 420ms var(--muelle); }
+.rd__p.on .rd__pb img { border-color: var(--oro-texto); transform: scale(1.08); }
+.rd.foco .rd__p:not(.on) .rd__pb { opacity: .42; }
+@media (max-width: 699px) {
+  .rd { grid-template-columns: auto minmax(0, 1fr); gap: 0 40px; }
+  .rd__centro { grid-column: 1; grid-row: 1 / 3; gap: 22px; align-content: center; }
+  .rd__col--izq { grid-column: 2; grid-row: 1; justify-items: start; text-align: left; }
+  .rd__col--der { grid-column: 2; grid-row: 2; margin-top: clamp(8px, 1.8vh, 18px); }
+  .rd__pb { font-size: .8rem; }
+  .rd__pb img { width: 52px; height: 52px; }
+}
+
+/* =====================================================================
+   v11 · 10-12-2026 · LA ESCUELA · EQUIPO DOCENTE EN RETRATOS
+   Juan: la referencia que pasó Javier (weareuo.com, sin copiarla) era para esta
+   página. Retratos en blanco y negro que toman color al pasar; debajo del nombre,
+   lo que da; dentro, con quién ha tocado. Pulsar uno abre su ficha debajo.
+   5 + 4 en el ordenador (la novena es la sesión de prueba), 3 + 3 + 3 en tableta,
+   de dos en dos en el móvil (la prueba, a lo ancho).
+   ===================================================================== */
+.equipo-p .cabeza { margin-bottom: clamp(30px, 4vw, 56px); }
+.rt { --rt-g: clamp(14px, 2vw, 28px); display: flex; flex-wrap: wrap; justify-content: center; gap: clamp(30px, 4vw, 56px) var(--rt-g); margin: 0; padding: 0; list-style: none; }
+.rt__item { display: grid; grid-template-rows: auto auto 1fr; flex: 0 0 calc((100% - var(--rt-g)) / 2); min-width: 0; }
+@media (min-width: 600px) { .rt__item { flex-basis: calc((100% - 2 * var(--rt-g)) / 3); } }
+@media (min-width: 1200px) { .rt__item { flex-basis: calc((100% - 4 * var(--rt-g)) / 5); } }
+.rt__carta {
+  position: relative; display: block; width: 100%; aspect-ratio: 4 / 5; padding: 0; overflow: hidden; isolation: isolate;
+  border: 0; border-radius: var(--radio); background: var(--carbon); color: var(--crudo); font: inherit; text-align: left; cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.rt__carta:focus-visible { outline: 2px solid var(--oro-texto); outline-offset: 4px; }
+.rt__foto, .rt__foto img { position: absolute; inset: 0; width: 100%; height: 100%; }
+.rt__foto img { object-fit: cover; transition: opacity 560ms var(--salida), transform 1000ms var(--salida); }
+.rt__gris { filter: grayscale(1) contrast(1.06) brightness(.9); }
+.rt__color { opacity: 0; }
+.rt__velo { position: absolute; inset: 0; background: linear-gradient(to top, rgba(19, 19, 19, .94) 0%, rgba(19, 19, 19, .78) 40%, rgba(19, 19, 19, .12) 74%, rgba(19, 19, 19, 0)); opacity: 0; transition: opacity 420ms var(--salida); }
+.rt__dorso { position: absolute; right: 0; bottom: 0; left: 0; display: grid; gap: 10px; padding: clamp(14px, 1.6vw, 24px); opacity: 0; transform: translateY(16px); transition: opacity 300ms var(--salida), transform 600ms var(--muelle); }
+.rt__grande { font-family: var(--f-display); font-style: italic; font-weight: 700; font-size: clamp(1.35rem, 1rem + 1vw, 2.1rem); line-height: 1; color: var(--oro-texto); }
+.rt__con { color: var(--crudo); font-size: clamp(.8rem, .76rem + .15vw, .9rem); line-height: 1.55; }
+.rt__con strong { color: var(--blanco); }
+.rt__ini {
+  position: absolute; inset: 0; display: grid; place-items: center; background: var(--carbon);
+  font-family: var(--f-display); font-weight: 800; font-size: clamp(3rem, 2.2rem + 3vw, 5.4rem); color: var(--oro-texto);
+  transition: transform 1000ms var(--salida);
+}
+.rt__carta:is(:hover, :focus-visible, [aria-pressed="true"]) .rt__color { opacity: 1; }
+.rt__carta:is(:hover, :focus-visible, [aria-pressed="true"]) img, .rt__carta--ini:is(:hover, :focus-visible, [aria-pressed="true"]) .rt__ini { transform: scale(1.03); }
+.rt__carta:is(:hover, :focus-visible, [aria-pressed="true"]) .rt__velo { opacity: 1; }
+.rt__carta:is(:hover, :focus-visible, [aria-pressed="true"]) .rt__dorso { opacity: 1; transform: none; }
+.rt__carta:active img { transform: scale(1.01); }
+.rt__nombre { margin-top: 16px; font-family: var(--f-display); font-weight: 800; font-size: clamp(1.15rem, 1rem + .5vw, 1.55rem); line-height: 1.1; color: var(--blanco); transition: color 220ms var(--salida); }
+.rt__item:has(.rt__carta:is(:hover, [aria-pressed="true"])) .rt__nombre { color: var(--oro-texto); }
+.rt__rol { margin-top: 6px; color: var(--texto-suave); font-size: .9rem; line-height: 1.45; }
+.rt__carta--prueba { display: grid; align-content: center; justify-items: center; gap: 16px; padding: clamp(18px, 2vw, 28px); background: var(--verde); text-align: center; cursor: default; }
+.rt__prueba-t { font-family: var(--f-display); font-weight: 800; font-size: clamp(1.7rem, 1.2rem + 1.3vw, 2.5rem); line-height: 1.02; color: var(--blanco); }
+.rt__prueba-t em { font-weight: 700; color: var(--oro-texto); }
+.rt__prueba-d { color: #d3dccb; font-size: .95rem; line-height: 1.6; text-wrap: balance; }
+.rt__carta--prueba .boton { padding-inline: 18px; font-size: .9rem; }
+@media (max-width: 599px) {
+  .rt__item--prueba { flex-basis: 100%; }
+  .rt__carta--prueba { aspect-ratio: auto; padding-block: 30px; }
+  .rt__item--prueba .rt__nombre, .rt__item--prueba .rt__rol { text-align: center; }
+  .rt__dorso { gap: 6px; }
+  .rt__con { font-size: .76rem; line-height: 1.45; }
+}
+/* La ficha del profe elegido, debajo: galería a un lado e información al otro */
+.equipo-p__ficha { margin-top: clamp(48px, 6vw, 88px); padding-top: clamp(40px, 5vw, 72px); border-top: 1px solid var(--linea); }
+@media (min-width: 960px) {
+  /* .profe-p--texto pone una sola columna con !important (v10.x): aquí hacen falta dos */
+  .equipo-p__ficha .profe-p.profe-p--gal { grid-template-columns: minmax(0, 1.12fr) minmax(0, .88fr) !important; align-items: start; column-gap: clamp(36px, 4.4vw, 72px); }
+  /* Las bios largas (Jorge, Maga) miden el doble que la galería: la galería se queda a la vista mientras se lee;
+     una bio más corta que la galería se centra a su lado */
+  .equipo-p__ficha .gal--profe { position: sticky; top: calc(var(--cab-alto) + 28px); }
+  .equipo-p__ficha .profe-p__info { align-self: center; }
+}
+@media (prefers-reduced-motion: reduce) { .rt__foto img, .rt__velo, .rt__dorso, .rt__ini { transition: none; } }

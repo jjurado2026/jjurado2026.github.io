@@ -626,3 +626,82 @@
     }
   });
 })();
+
+/* Reggae School Madrid — v11 · Portada: artistas en red (10-12-2026)
+   Los doce artistas en dos columnas y los profes en el centro. Las líneas se dibujan con la posición real de cada
+   nombre (y se redibujan al cambiar el tamaño). Pasar o enfocar un nombre enciende sus uniones; tocarlo las deja
+   fijas hasta tocar otra vez o fuera. Las líneas entran una vez, al llegar bajando; si se llega desde abajo o con
+   un ancla, ya están puestas. */
+(() => {
+  'use strict';
+  const rd = document.querySelector('[data-red]');
+  if (!rd) return;
+  const $ = (s, c = document) => c.querySelector(s);
+  const $$ = (s, c = document) => [...c.querySelectorAll(s)];
+  const quieto = document.documentElement.classList.contains('ss') || window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const svg = $('.rd__lineas', rd);
+  const arts = $$('.rd__a', rd);
+  const profes = Object.fromEntries($$('.rd__p', rd).map((p) => [p.dataset.k, p]));
+  let lineas = [], fijo = null;
+  const encender = (sel) => {
+    rd.classList.toggle('foco', !!sel);
+    const ks = new Set(), as = new Set();
+    if (sel && sel.a != null) { as.add(sel.a); arts[sel.a].dataset.profes.split(' ').forEach((k) => ks.add(k)); }
+    if (sel && sel.k) { ks.add(sel.k); arts.forEach((a, i) => { if (a.dataset.profes.split(' ').includes(sel.k)) as.add(i); }); }
+    arts.forEach((a, i) => a.classList.toggle('on', as.has(i)));
+    Object.entries(profes).forEach(([k, p]) => p.classList.toggle('on', ks.has(k)));
+    lineas.forEach((l) => l.classList.toggle('on', !!sel && (sel.a != null ? +l.dataset.a === sel.a : l.dataset.k === sel.k)));
+  };
+  const dibujar = () => {
+    if (!rd.getClientRects().length) return;
+    const R = rd.getBoundingClientRect();
+    let html = '', i = 0;
+    arts.forEach((a, ia) => {
+      const b = $('.rd__ab', a).getBoundingClientRect();
+      a.dataset.profes.split(' ').forEach((k) => {
+        const p = profes[k];
+        if (!p) return;
+        const f = $('img', p).getBoundingClientRect();
+        const izq = b.left + b.width / 2 < f.left + f.width / 2;
+        const x1 = (izq ? b.right + 12 : b.left - 12) - R.left, y1 = b.top + b.height / 2 - R.top;
+        const x2 = (izq ? f.left - 8 : f.right + 8) - R.left, y2 = f.top + f.height / 2 - R.top;
+        const mx = (x1 + x2) / 2;
+        html += `<path d="M${x1.toFixed(1)} ${y1.toFixed(1)}C${mx.toFixed(1)} ${y1.toFixed(1)} ${mx.toFixed(1)} ${y2.toFixed(1)} ${x2.toFixed(1)} ${y2.toFixed(1)}" style="--i:${i++}" data-a="${ia}" data-k="${k}"/>`;
+      });
+    });
+    svg.setAttribute('viewBox', `0 0 ${R.width.toFixed(1)} ${R.height.toFixed(1)}`);
+    svg.innerHTML = html;
+    lineas = $$('path', svg);
+    encender(fijo);
+  };
+  const atar = (b, sel, igual) => {
+    b.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') encender(sel); });
+    b.addEventListener('pointerleave', () => encender(fijo));
+    b.addEventListener('focus', () => encender(sel));
+    b.addEventListener('blur', () => encender(fijo));
+    b.addEventListener('click', () => { fijo = fijo && igual(fijo) ? null : sel; encender(fijo); });
+  };
+  arts.forEach((a, i) => atar($('.rd__ab', a), { a: i }, (f) => f.a === i));
+  Object.entries(profes).forEach(([k, p]) => atar($('.rd__pb', p), { k }, (f) => f.k === k));
+  document.addEventListener('pointerdown', (e) => { if (fijo && !rd.contains(e.target)) { fijo = null; encender(null); } });
+  dibujar();
+  let espera = 0;
+  window.addEventListener('resize', () => { cancelAnimationFrame(espera); espera = requestAnimationFrame(dibujar); });
+  if (document.fonts) document.fonts.ready.then(dibujar);
+  window.addEventListener('load', dibujar);
+  // Las fotos de los profes llegan tarde (loading=lazy): al cargar, se redibuja por si cambian de sitio
+  $$('img', rd).forEach((im) => { if (!im.complete) im.addEventListener('load', dibujar, { once: true }); });
+  if (quieto || !('IntersectionObserver' in window)) { rd.classList.add('visto'); return; }
+  const io = new IntersectionObserver((es) => {
+    const e = es.find((x) => x.isIntersecting);
+    if (!e) return;
+    dibujar();
+    if (e.boundingClientRect.top < 0) {
+      rd.classList.add('al-instante');
+      requestAnimationFrame(() => requestAnimationFrame(() => rd.classList.remove('al-instante')));
+    }
+    rd.classList.add('visto');
+    io.disconnect();
+  }, { rootMargin: '0px 0px -12% 0px' });
+  io.observe(rd);
+})();

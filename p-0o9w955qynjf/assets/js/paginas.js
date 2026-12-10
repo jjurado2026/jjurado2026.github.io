@@ -291,6 +291,29 @@
     }, 12800);
   });
 
+  /* ---------- v11 · La escuela: los retratos del equipo eligen la ficha de debajo ----------
+     Pulsar un retrato enseña su ficha (galería e información) y, si queda fuera de la vista, la trae.
+     Un vídeo que suena en la ficha que se cierra, se para. */
+  $$('[data-equipo-rt]').forEach((rt) => {
+    const bs = $$('button.rt__carta', rt);
+    const fichas = bs.map((b) => document.getElementById(b.getAttribute('aria-controls')));
+    const elegir = (i, traer) => {
+      bs.forEach((b, j) => {
+        const si = j === i, f = fichas[j];
+        b.setAttribute('aria-pressed', String(si));
+        if (!f) return;
+        if (!si && !f.hidden && window.RSMVideos) window.RSMVideos.apagar(f);
+        f.hidden = !si;
+      });
+      const f = fichas[i];
+      if (!traer || !f) return;
+      const r = f.getBoundingClientRect();
+      if (r.top > window.innerHeight * .55 || r.top < 0) f.scrollIntoView({ behavior: reducido.matches ? 'auto' : 'smooth', block: 'start' });
+    };
+    bs.forEach((b, i) => b.addEventListener('click', () => elegir(i, true)));
+    elegir(0, false);
+  });
+
   /* ---------- Tiras de fotos (data-carril): avanzan solas cada dos compases ----------
      v10.4: las tiras del estudio llevan debajo dos flechas centradas, como las opiniones. Tras usarlas, la
      tira espera 12 s antes de volver a pasar sola. */
