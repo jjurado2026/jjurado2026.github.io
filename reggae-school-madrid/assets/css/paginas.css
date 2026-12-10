@@ -2811,58 +2811,83 @@ html.con-luz { overflow: hidden; }
 html.cv-fuera main > section, html.cv-fuera main > article { content-visibility: visible; }
 
 /* =====================================================================
-   v11.1 · 10-12-2026 · PORTADA · ARTISTAS · CRÉDITOS
-   Opción C de la web de pruebas, la que eligió Juan. Al bajar, la sección se
-   queda quieta y los doce nombres suben como los créditos de un disco; se
-   enciende el del centro. Una sola foto y fija, como la de la Vermut Reggae
-   Jam: Maga Lion (lo pidió Juan). Sin movimiento (reducir movimiento,
-   capturas o sin JS) la lista se ve entera y la foto acompaña a su lado.
+   v12 · 10-12-2026 · PORTADA · ARTISTAS · CRÉDITOS (sobre la v11.1)
+   Juan: «alinea la sección a la izquierda y cambia la foto; me gusta así,
+   pero le falta algo». Al bajar, la escena se queda quieta y los doce
+   nombres suben como los créditos de un disco, a la izquierda. La foto es un
+   directo de festival, a sangre por la derecha y de arriba abajo. Cada
+   artista lleva la cara del profe que tocó con él; un cabezal de oro marca
+   el nombre que pasa y un contador dice por cuál vas. Sin movimiento
+   (reducir movimiento, capturas o sin JS) la lista se ve entera.
    ===================================================================== */
 main > section.artistas { content-visibility: visible; }
-.cr__int { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(28px, 5vw, 96px); align-items: center; }
-.cr .cabeza { margin-bottom: clamp(16px, 3vh, 32px); }
+.artistas.seccion { padding-block: 0; }
+.cr { --cr-foto: clamp(360px, 40vw, 680px); --cr-hueco: clamp(40px, 5vw, 88px); --cr-margen: max(var(--gutter), (100vw - var(--ancho)) / 2); }
+.cr__escena { position: relative; padding-block: var(--seccion); }
+.cr .cabeza { justify-items: start; margin-bottom: clamp(18px, 3vh, 34px); text-align: left; }
+.cr .cabeza .cabeza__guia { justify-self: start; }
 .cr__lista { margin: 0; padding: 0; list-style: none; }
-.cr__fila { display: grid; justify-items: center; gap: 4px; padding: clamp(8px, 1.3vh, 14px) 0; text-align: center; }
-.cr__a { font-family: var(--f-display); font-weight: 800; font-size: clamp(1.9rem, 1.2rem + 2.2vw, 3.5rem); line-height: 1.02; color: var(--blanco); text-wrap: balance; }
-.cr__con { color: var(--oro-texto); font-weight: 600; font-size: clamp(.9rem, .86rem + .2vw, 1rem); line-height: 1.35; }
-.cr__foto { position: relative; justify-self: center; width: min(100%, calc(min(68svh, 620px) * .8)); aspect-ratio: 4 / 5; margin: 0; overflow: hidden; border-radius: var(--radio); background: var(--carbon); }
-.cr__foto img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; transition: transform 1400ms var(--salida); }
-.cr__foto:hover img { transform: scale(1.04); }
-/* Quieta: la foto acompaña a la lista mientras se baja */
+.cr__fila { display: grid; justify-items: start; gap: 8px; padding: clamp(9px, 1.4vh, 15px) 0; }
+.cr__a { position: relative; display: block; font-family: var(--f-display); font-weight: 800; font-size: clamp(2rem, 1.15rem + 2.5vw, 3.6rem); line-height: 1; color: var(--blanco); text-wrap: balance; }
+.cr__con { display: flex; align-items: center; gap: 10px; color: var(--oro-texto); font-weight: 600; font-size: clamp(.92rem, .88rem + .2vw, 1.02rem); line-height: 1.3; }
+.cr__caras { display: inline-flex; flex: none; }
+.cr__caras img { width: 30px; height: 30px; border: 2px solid var(--verde); border-radius: 50%; object-fit: cover; background: var(--verde-3); }
+.cr__caras img + img { margin-left: -9px; }
+.cr__cuenta { display: none; }
+
+/* La foto: a sangre por la derecha, de arriba abajo de la sección; el pie, sobre un velo solo donde está el texto */
+.cr__foto { position: relative; margin: 0; overflow: clip; background: var(--verde-3); }
+.cr__foto img { width: 100%; height: 100%; object-fit: cover; object-position: 46% 30%; transform: scale(calc(1.02 + var(--cr-p, 0) * .06)); transform-origin: 50% 35%; }
+.js:not(.ss) .cr__foto[data-revela] { opacity: 1; transform: none; }
+.js:not(.ss) .cr__foto[data-revela]:not(.visto) img { opacity: 0; transform: scale(1.12); }
+.js:not(.ss) .cr__foto[data-revela].visto img { transition: opacity 900ms var(--salida), transform 900ms var(--salida); }
+.cr__pie { position: absolute; right: 0; bottom: 0; left: 0; display: grid; gap: 2px; padding: clamp(48px, 7vh, 90px) clamp(18px, 2.2vw, 32px) clamp(16px, 2.4vh, 28px); background: linear-gradient(to top, rgba(19, 19, 19, .82), rgba(19, 19, 19, .42) 55%, rgba(19, 19, 19, 0)); color: var(--crudo); font-size: .92rem; font-weight: 600; line-height: 1.4; }
+.cr__credito { font-size: .78rem; font-weight: 400; color: var(--gris-1); }
+
+/* Ordenador y tableta en horizontal: la foto ocupa la franja derecha entera */
 @media (min-width: 1200px), (min-width: 900px) and (orientation: landscape) {
-  .cr:not(.vivo) .cr__int { align-items: start; }
-  .cr:not(.vivo) .cr__foto { position: sticky; top: calc(var(--cab-alto) + 28px); }
+  .cr__int { display: grid; grid-template-columns: minmax(0, 1fr) calc(var(--cr-foto) - var(--cr-margen) + var(--cr-hueco)); }
+  .cr__foto { position: absolute; top: 0; right: 0; bottom: 0; width: var(--cr-foto); }
+  .cr:not(.vivo) .cr__foto img { position: sticky; top: 0; height: min(100%, 100svh); }
 }
+
 /* Con movimiento: la escena se fija y la lista pasa por la ventana (secciones.js) */
-.artistas.seccion:has(.cr.vivo) { padding-block: 0; }
 .cr.vivo { height: calc(100svh + 210vh); }
-.cr.vivo .cr__escena { position: sticky; top: 0; display: flex; align-items: center; height: 100svh; padding-top: var(--cab-alto); overflow: hidden; }
+.cr.vivo .cr__escena { position: sticky; top: 0; display: flex; align-items: center; height: 100svh; padding-block: calc(var(--cab-alto) + 8px) 0; overflow: hidden; }
 .cr.vivo .cr__int { width: 100%; }
 .cr.vivo .cr__ventana {
-  position: relative; height: clamp(240px, 46svh, 470px); overflow: hidden;
-  -webkit-mask-image: linear-gradient(transparent, #000 24%, #000 76%, transparent);
-  mask-image: linear-gradient(transparent, #000 24%, #000 76%, transparent);
+  position: relative; height: clamp(240px, 44svh, 460px); margin-left: -30px; padding-left: 30px; overflow: hidden;
+  -webkit-mask-image: linear-gradient(transparent, #000 22%, #000 78%, transparent);
+  mask-image: linear-gradient(transparent, #000 22%, #000 78%, transparent);
 }
 .cr.vivo .cr__lista { transform: translateY(var(--cr-y, 0px)); }
-.cr.vivo .cr__fila { opacity: .28; transition: opacity 260ms var(--salida); }
+.cr.vivo .cr__fila { opacity: .26; transition: opacity 320ms var(--salida); }
 .cr.vivo .cr__fila.activa { opacity: 1; }
-/* Móvil y tableta en vertical: una columna, la foto entre el título y la lista */
+.cr.vivo .cr__a::before { content: ""; position: absolute; top: .08em; bottom: .04em; left: -30px; width: 4px; border-radius: 2px; background: var(--oro); transform: scaleY(0); transform-origin: 50% 100%; transition: transform 420ms var(--salida); }
+.cr.vivo .cr__fila.activa .cr__a::before { transform: none; }
+.cr.vivo .cr__cuenta { display: flex; align-items: baseline; gap: 10px; margin-top: clamp(10px, 2vh, 22px); font-family: var(--f-mono); line-height: 1; }
+.cr__n { font-size: clamp(1.3rem, 1.1rem + .6vw, 1.7rem); font-weight: 600; color: var(--oro-texto); font-variant-numeric: tabular-nums; }
+.cr__de { font-size: .78rem; color: var(--crudo); }
+
+/* Móvil y tableta en vertical: una columna; la foto a sangre entre el título y la lista */
 @media (max-width: 899px), (max-width: 1199px) and (orientation: portrait) {
-  .cr__int { grid-template-columns: minmax(0, 1fr); gap: 14px; }
-  .cr__izq { display: contents; }
-  .cr .cabeza { order: 0; margin-bottom: 0; }
-  .cr__foto { order: 1; width: min(72%, 300px); }
-  .cr__ventana { order: 2; }
-  .cr.vivo .cr__foto { width: calc(28svh * .8); }
-  .cr.vivo .cr__ventana { height: 34svh; }
+  .cr__foto { margin-inline: calc(var(--gutter) * -1); aspect-ratio: 16 / 10; }
+  .cr__foto + .cr__ventana { margin-top: clamp(16px, 3vh, 28px); }
+  .cr__pie { padding: 40px var(--gutter) 12px; font-size: .84rem; }
+  .cr.vivo .cr__escena { align-items: flex-start; padding-top: calc(var(--cab-alto) + 18px); }
+  .cr.vivo .cr__foto { aspect-ratio: auto; height: 24svh; }
+  .cr.vivo .cr__ventana { height: 36svh; margin-left: calc(var(--gutter) * -1); padding-left: var(--gutter); }
+  .cr.vivo .cr__a::before { left: calc(var(--gutter) * -1); width: 3px; }
+  .cr.vivo .cabeza { margin-bottom: 14px; }
 }
 @media (min-width: 600px) and (max-width: 1199px) and (orientation: portrait) {
-  .cr.vivo .cr__foto { width: calc(32svh * .8); }
+  .cr.vivo .cr__foto { height: 28svh; }
 }
 @media (max-width: 899px) and (max-height: 720px) {
-  .cr.vivo .cr__foto { width: calc(23svh * .8); }
-  .cr.vivo .cr__ventana { height: 31svh; }
+  .cr.vivo .cr__foto { height: 20svh; }
+  .cr.vivo .cr__ventana { height: 33svh; }
 }
+@media (prefers-reduced-motion: reduce) { .cr__foto img { transform: none !important; transition: none !important; } }
 
 /* =====================================================================
    v11 · 10-12-2026 · LA ESCUELA · EQUIPO DOCENTE EN RETRATOS
@@ -2925,3 +2950,90 @@ main > section.artistas { content-visibility: visible; }
   .equipo-p__ficha .profe-p__info { align-self: center; }
 }
 @media (prefers-reduced-motion: reduce) { .rt__foto img, .rt__velo, .rt__dorso, .rt__ini { transition: none; } }
+
+/* =====================================================================
+   v12 · 10-12-2026 · PORTADA · CURSOS
+   Juan: «quitaría el nombre del profe, ahí no aporta nada, y pondría algo de
+   más valor». Cada carta dice lo que se aprende (de su propio texto del
+   curso); los profes siguen en el díptico. El texto, a la izquierda y sin la
+   raya. Al pasar por una carta, se adelanta y las demás se apagan.
+   ===================================================================== */
+.carta-c { transition: transform 620ms var(--muelle), opacity 420ms var(--salida); }
+.carta-c::after { background: linear-gradient(180deg, rgba(19, 19, 19, .28), rgba(19, 19, 19, 0) 18%, rgba(19, 19, 19, 0) 46%, rgba(19, 19, 19, .78) 72%, rgba(19, 19, 19, .95)); }
+.carta-c__txt { left: clamp(12px, 1cqi, 16px); right: clamp(12px, 1cqi, 16px); bottom: clamp(14px, 1.3cqi, 18px); justify-items: start; gap: 6px; text-align: left; }
+.carta-c__n { justify-items: start; gap: 0; font-size: clamp(1.1rem, .62rem + 2cqi, 1.4rem); line-height: 1.04; }
+.carta-c__n::after { display: none; }
+.carta-c__que { color: var(--oro-texto); font-family: var(--f-texto); font-weight: 600; font-size: .8rem; line-height: 1.3; text-wrap: balance; }
+@media (min-width: 1200px) { .carta-c__que { font-size: clamp(.74rem, .5rem + .9cqi, .84rem); } }
+@media (min-width: 700px) and (max-width: 1199px) { .carta-c__n { font-size: clamp(1.15rem, .8rem + 1.4cqi, 1.5rem); } .carta-c__que { font-size: .86rem; } }
+.carta-c__mas { width: 30px; height: 30px; }
+@media (hover: hover) {
+  .cartas-c__fila:has(.carta-c:hover) .carta-c:not(:hover) { opacity: .42; }
+  .cartas-c__fila > li > .carta-c:is(:hover, :focus-visible) { transform: var(--curva) translateY(-10px); }
+  .carta-c:is(:hover, :focus-visible) .carta-c__txt { transform: none; }
+}
+@media (prefers-reduced-motion: reduce) { .carta-c { transition: opacity 200ms linear; } .cartas-c__fila > li > .carta-c:is(:hover, :focus-visible) { transform: var(--curva); } }
+
+/* =====================================================================
+   v12 · 10-12-2026 · LA ESCUELA · INTRO EN EL HERO, EQUIPO EN 3 × 3 Y FICHA EN GRANDE
+   Juan: la introducción del equipo, en el hero, y fuera «Equipo docente»;
+   los nueve (ocho profes y la sesión de prueba), en tres filas de tres; al
+   pasar, la intro de cada uno, sin repetir el nombre; al pulsar, su ficha en
+   grande, en una ventana encima de la página.
+   ===================================================================== */
+.retratos__escena { position: relative; }
+.retratos__texto { padding-bottom: clamp(10px, 1.6vw, 22px); }
+.retratos__intro { display: grid; justify-items: center; padding-top: clamp(8px, 1.2vw, 16px); text-align: center; }
+.retratos__intro p { max-width: 48em; color: var(--texto-suave); font-size: clamp(1rem, .94rem + .3vw, 1.16rem); line-height: 1.7; text-wrap: balance; }
+.equipo-p.seccion { padding-top: clamp(44px, 5.4vw, 84px); }
+
+.rt { --rt-g: clamp(16px, 2.2vw, 30px); max-width: 1040px; margin-inline: auto; row-gap: clamp(28px, 3.4vw, 48px); }
+@media (min-width: 600px) { .rt__item, .rt__item--prueba { flex-basis: calc((100% - 2 * var(--rt-g)) / 3); } }
+.rt__velo { background: linear-gradient(to top, rgba(19, 19, 19, .95) 0%, rgba(19, 19, 19, .84) 46%, rgba(19, 19, 19, .2) 80%, rgba(19, 19, 19, .05)); }
+.rt__dorso { padding: clamp(16px, 1.8vw, 26px); }
+.rt__con { font-size: clamp(.86rem, .8rem + .25vw, 1rem); line-height: 1.6; }
+.rt__mas {
+  position: absolute; top: 12px; right: 12px; z-index: 1; display: grid; place-items: center; width: 34px; height: 34px;
+  border: 1px solid rgba(241, 233, 214, .5); border-radius: 50%; background: rgba(19, 19, 19, .55); color: var(--crudo);
+  opacity: 0; transition: opacity 300ms var(--salida), transform 520ms var(--muelle), border-color 220ms var(--salida), color 220ms var(--salida);
+}
+.rt__carta:is(:hover, :focus-visible) .rt__mas { opacity: 1; transform: rotate(90deg); border-color: var(--oro); color: var(--oro); }
+@media (hover: none) { .rt__mas { opacity: 1; } }
+.rt__item:has(.rt__carta:hover) .rt__nombre { color: var(--oro-texto); }
+.rt__nombre { margin-top: 14px; }
+@media (max-width: 599px) { .rt__mas { top: 8px; right: 8px; width: 30px; height: 30px; } }
+
+/* La ventana con la ficha */
+.ficha-d {
+  position: fixed; inset: 0; width: 100%; max-width: none; height: 100%; max-height: none; margin: 0;
+  padding: clamp(16px, 3vw, 40px) clamp(16px, 5.4vw, 88px); overflow: hidden; border: 0; background: transparent; color: var(--crudo); overscroll-behavior: contain;
+}
+.ficha-d[open] { display: grid; place-items: center; }
+.ficha-d::backdrop { background: rgba(10, 10, 10, .9); transition: opacity 420ms var(--salida); }
+@starting-style { .ficha-d[open]::backdrop { opacity: 0; } }
+.ficha-d__caja {
+  position: relative; width: min(1200px, 100%); max-height: 100%; overflow-y: auto; overscroll-behavior: contain;
+  padding: clamp(26px, 3.2vw, 48px); border: 1px solid var(--linea); border-radius: calc(var(--radio) + 4px); background: var(--carbon);
+  box-shadow: var(--sombra-3); scrollbar-width: thin; scrollbar-color: rgba(241, 233, 214, .25) transparent;
+}
+.ficha-d[open] .ficha-d__caja { animation: ficha-entra 620ms var(--salida) both; }
+@keyframes ficha-entra { from { opacity: 0; transform: translateY(28px) scale(.985); } }
+.ficha-d .equipo-p__ficha { margin: 0; padding: 0; border: 0; }
+.ficha-d .gal__quien { display: none; }
+.ficha-d .profe-p__nombre { font-size: clamp(2rem, 1.3rem + 2vw, 3.2rem); }
+@media (min-width: 960px) { .ficha-d .equipo-p__ficha .gal--profe { top: 0; } }
+.ficha-d__flecha { position: absolute; top: 50%; z-index: 2; translate: 0 -50%; }
+.ficha-d__flecha--ant { left: clamp(12px, 1.6vw, 28px); }
+.ficha-d__flecha--sig { right: clamp(12px, 1.6vw, 28px); }
+.ficha-d__flecha[data-ficha-paso="-1"]:hover svg { transform: translateX(-3px); }
+.ficha-d__flecha[data-ficha-paso="1"]:hover svg { transform: translateX(3px); }
+.ficha-d__cerrar { z-index: 3; }
+@media (max-width: 899px) {
+  .ficha-d { padding: 0; }
+  .ficha-d__caja { width: 100%; height: 100%; max-height: none; padding: 76px var(--gutter) 40px; border: 0; border-radius: 0; }
+  .ficha-d__flecha { top: 12px; translate: none; width: 44px; height: 44px; background: rgba(19, 19, 19, .8); }
+  .ficha-d__flecha--ant { left: 12px; }
+  .ficha-d__flecha--sig { left: 64px; right: auto; }
+  .ficha-d__cerrar { top: 12px; right: 12px; width: 44px; height: 44px; }
+}
+@media (prefers-reduced-motion: reduce) { .ficha-d[open] .ficha-d__caja { animation: none; } .rt__mas { transition: none; } }

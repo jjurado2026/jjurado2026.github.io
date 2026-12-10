@@ -630,7 +630,8 @@
 /* Reggae School Madrid — v11.1 · Portada: artistas como créditos (10-12-2026)
    Opción C de la web de pruebas. La sección mide tres pantallas y media; mientras se baja, su escena se queda fija
    y la lista sube por una ventana al ritmo del scroll, con el nombre del centro encendido. La foto (Maga Lion) no
-   cambia. Con «reducir movimiento», en capturas (?ss) o sin JS no se activa: la lista se ve entera. */
+   cambia. Con «reducir movimiento», en capturas (?ss) o sin JS no se activa: la lista se ve entera.
+   v12: el contador dice por qué nombre vas y la foto (ahora el directo del festival) se acerca despacio al bajar. */
 (() => {
   'use strict';
   const cr = document.querySelector('[data-creditos]');
@@ -640,6 +641,7 @@
   const filas = [...cr.querySelectorAll('.cr__fila')];
   const lista = cr.querySelector('.cr__lista');
   const ventana = cr.querySelector('.cr__ventana');
+  const num = cr.querySelector('[data-cr-n]');
   if (filas.length < 2 || !lista || !ventana) return;
   cr.classList.add('vivo');
 
@@ -656,10 +658,12 @@
     const i = Math.min(Math.floor(t), filas.length - 2);
     const c = centros[i] + (centros[i + 1] - centros[i]) * (t - i);
     lista.style.setProperty('--cr-y', `${(ventana.clientHeight / 2 - c).toFixed(1)}px`);
+    cr.style.setProperty('--cr-p', p.toFixed(4));
     const a = Math.round(t);
     if (a === act) return;
     act = a;
     filas.forEach((f, j) => f.classList.toggle('activa', j === a));
+    if (num) num.textContent = String(a + 1).padStart(2, '0');
   };
   const pedir = () => { if (!pedido) { pedido = true; requestAnimationFrame(pintar); } };
   const rehacer = () => { medir(); act = -1; pedir(); };

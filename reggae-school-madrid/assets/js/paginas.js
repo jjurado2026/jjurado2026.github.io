@@ -291,27 +291,63 @@
     }, 12800);
   });
 
-  /* ---------- v11 · La escuela: los retratos del equipo eligen la ficha de debajo ----------
-     Pulsar un retrato enseña su ficha (galería e información) y, si queda fuera de la vista, la trae.
-     Un vídeo que suena en la ficha que se cierra, se para. */
+  /* ---------- v12 · La escuela: cada retrato abre su ficha en grande ----------
+     Juan (10-12-2026): al pulsar, «la info grande (no abajo en otra sección)». La ficha de siempre (galería, cargo,
+     cursos y bio literal) se abre en una ventana encima, con flechas para pasar de profe (también ← →). Esc, la X o
+     pulsar fuera cierran y el foco vuelve al retrato. Los enlaces a #<profe> (la banda del hero) y entrar con ese
+     ancla también la abren. Un vídeo que suena se para al cambiar de profe o al cerrar. Sin <dialog>, la ficha se ve
+     debajo, como en la v11. */
   $$('[data-equipo-rt]').forEach((rt) => {
     const bs = $$('button.rt__carta', rt);
     const fichas = bs.map((b) => document.getElementById(b.getAttribute('aria-controls')));
-    const elegir = (i, traer) => {
-      bs.forEach((b, j) => {
-        const si = j === i, f = fichas[j];
-        b.setAttribute('aria-pressed', String(si));
-        if (!f) return;
-        if (!si && !f.hidden && window.RSMVideos) window.RSMVideos.apagar(f);
-        f.hidden = !si;
-      });
-      const f = fichas[i];
-      if (!traer || !f) return;
-      const r = f.getBoundingClientRect();
-      if (r.top > window.innerHeight * .55 || r.top < 0) f.scrollIntoView({ behavior: reducido.matches ? 'auto' : 'smooth', block: 'start' });
+    const caja = $('[data-ficha-d]');
+    const nombre = (i) => (document.getElementById(bs[i].getAttribute('aria-labelledby')) || {}).textContent || '';
+    const apagar = (el) => { if (el && window.RSMVideos) window.RSMVideos.apagar(el); };
+    if (!caja || typeof caja.showModal !== 'function') {
+      const elegir = (i) => fichas.forEach((f, j) => { if (f) { if (j !== i) apagar(f); f.hidden = j !== i; } });
+      bs.forEach((b, i) => b.addEventListener('click', () => { elegir(i); fichas[i]?.scrollIntoView({ block: 'start' }); }));
+      return;
+    }
+    const titulo = $('#ficha-profe-t', caja), cuerpo = $('[data-ficha-caja]', caja), cerrarB = $('[data-ficha-cerrar]', caja);
+    let actual = 0;
+    const poner = (i) => {
+      actual = ((i % bs.length) + bs.length) % bs.length;
+      fichas.forEach((f, j) => { if (!f) return; if (j !== actual && !f.hidden) apagar(f); f.hidden = j !== actual; });
+      if (titulo) titulo.textContent = nombre(actual);
+      if (cuerpo) cuerpo.scrollTop = 0;
     };
-    bs.forEach((b, i) => b.addEventListener('click', () => elegir(i, true)));
-    elegir(0, false);
+    const abrir = (i) => {
+      poner(i);
+      if (!caja.open) caja.showModal();
+      document.documentElement.classList.add('con-luz');
+      cerrarB.focus({ preventScroll: true });
+    };
+    const cerrar = () => { if (caja.open) caja.close(); };
+    caja.addEventListener('close', () => {
+      apagar(caja);
+      document.documentElement.classList.remove('con-luz');
+      bs[actual].focus({ preventScroll: true });
+    });
+    bs.forEach((b, i) => b.addEventListener('click', () => abrir(i)));
+    $$('[data-ficha-paso]', caja).forEach((b) => b.addEventListener('click', () => poner(actual + Number(b.dataset.fichaPaso))));
+    cerrarB.addEventListener('click', cerrar);
+    caja.addEventListener('click', (e) => { if (e.target === caja) cerrar(); });
+    caja.addEventListener('keydown', (e) => {
+      if (e.target.closest('[data-gal-pista], input, textarea')) return;
+      if (e.key === 'ArrowRight') { e.preventDefault(); poner(actual + 1); }
+      if (e.key === 'ArrowLeft') { e.preventDefault(); poner(actual - 1); }
+    });
+    // La banda del hero y cualquier enlace a #<profe> abren su ficha
+    const ids = fichas.map((f) => f && f.id);
+    document.addEventListener('click', (e) => {
+      const a = e.target.closest('a[href^="#"]');
+      const i = a ? ids.indexOf(a.getAttribute('href').slice(1)) : -1;
+      if (i < 0) return;
+      e.preventDefault();
+      abrir(i);
+    });
+    const deEntrada = ids.indexOf(decodeURIComponent(location.hash.slice(1)));
+    if (deEntrada >= 0) abrir(deEntrada);
   });
 
   /* ---------- Tiras de fotos (data-carril): avanzan solas cada dos compases ----------
