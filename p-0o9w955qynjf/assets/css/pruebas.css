@@ -2,20 +2,12 @@
    WEB DE PRUEBAS (9-12-2026) · solo en el enlace de pruebas, nunca en la web buena.
    Opciones de cursos, artistas y profesores, y una capa de movimiento que se enciende y se apaga.
    Se elige con el panel «Opciones» o en la dirección:
-     ?cursos=actual|a|b|c|d  &artistas=actual|a|b  &profes=actual|a  &mov=actual|nuevo
+     ?hero=actual|ventana  &secciones=actual|nuevo  &cursos=actual|a|b|c|d  &artistas=actual|c|d|e|f|g|h
+     &profes=actual|a|b  &mov=actual|nuevo
    ===================================================================== */
 
 /* ---------- Solo se ve la opción elegida ---------- */
-html:not([data-p-cursos="actual"]) [data-variante="cursos"][data-op="actual"],
-html:not([data-p-cursos="a"]) [data-variante="cursos"][data-op="a"],
-html:not([data-p-cursos="b"]) [data-variante="cursos"][data-op="b"],
-html:not([data-p-cursos="c"]) [data-variante="cursos"][data-op="c"],
-html:not([data-p-cursos="d"]) [data-variante="cursos"][data-op="d"],
-html:not([data-p-artistas="actual"]) [data-variante="artistas"][data-op="actual"],
-html:not([data-p-artistas="a"]) [data-variante="artistas"][data-op="a"],
-html:not([data-p-artistas="b"]) [data-variante="artistas"][data-op="b"],
-html:not([data-p-profes="actual"]) [data-variante="profes"][data-op="actual"],
-html:not([data-p-profes="a"]) [data-variante="profes"][data-op="a"] { display: none !important; }
+/* Las reglas salen de montar-pruebas.py (OPCIONES), en un <style> de la cabecera */
 
 /* Las opciones de un grupo van seguidas en el HTML: el colchón y el filete se fijan con sus vecinos de verdad
    (cursos va tras la presentación, negra; artistas entre negras; profesores tras las tarifas, verdes) */
@@ -24,6 +16,9 @@ html:not([data-p-profes="a"]) [data-variante="profes"][data-op="a"] { display: n
 .seccion[data-variante="profes"] { padding-top: var(--seccion); padding-bottom: calc(var(--seccion) * .6); }
 .seccion[data-variante="artistas"]::after, .seccion[data-variante="profes"]::after { content: none; }
 [data-variante] { overflow-x: clip; }
+.seccion[data-variante="secciones"]::after { content: none; }
+.p-esc-n.seccion { padding-top: var(--seccion); padding-bottom: calc(var(--seccion) * .6); }
+.p-jam-n.seccion { padding-block: var(--seccion); }
 
 /* ---------- Ficha de curso (común a las opciones) ---------- */
 .fc__n { font-family: var(--f-display); font-weight: 800; font-size: clamp(2rem, 1.3rem + 2vw, 3.1rem); line-height: 1.02; color: var(--blanco); text-wrap: balance; }
@@ -480,3 +475,306 @@ html:not([data-p-profes="a"]) [data-variante="profes"][data-op="a"] { display: n
   .pp__caja { top: calc(100% + 10px); bottom: auto; left: 50%; transform: translateX(-50%); transform-origin: 50% 0; animation: none; }
 }
 @media print { .pp { display: none; } }
+
+/* =====================================================================
+   RONDA 2 (10-12-2026). Juan: «está todo exactamente igual… quiero que innoves». Brief en _interno/pruebas/BRIEF.md.
+   Cada sección nueva con su gesto (Scroll Craft: nunca el mismo dos veces seguidas); el pico es el hero.
+   Lo fijado al bajar solo con JS y sin «reducir movimiento»: si no, todo queda quieto y a la vista.
+   ===================================================================== */
+.p-izq { text-align: left; justify-items: start; margin-inline: 0; }
+.p-izq .cabeza__guia { margin-inline: 0; text-align: left; }
+
+/* ---------- PROFESORES · Retratos centrados (5 + 4 en el ordenador, 3 + 3 + 3 en tableta) ---------- */
+@media (min-width: 900px) {
+  .rt { --rt-g: clamp(18px, 2vw, 28px); display: flex; flex-wrap: wrap; justify-content: center; gap: clamp(36px, 4vw, 56px) var(--rt-g); }
+  .rt__item { flex: 0 0 calc((100% - 4 * var(--rt-g)) / 5); }
+}
+@media (min-width: 900px) and (max-width: 1199px) { .rt__item { flex-basis: calc((100% - 2 * var(--rt-g)) / 3); } }
+.rt__ini {
+  position: absolute; inset: 0; display: grid; place-items: center; background: var(--carbon);
+  font-family: var(--f-display); font-weight: 800; font-size: clamp(3.4rem, 2.2rem + 3vw, 5.4rem); color: var(--oro-texto);
+  transition: transform 1000ms var(--salida);
+}
+.rt__carta--ini:is(:hover, :focus-visible, [aria-pressed="true"]) .rt__ini { transform: scale(1.03); }
+.rt--color .rt__color { opacity: 1; }
+.rt--color .rt__gris { opacity: 0; }
+
+/* ---------- HERO · Ventana ---------- */
+.hero.hv { display: block; min-height: 0; padding-top: 0; height: calc(100svh + var(--hv-recorrido, 0px)); }
+.hv__escena { position: relative; height: 100vh; height: 100svh; overflow: hidden; isolation: isolate; background: var(--negro); }
+.hv__foto, .hv__foto img { position: absolute; inset: 0; width: 100%; height: 100%; }
+.hv__foto img { object-fit: cover; object-position: 50% 38%; }
+.hv__mascara, .hv__perfil {
+  position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+  padding: var(--cab-alto) var(--gutter) var(--hv-bajo, 34vh);
+}
+.hv__mascara { z-index: 1; background: var(--negro); mix-blend-mode: multiply; opacity: var(--hv-m, 1); }
+.hv__perfil { z-index: 2; pointer-events: none; opacity: var(--hv-s, 1); }
+.hv__h1 { margin: 0; color: #fff; }
+.hv__palabra {
+  display: block; font-family: var(--f-display); font-weight: 800; font-size: clamp(4.4rem, 14.6vw, 17rem);
+  line-height: .86; letter-spacing: -.005em; text-align: center; white-space: nowrap;
+  transform-origin: var(--hv-ox, 50%) var(--hv-oy, 50%); transform: scale(var(--hv-e, 1));
+}
+.hv__perfil .hv__palabra { color: transparent; -webkit-text-stroke: 2px rgba(241, 233, 214, .78); }
+.hv__w3 { display: block; }
+.hv__pie { position: absolute; right: 0; bottom: 0; left: 0; z-index: 3; }
+.hv__texto {
+  display: grid; justify-items: center; gap: clamp(16px, 2.2vh, 24px); padding-bottom: clamp(18px, 3.4vh, 40px); text-align: center;
+  opacity: var(--hv-t, 1); transform: translateY(calc((1 - var(--hv-t, 1)) * -28px));
+}
+.hv__apoyo { max-width: 62ch; color: var(--crudo); font-size: clamp(1rem, .95rem + .3vw, 1.15rem); line-height: 1.6; text-wrap: balance; }
+.hv__apoyo strong { color: var(--blanco); }
+.hv__ctas { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+.hv [inert] { pointer-events: none; }
+@media (max-width: 699px) {
+  .hv__w { display: block; }
+  .hv__palabra { font-size: 25vw; line-height: .84; }
+  .hv__ctas { width: 100%; flex-direction: column; }
+  .hv__ctas .boton { justify-content: center; }
+}
+.js.p-mueve .hero.hv { --hv-recorrido: 130vh; }
+.js.p-mueve .hv__escena { position: sticky; top: 0; }
+@media (max-width: 699px) { .js.p-mueve .hero.hv { --hv-recorrido: 90vh; } }
+
+/* ---------- PRESENTACIÓN · la frase se enciende al leerla ---------- */
+.pm { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(32px, 5vw, 88px); align-items: center; }
+.pm__lado { display: grid; gap: clamp(22px, 2.6vw, 34px); }
+.pm__lado .t-seccion { text-align: left; }
+.pm__frase { margin: 0; font-family: var(--f-display); font-weight: 700; font-size: clamp(1.65rem, 1rem + 2.3vw, 3.15rem); line-height: 1.16; color: var(--blanco); text-wrap: pretty; }
+.pm__frase em { color: var(--oro-texto); }
+.p-mueve .pm__frase .pw { opacity: .2; transition: opacity 420ms var(--salida); }
+.p-mueve .pm__frase .pw.on { opacity: 1; }
+@media (max-width: 899px) {
+  .pm { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+  .pm__lado { display: contents; }
+  .pm__lado .t-seccion { order: 0; }
+  .pm__frase { order: 1; }
+  .pm .video { order: 2; }
+}
+
+/* ---------- JAM · cartel con tres fotos que se destapan ---------- */
+.jc { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: clamp(32px, 5vw, 80px); align-items: stretch; }
+.jc__texto { display: grid; align-content: center; gap: clamp(18px, 2.2vw, 26px); }
+.jc__texto .t-seccion { text-align: left; font-size: clamp(3rem, 1.8rem + 4.4vw, 6.6rem); line-height: .9; }
+.jc__lede { color: var(--blanco); font-size: clamp(1.05rem, 1rem + .3vw, 1.2rem); line-height: 1.6; max-width: 54ch; }
+.jc__p { color: var(--texto-suave); line-height: 1.7; max-width: 62ch; }
+.jc .jam__datos { margin: 0; }
+.jc__mosaico { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(2, minmax(0, 1fr)); gap: 14px; min-height: clamp(440px, 64vh, 660px); }
+.jc__f { position: relative; margin: 0; overflow: hidden; border-radius: var(--radio); background: var(--carbon); }
+.jc__f--0 { grid-row: 1 / 3; }
+.jc__f img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.js:not(.ss) .jc__f[data-revela] { opacity: 1; transform: none; clip-path: inset(100% 0 0 0 round var(--radio)); transition: clip-path 1000ms var(--salida) calc(var(--i, 0) * 150ms); }
+.js:not(.ss) .jc__f[data-revela] img { transform: scale(1.14); transition: transform 1500ms var(--salida) calc(var(--i, 0) * 150ms); }
+.js:not(.ss) .jc__f.visto { clip-path: inset(0 0 0 0 round var(--radio)); }
+.js:not(.ss) .jc__f.visto img { transform: none; }
+@media (max-width: 899px) {
+  .jc { grid-template-columns: minmax(0, 1fr); }
+  .jc__mosaico { min-height: 0; aspect-ratio: 1 / 1; }
+}
+
+/* ---------- MÉTODO · cuatro tiempos (el acento en el 3) ---------- */
+.p-met-n.seccion { padding-block: clamp(56px, 8vw, 120px); }
+.cmp__int { display: grid; gap: clamp(22px, 3.4vh, 44px); }
+.cmp .cabeza { margin: 0; }
+.cmp__cuerpo { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: clamp(24px, 4vw, 72px); align-items: center; }
+.cmp__num { --alto: clamp(150px, 30vh, 300px); height: var(--alto); overflow: hidden; font-family: var(--f-display); font-weight: 800; font-size: var(--alto); line-height: 1; color: var(--oro-texto); text-align: center; }
+.cmp__col { display: grid; transform: translateY(calc(var(--cmp-k, 0) * -25%)); transition: transform 760ms var(--muelle); }
+.cmp__col span { height: var(--alto); }
+.cmp__pasos { margin: 0; padding: 0; list-style: none; display: grid; }
+.cmp__paso { display: grid; grid-template-columns: minmax(0, 15em) minmax(0, 1fr); gap: 6px 32px; align-items: baseline; padding: clamp(12px, 2vh, 20px) 0; border-top: 1px solid var(--linea); }
+.cmp__paso:last-child { border-bottom: 1px solid var(--linea); }
+.cmp__t { font-family: var(--f-display); font-weight: 800; font-size: clamp(1.25rem, 1rem + 1vw, 2rem); line-height: 1.1; color: var(--blanco); transition: color 300ms var(--salida); }
+.cmp__d { color: var(--texto-suave); line-height: 1.6; }
+.cmp__compas { position: relative; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); height: 52px; border-top: 1px solid var(--linea); }
+.cmp__tiempo { display: flex; align-items: center; gap: 12px; padding-left: 12px; border-left: 1px solid var(--linea); }
+.cmp__tiempo:last-child { border-right: 1px solid var(--linea); }
+.cmp__tiempo i { font-style: normal; font-weight: 600; font-size: .9rem; color: var(--texto-suave); }
+.cmp__tiempo::after { content: ""; width: 10px; height: 10px; border-radius: 50%; background: rgba(241, 233, 214, .3); transition: transform 420ms var(--muelle), background-color 300ms; }
+.cmp__tiempo--acento::after { width: 18px; height: 18px; background: var(--oro); }
+.cmp__tiempo.on::after { transform: scale(1.35); }
+.cmp__tiempo--acento.on::after { transform: scale(1.5); }
+.cmp__aguja { position: absolute; top: -1px; bottom: 0; left: 0; width: 2px; background: var(--oro-texto); opacity: 0; transform: translateX(var(--cmp-x, 0px)); }
+.cmp__nota { color: var(--texto-suave); font-style: italic; text-align: center; }
+.p-mueve .cmp__paso { opacity: .3; transition: opacity 360ms var(--salida); }
+.p-mueve .cmp__paso.activo { opacity: 1; }
+.p-mueve .cmp__paso.activo .cmp__t { color: var(--oro-texto); }
+.p-mueve .cmp__aguja { opacity: 1; }
+@media (min-width: 900px) and (min-height: 700px) {
+  .p-mueve .p-met-n.seccion { padding-block: 0; }
+  .p-mueve .cmp { height: calc(100svh + 170vh); }
+  .p-mueve .cmp__escena { position: sticky; top: 0; display: flex; align-items: center; height: 100svh; padding-top: var(--cab-alto); overflow: hidden; }
+  .p-mueve .cmp__int { width: 100%; }
+}
+@media (max-width: 899px) {
+  .cmp__cuerpo { grid-template-columns: minmax(0, 1fr); }
+  .cmp__num { display: none; }
+  .cmp__paso { grid-template-columns: minmax(0, 1fr); }
+  .p-mueve .cmp__paso { opacity: 1; }
+}
+
+/* ---------- ARTISTAS C · Créditos ---------- */
+.cr__int { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(28px, 5vw, 96px); align-items: center; }
+.cr .cabeza { margin-bottom: clamp(16px, 3vh, 32px); }
+.cr__lista { margin: 0; padding: 0; list-style: none; }
+.cr__fila { display: grid; gap: 4px; padding: clamp(8px, 1.3vh, 14px) 0; }
+.cr__a { font-family: var(--f-display); font-weight: 800; font-size: clamp(1.9rem, 1.2rem + 2.2vw, 3.5rem); line-height: 1.02; color: var(--blanco); }
+.cr__con { color: var(--oro-texto); font-weight: 600; font-size: clamp(.9rem, .86rem + .2vw, 1rem); }
+.cr__fotos { position: relative; height: min(68svh, 620px); aspect-ratio: 4 / 5; justify-self: center; }
+.cr__foto { position: absolute; inset: 0; margin: 0; overflow: hidden; border-radius: var(--radio); background: var(--carbon); opacity: 0; transform: scale(.96); transition: opacity 420ms var(--salida), transform 700ms var(--salida); }
+.cr__foto img { width: 100%; height: 100%; object-fit: cover; }
+.cr__foto.on { opacity: 1; transform: none; }
+.cr__foto.dos { z-index: 2; opacity: 1; transform: translate(-30%, 34%) scale(.44); outline: 6px solid var(--negro); }
+.cr:not(.vivo) .cr__foto:first-child { opacity: 1; transform: none; }
+.cr.vivo .cr__fila { opacity: .26; transition: opacity 260ms var(--salida); }
+.cr.vivo .cr__fila.activa { opacity: 1; }
+.p-mueve .p-art-c.seccion { padding-block: 0; }
+.p-mueve .cr { height: calc(100svh + 210vh); }
+.p-mueve .cr__escena { position: sticky; top: 0; display: flex; align-items: center; height: 100svh; padding-top: var(--cab-alto); overflow: hidden; }
+.p-mueve .cr__int { width: 100%; }
+.p-mueve .cr__ventana { position: relative; height: clamp(240px, 46svh, 470px); overflow: hidden; -webkit-mask-image: linear-gradient(transparent, #000 24%, #000 76%, transparent); mask-image: linear-gradient(transparent, #000 24%, #000 76%, transparent); }
+.p-mueve .cr__lista { transform: translateY(var(--cr-y, 0px)); }
+@media (max-width: 899px) {
+  .cr__int { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+  .cr__izq { display: contents; }
+  .cr .cabeza { order: 0; margin-bottom: 0; }
+  .cr__fotos { order: 1; height: 28svh; aspect-ratio: 4 / 5; }
+  .cr__ventana { order: 2; }
+  .p-mueve .cr__ventana { height: 34svh; }
+  .cr__fila { justify-items: center; text-align: center; }
+}
+
+/* ---------- ARTISTAS D · Pases ---------- */
+.ps { --fila: clamp(240px, 20vw, 290px); --g: clamp(12px, 1.6vw, 24px); display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); grid-auto-rows: var(--fila); gap: 40px var(--g); margin: 0; padding: 0; list-style: none; }
+.ps__item { position: relative; display: flex; justify-content: center; padding-top: 36px; }
+.ps__item::before { content: ""; position: absolute; top: 0; right: calc(var(--g) / -2); left: calc(var(--g) / -2); height: 3px; border-radius: 2px; background: rgba(241, 233, 214, .26); }
+.ps__pase {
+  position: relative; display: flex; flex-direction: column; align-items: center; gap: 10px; width: 100%; max-width: 210px; height: 100%;
+  padding: 0 14px 18px; border-radius: 12px; background: var(--crudo); color: var(--negro); text-align: center;
+  box-shadow: 0 18px 34px -12px rgba(0, 0, 0, .5); transform-origin: 50% -36px; transform: rotate(var(--ps-r, 0deg)); touch-action: pan-y;
+}
+.ps__cinta { position: absolute; bottom: 100%; left: 50%; width: 12px; height: 38px; margin-left: -6px; background: var(--oro); }
+.ps__cab { position: relative; display: grid; place-items: center; align-self: stretch; height: 70px; margin: 0 -14px; border-radius: 12px 12px 0 0; background: var(--negro); }
+.ps__agujero { position: absolute; top: 9px; left: 50%; width: 30px; height: 7px; margin-left: -15px; border-radius: 4px; background: var(--crudo); opacity: .9; }
+.ps__cab img { width: 36px; height: 36px; margin-top: 12px; border-radius: 50%; }
+.ps__a { margin-top: auto; font-family: var(--f-display); font-weight: 800; font-size: clamp(1.1rem, .85rem + .7vw, 1.5rem); line-height: 1.05; text-wrap: balance; }
+.ps__con { display: grid; justify-items: center; gap: 6px; margin-bottom: auto; color: #3a3729; font-size: .82rem; font-weight: 600; line-height: 1.35; text-wrap: balance; }
+.ps__caras { display: flex; }
+.ps__caras img, .ps__caras .flow__ini { width: 30px; height: 30px; margin-inline: -3px; border: 2px solid var(--crudo); border-radius: 50%; object-fit: cover; }
+@media (max-width: 1099px) { .ps { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (max-width: 699px) {
+  .ps { display: flex; gap: 14px; margin-inline: calc(var(--gutter) * -1); padding: 0 var(--gutter) 24px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--gutter); scrollbar-width: none; }
+  .ps::-webkit-scrollbar { display: none; }
+  .ps__item { flex: 0 0 56vw; height: 300px; scroll-snap-align: center; }
+  .ps__item::before { right: -8px; left: -8px; }
+}
+
+/* ---------- ARTISTAS E · Paneles ---------- */
+.pn { position: relative; height: var(--pn-alto, 560px); margin: 0; padding: 0; list-style: none; }
+.pn__item { position: absolute; top: 0; left: 0; width: var(--pn-a, 100%); height: 100%; clip-path: inset(0 var(--pn-r, 0px) 0 0 round var(--radio)); transform: translateX(var(--pn-x, 0px)); transition: transform 720ms var(--salida), clip-path 720ms var(--salida); }
+.pn__boton { position: absolute; inset: 0; width: 100%; padding: 0; overflow: hidden; border: 0; background: var(--carbon); color: var(--blanco); font: inherit; cursor: pointer; }
+.pn__boton:focus-visible { outline: 2px solid var(--oro-texto); outline-offset: -6px; }
+.pn__boton img { position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 22%; transform: translateX(calc(var(--pn-r, 0px) / -2)); transition: transform 720ms var(--salida); }
+.pn__velo { position: absolute; inset: 0; background: linear-gradient(to top, rgba(19, 19, 19, .94) 0%, rgba(19, 19, 19, .55) 38%, rgba(19, 19, 19, .08) 72%); }
+.pn__vertical { position: absolute; bottom: 26px; left: calc(var(--pn-c, 90px) / 2); font-family: var(--f-display); font-weight: 800; font-size: clamp(1.1rem, .9rem + .5vw, 1.45rem); white-space: nowrap; writing-mode: vertical-rl; transform: translateX(-50%) rotate(180deg); transition: opacity 300ms var(--salida); }
+.pn__item.activo .pn__vertical { opacity: 0; }
+.pn__info { position: absolute; right: auto; bottom: clamp(22px, 2.6vw, 38px); left: clamp(22px, 2.6vw, 38px); width: calc(var(--pn-a, 100%) - 2 * clamp(22px, 2.6vw, 38px)); pointer-events: none; opacity: 0; transform: translateY(16px); transition: opacity 260ms var(--salida), transform 600ms var(--muelle); }
+.pn__item.activo .pn__info { opacity: 1; transform: none; transition-delay: 240ms; }
+.pn__n { font-family: var(--f-display); font-weight: 800; font-size: clamp(1.3rem, 1rem + 1vw, 2rem); color: var(--oro-texto); }
+.pn__lista { display: flex; flex-wrap: wrap; gap: 0 .55em; margin: 10px 0 0; padding: 0; list-style: none; font-family: var(--f-display); font-weight: 800; font-size: clamp(1.5rem, .9rem + 1.8vw, 2.7rem); line-height: 1.1; color: var(--blanco); }
+.pn__lista li:not(:last-child)::after { content: " /"; color: var(--oro-texto); }
+.pn:not(.listo) .pn__item { position: relative; }
+@media (max-width: 699px) {
+  .pn__item { width: 100%; height: var(--pn-a, 380px); clip-path: inset(0 0 var(--pn-r, 0px) 0 round var(--radio)); transform: translateY(var(--pn-x, 0px)); }
+  .pn__boton img { transform: translateY(calc(var(--pn-r, 0px) / -2)); }
+  .pn__vertical { top: calc(var(--pn-c, 64px) / 2); bottom: auto; left: 20px; writing-mode: horizontal-tb; transform: translateY(-50%); }
+}
+
+/* ---------- ARTISTAS F · Gigante ---------- */
+.gg__escena { display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(20px, 5vh, 56px); }
+.gg__via { min-width: 0; }
+.gg .cabeza { margin: 0; }
+.gg__riel { display: flex; flex-wrap: wrap; gap: 18px 40px; margin: 0; padding: 0 var(--gutter); list-style: none; }
+.gg__item { display: grid; gap: 12px; }
+.gg__a { font-family: var(--f-display); font-weight: 800; font-size: clamp(2.2rem, 1.4rem + 3vw, 4.2rem); line-height: .92; color: var(--blanco); white-space: nowrap; }
+.gg__con { display: flex; align-items: center; gap: 12px; color: var(--oro-texto); font-weight: 600; font-size: clamp(.95rem, .9rem + .35vw, 1.2rem); }
+.gg__caras { display: flex; }
+.gg__caras img, .gg__caras .flow__ini { width: 36px; height: 36px; margin-right: -6px; border: 2px solid var(--verde); border-radius: 50%; object-fit: cover; }
+.p-mueve .p-art-f.seccion { padding-block: 0; }
+.p-mueve .gg { height: calc(100svh + 280vh); }
+.p-mueve .gg__escena { position: sticky; top: 0; align-content: center; height: 100svh; padding-top: var(--cab-alto); overflow: hidden; }
+.p-mueve .gg__riel { flex-wrap: nowrap; gap: 0; width: max-content; transform: translateX(var(--gg-x, 0px)); }
+.p-mueve .gg__item { padding-right: clamp(56px, 6vw, 110px); }
+.p-mueve .gg__a { font-size: clamp(5rem, 1.6rem + 12vw, 14rem); transition: color 300ms var(--salida); }
+.p-mueve .gg__item.activo .gg__a { color: var(--oro-texto); }
+@media (max-width: 699px) { .p-mueve .gg__a { font-size: 18vw; } .p-mueve .gg { height: calc(100svh + 240vh); } }
+
+/* ---------- ARTISTAS G · Carteles ---------- */
+/* El tamaño del nombre sale de su palabra más larga (--l): así cabe entero sin partir palabras. */
+.ct { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: clamp(10px, 1.2vw, 18px); margin: 0; padding: 0; list-style: none; }
+.ct__item { container-type: inline-size; }
+.ct__cartel { position: relative; display: flex; flex-direction: column; gap: 5cqi; aspect-ratio: 3 / 4; padding: 8cqi; overflow: hidden; isolation: isolate; border-radius: 8px; transition: transform 420ms var(--muelle); }
+.ct__a { font-family: var(--f-display); font-weight: 800; line-height: .92; text-wrap: balance; --t: min(22cqi, calc(132cqi / var(--l, 7))); font-size: var(--t); }
+.ct__nb { white-space: nowrap; }
+.ct__con { display: flex; align-items: center; gap: 3cqi; font-size: max(.72rem, 5.6cqi); font-weight: 600; line-height: 1.3; }
+.ct__caras { display: flex; flex: none; }
+.ct__caras img, .ct__caras .flow__ini { width: 12cqi; height: 12cqi; margin-right: -2.4cqi; border-radius: 50%; object-fit: cover; border: 2px solid currentColor; }
+.ct__item:hover .ct__cartel { transform: translateY(-6px); }
+.ct__cartel::after { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 2px var(--oro); opacity: 0; transition: opacity 260ms var(--salida); pointer-events: none; }
+.ct__item:hover .ct__cartel::after { opacity: 1; }
+.ct--t0 .ct__cartel { flex-direction: column-reverse; justify-content: space-between; background: var(--carbon); color: var(--blanco); outline: 1px solid rgba(242, 193, 78, .45); outline-offset: -3.4cqi; }
+.ct--t0 .ct__con { color: var(--oro-texto); }
+.ct--t1 .ct__cartel { align-items: center; justify-content: center; background: var(--verde); color: var(--blanco); text-align: center; }
+.ct__circulo img, .ct__circulo .flow__ini { display: grid; place-items: center; width: 46cqi; height: 46cqi; border-radius: 50%; object-fit: cover; font-size: 12cqi; }
+.ct--t1 .ct__a { --t: min(16cqi, calc(118cqi / var(--l, 7))); font-style: italic; font-weight: 700; color: var(--oro-texto); }
+.ct--t1 .ct__con { justify-content: center; }
+.ct--t2 .ct__cartel { justify-content: space-between; background: var(--oro); color: var(--negro); }
+.ct--t2 .ct__a { --t: min(23cqi, calc(134cqi / var(--l, 7))); }
+.ct--t2 .ct__con { padding-top: 4cqi; border-top: 2px solid var(--negro); color: var(--negro); }
+.ct--t3 .ct__cartel { justify-content: space-between; background: var(--negro); color: var(--blanco); outline: 1px solid var(--linea); outline-offset: -1px; }
+.ct--t3 .ct__a { --t: min(24cqi, calc(138cqi / var(--l, 7))); }
+.ct--t3 .ct__con { color: var(--oro-texto); }
+.ct--t4 .ct__cartel { justify-content: flex-end; color: var(--blanco); }
+.ct__foto, .ct__foto img { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; }
+.ct__foto img { object-fit: cover; transition: transform 1000ms var(--salida); }
+.ct__foto::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(19, 19, 19, .94), rgba(19, 19, 19, .15) 64%); }
+.ct__item:hover .ct__foto img { transform: scale(1.03); }
+.ct--t4 .ct__con { color: var(--oro-texto); }
+.ct--t5 .ct__cartel { padding-bottom: 0; background: var(--crudo); color: var(--negro); }
+.ct--t5 .ct__con { margin: auto -8cqi 0; padding: 6cqi 8cqi; background: var(--negro); color: var(--oro-texto); }
+@media (max-width: 1099px) { .ct { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (max-width: 699px) { .ct { grid-template-columns: repeat(2, minmax(0, 1fr)); } .ct__con { font-size: max(.74rem, 6cqi); } }
+
+/* ---------- ARTISTAS H · Red ---------- */
+.rd { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .7fr) minmax(0, 1fr); align-items: stretch; gap: 0 clamp(40px, 7vw, 120px); }
+.rd__lineas { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.rd__lineas path { fill: none; stroke: rgba(241, 233, 214, .26); stroke-width: 1.4; opacity: 0; transition: opacity 700ms var(--salida), stroke 240ms var(--salida); }
+.rd.visto .rd__lineas path { opacity: 1; transition-delay: calc(var(--i, 0) * 50ms), 0s; }
+.rd.foco .rd__lineas path { opacity: .12; transition-delay: 0s; }
+.rd.foco .rd__lineas path.on { stroke: var(--oro-texto); stroke-width: 2.2; opacity: 1; }
+.rd__col, .rd__centro { display: grid; margin: 0; padding: 0; list-style: none; }
+.rd__col { align-content: space-between; gap: 8px; }
+.rd__col--izq { justify-items: end; text-align: right; }
+.rd__col--der { justify-items: start; }
+.rd__ab, .rd__pb { padding: 4px 0; border: 0; background: none; color: var(--blanco); font: inherit; cursor: pointer; transition: color 220ms var(--salida), opacity 220ms var(--salida); }
+.rd__ab { font-family: var(--f-display); font-weight: 800; font-size: clamp(1.25rem, .85rem + 1.2vw, 2.1rem); line-height: 1.1; text-align: inherit; }
+.rd__ab:focus-visible, .rd__pb:focus-visible { outline: 2px solid var(--oro-texto); outline-offset: 4px; border-radius: 6px; }
+.rd.foco .rd__a:not(.on) .rd__ab { opacity: .35; }
+.rd__a.on .rd__ab { color: var(--oro-texto); }
+.rd__centro { gap: clamp(10px, 1.6vh, 16px); justify-items: center; }
+.rd__pb { display: grid; justify-items: center; gap: 6px; font-size: .92rem; font-weight: 600; }
+.rd__pb img, .rd__pb .flow__ini { width: 62px; height: 62px; border: 2px solid transparent; border-radius: 50%; object-fit: cover; transition: border-color 220ms var(--salida), transform 420ms var(--muelle); }
+.rd__p.on .rd__pb img, .rd__p.on .rd__pb .flow__ini { border-color: var(--oro-texto); transform: scale(1.08); }
+.rd.foco .rd__p:not(.on) .rd__pb { opacity: .4; }
+@media (max-width: 699px) {
+  .rd { grid-template-columns: auto minmax(0, 1fr); gap: 0 40px; }
+  .rd__centro { grid-column: 1; grid-row: 1 / 3; gap: 22px; }
+  .rd__col--izq { grid-column: 2; grid-row: 1; justify-items: start; text-align: left; }
+  .rd__col--der { grid-column: 2; grid-row: 2; margin-top: clamp(8px, 1.8vh, 18px); }
+  .rd__pb { font-size: .8rem; }
+  .rd__pb img, .rd__pb .flow__ini { width: 52px; height: 52px; }
+}
+
+/* Las secciones con opciones se fijan o se miden: no pueden saltarse la maquetación fuera de pantalla
+   (paginas.css pone content-visibility: auto a todas y entonces miden 900 px hasta que se ven). */
+html main > section[data-variante] { content-visibility: visible; }
