@@ -627,57 +627,49 @@
   });
 })();
 
-/* Reggae School Madrid — v14 · Portada: artistas y festivales en cápsulas (22-12-2026)
-   La escuela: la lista de créditos «se queda pillada y no baja»; «volver a las cápsulas pero dos filas, info en scroll
-   lateral». Dos filas que se deslizan de lado: el dedo y el trackpad, nativos; el ratón, arrastrando; las flechas
-   mueven las dos filas a la vez. La rueda sigue bajando la página. Los bordes se funden solo donde queda más fila. */
+/* Reggae School Madrid — v11.1 · Portada: artistas como créditos (10-12-2026)
+   Opción C de la web de pruebas. La sección mide tres pantallas y media; mientras se baja, su escena se queda fija
+   y la lista sube por una ventana al ritmo del scroll, con el nombre del centro encendido. La foto (Maga Lion) no
+   cambia. Con «reducir movimiento», en capturas (?ss) o sin JS no se activa: la lista se ve entera.
+   v12: el contador dice por qué nombre vas y la foto (ahora el directo del festival) se acerca despacio al bajar. */
 (() => {
   'use strict';
-  const caja = document.querySelector('[data-capsulas]');
-  if (!caja) return;
-  const pistas = [...caja.querySelectorAll('.cap__pista')];
-  const flechas = [...document.querySelectorAll('[data-cap-paso]')];
-  const suave = () => (matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth');
-  const max = (p) => p.scrollWidth - p.clientWidth;
-  let pedido = false;
-  const estado = () => {
+  const cr = document.querySelector('[data-creditos]');
+  if (!cr) return;
+  const d = document.documentElement;
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches || d.classList.contains('ss')) return;
+  const filas = [...cr.querySelectorAll('.cr__fila')];
+  const lista = cr.querySelector('.cr__lista');
+  const ventana = cr.querySelector('.cr__ventana');
+  const num = cr.querySelector('[data-cr-n]');
+  if (filas.length < 2 || !lista || !ventana) return;
+  cr.classList.add('vivo');
+
+  let centros = [], act = -1, pedido = false;
+  const medir = () => { centros = filas.map((f) => f.offsetTop + f.offsetHeight / 2); };
+  const pintar = () => {
     pedido = false;
-    const borde = innerWidth < 900 ? '40px' : '56px';
-    pistas.forEach((p) => {
-      p.style.setProperty('--fi', p.scrollLeft > 4 ? borde : '0px');
-      p.style.setProperty('--fd', p.scrollLeft < max(p) - 4 ? borde : '0px');
-    });
-    const alInicio = pistas.every((p) => p.scrollLeft <= 4);
-    const alFinal = pistas.every((p) => p.scrollLeft >= max(p) - 4);
-    flechas.forEach((b) => { b.disabled = b.dataset.capPaso === '-1' ? alInicio : alFinal; });
+    const r = cr.getBoundingClientRect();
+    if (r.bottom < -innerHeight || r.top > innerHeight * 2) return;
+    if (!centros[centros.length - 1]) medir();
+    const h = cr.offsetHeight - innerHeight;
+    const p = h > 0 ? Math.min(1, Math.max(0, -r.top / h)) : 0;
+    const t = p * (filas.length - 1);
+    const i = Math.min(Math.floor(t), filas.length - 2);
+    const c = centros[i] + (centros[i + 1] - centros[i]) * (t - i);
+    lista.style.setProperty('--cr-y', `${(ventana.clientHeight / 2 - c).toFixed(1)}px`);
+    cr.style.setProperty('--cr-p', p.toFixed(4));
+    const a = Math.round(t);
+    if (a === act) return;
+    act = a;
+    filas.forEach((f, j) => f.classList.toggle('activa', j === a));
+    if (num) num.textContent = String(a + 1).padStart(2, '0');
   };
-  const pedir = () => { if (!pedido) { pedido = true; requestAnimationFrame(estado); } };
-
-  flechas.forEach((b) => b.addEventListener('click', () => {
-    const paso = Number(b.dataset.capPaso);
-    pistas.forEach((p) => p.scrollBy({ left: paso * p.clientWidth * 0.7, behavior: suave() }));
-  }));
-
-  pistas.forEach((p) => {
-    p.addEventListener('scroll', pedir, { passive: true });
-    // Ratón: arrastrar la fila, que sigue al cursor. Hasta moverse 4 px es un clic normal.
-    let id = null, x0 = 0, s0 = 0, movido = false;
-    p.addEventListener('pointerdown', (e) => {
-      if (e.pointerType !== 'mouse' || e.button !== 0) return;
-      id = e.pointerId; x0 = e.clientX; s0 = p.scrollLeft; movido = false;
-    });
-    p.addEventListener('pointermove', (e) => {
-      if (e.pointerId !== id) return;
-      const dx = e.clientX - x0;
-      if (!movido && Math.abs(dx) > 4) { movido = true; p.setPointerCapture(id); p.classList.add('arrastra'); }
-      if (movido) p.scrollLeft = s0 - dx;
-    });
-    const soltar = (e) => { if (e.pointerId === id) { id = null; p.classList.remove('arrastra'); } };
-    p.addEventListener('pointerup', soltar);
-    p.addEventListener('pointercancel', soltar);
-  });
-
-  addEventListener('resize', pedir);
-  document.fonts?.ready.then(pedir);
-  estado();
+  const pedir = () => { if (!pedido) { pedido = true; requestAnimationFrame(pintar); } };
+  const rehacer = () => { medir(); act = -1; pedir(); };
+  addEventListener('scroll', pedir, { passive: true });
+  addEventListener('resize', rehacer);
+  addEventListener('load', rehacer);
+  document.fonts?.ready.then(rehacer);
+  rehacer();
 })();
