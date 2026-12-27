@@ -48,7 +48,7 @@ body {
 img { display: block; max-width: 100%; height: auto; }
 svg { display: block; }
 a { color: inherit; }
-a:hover { color: inherit; }
+:where(a:hover) { color: inherit; } /* sin peso: no pisa el color propio de cada enlace (p. ej. «Saltar al contenido») */
 button, input, textarea { font: inherit; color: inherit; }
 button { cursor: pointer; }
 ul { list-style: none; }
