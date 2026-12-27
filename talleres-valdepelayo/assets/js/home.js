@@ -181,27 +181,9 @@
       $('.pasada__niebla', fila).animate([
         { opacity: 0, transform: 'translateX(0)' }, { opacity: 1, offset: .1 }, { opacity: .9, offset: .78 }, { opacity: 0, transform: `translateX(${dist}px)` },
       ], { ...op, fill: 'none' });
-      fila._pintando = a.finished.catch(() => {}).then(() => { fila._pintando = null; });
       return a;
     };
     window.TVpinta = pinta;
-    /* Pasada de barniz: un brillo de oro recorre el nombre ya pintado (cursor encima o, en el móvil, al cruzar el centro) */
-    const barniz = (fila) => {
-      if (!fila.classList.contains('pintada') || fila.dataset.brilla) return;
-      if (fila._pintando) { if (!fila._espera) { fila._espera = 1; fila._pintando.then(() => { fila._espera = 0; setTimeout(() => barniz(fila), 120); }); } return; }
-      const nombre = $('.pasada__nombre', fila), capa = $('.pasada__barniz', fila), brillo = $('.pasada__brillo', fila);
-      const W = nombre.offsetWidth, banda = capa.offsetWidth;
-      brillo.style.setProperty('--w', W + 'px');
-      fila.dataset.brilla = '1';
-      const op = { duration: 950, easing: 'cubic-bezier(.45, 0, .3, 1)' };
-      capa.animate([{ opacity: 0, transform: `translateX(${-banda}px)` }, { opacity: 1, offset: .12 }, { opacity: 1, offset: .86 }, { opacity: 0, transform: `translateX(${W}px)` }], op)
-        .finished.then(() => { delete fila.dataset.brilla; });
-      brillo.animate([{ transform: `translateX(${banda}px)` }, { transform: `translateX(${-W}px)` }], op);
-    };
-    if (!quieto) filas.forEach((f) => {
-      if (!tactil) f.addEventListener('pointerenter', () => barniz(f));
-      else vigila(f, (si) => { if (si) setTimeout(() => barniz(f), 150); }, '-44% 0px -44% 0px', false);
-    });
     /* Los tubos del techo parpadean cada uno a su aire y se quedan encendidos */
     const tubos = $$('.tubo', cabina);
     const parpadeo = () => tubos.forEach((t, n) => {

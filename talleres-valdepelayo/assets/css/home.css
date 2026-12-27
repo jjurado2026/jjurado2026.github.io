@@ -284,9 +284,6 @@ p { text-wrap: pretty; }
 .pasada__niebla { position: absolute; top: 50%; left: -60px; width: 120px; height: 1.6em; margin-top: -.8em; pointer-events: none; opacity: 0; border-radius: 50%;
   background: radial-gradient(closest-side, oklch(from #F2BA00 l c h / .55), oklch(from #F2BA00 l c h / .18) 55%, oklch(from #F2BA00 l c h / 0)); }
 .anima [data-pinta]:not(.pintada) .pasada__pintura { transform: translateX(-120%); }
-.pasada__barniz { position: absolute; top: -.2em; bottom: -.3em; left: 0; width: 2.6em; overflow: hidden; pointer-events: none; opacity: 0;
-  -webkit-mask-image: linear-gradient(90deg, transparent, #000 42%, #000 58%, transparent); mask-image: linear-gradient(90deg, transparent, #000 42%, #000 58%, transparent); }
-.pasada__brillo { position: absolute; top: .2em; left: 0; width: var(--w, 100%); color: var(--oro); }
 .cabina__llamadas { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: clamp(24px, 3vw, 34px); }
 .pasada__para { font-size: clamp(1rem, .95rem + .3vw, 1.18rem); line-height: 1.45; color: var(--tinta-suave); }
 .cabina__cierre { margin: clamp(36px, 4.5vw, 60px) auto 0; max-width: 62ch; text-align: center; color: var(--tinta-suave); }
