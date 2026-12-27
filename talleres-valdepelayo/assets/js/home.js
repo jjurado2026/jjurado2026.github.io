@@ -1,7 +1,8 @@
 /* Talleres Valdepelayo · home
    Un gesto por bloque, todo una sola vez y solo con transform/opacity:
    hero (revelado + líneas) · quiénes somos (lámpara de inspección) · cabina (tubos que se encienden + pasada de pintura)
-   · naves (elevador + selector) · aseguradoras (piezas que encajan) · contacto (líneas de los campos). */
+   · naves (elevador + selector) · aseguradoras (piezas que encajan) · contacto (título pintado + líneas).
+   Siempre en marcha, a velocidad constante: la cinta de servicios, la luz de los botones principales y la del foco. */
 (() => {
   const d = document.documentElement;
   const $ = (s, c = document) => c.querySelector(s);
@@ -57,6 +58,35 @@
   addEventListener('keydown', (e) => { if (e.key === 'Escape' && !movil.hidden) { menu(false); abrir.focus(); } });
   matchMedia('(min-width: 1241px)').addEventListener('change', (m) => { if (m.matches) menu(false); });
 
+  /* ── Luz que recorre el borde de las llamadas principales: ruta medida, velocidad constante ── */
+  const luces = $$('.btn--luz');
+  const trazaLuces = () => luces.forEach((b) => {
+    const w = b.clientWidth, h = b.clientHeight, e = -.75, r = 4;
+    const L = e, T = e, R = w - e, B = h - e;
+    const ruta = `M ${L + r} ${T} H ${R - r} A ${r} ${r} 0 0 1 ${R} ${T + r} V ${B - r} A ${r} ${r} 0 0 1 ${R - r} ${B} H ${L + r} A ${r} ${r} 0 0 1 ${L} ${B - r} V ${T + r} A ${r} ${r} 0 0 1 ${L + r} ${T} Z`;
+    b.style.setProperty('--ruta', `path("${ruta}")`);
+    b.style.setProperty('--vuelta', ((2 * (w + h)) / 115).toFixed(2) + 's');
+  });
+  if (!quieto) {
+    luces.forEach((b) => {
+      const caja = $('.btn__luz', b);
+      for (let k = 0; k < 12; k++) { const i = document.createElement('i'); i.style.setProperty('--k', k); caja.append(i); }
+    });
+    trazaLuces();
+    let rt = 0;
+    addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(trazaLuces, 150); });
+    if (document.fonts) document.fonts.ready.then(trazaLuces);
+  }
+  const cinta = $('[data-cinta]');
+  if (cinta && !quieto) {
+    const ritmo = () => cinta.style.setProperty('--cinta', ($('.cinta__grupo', cinta).offsetWidth / 62).toFixed(1) + 's');
+    ritmo();
+    if (document.fonts) document.fonts.ready.then(ritmo);
+    // fuera de la vista no gasta; con el dedo, un toque la para y otro la sigue
+    vigila(cinta, (si) => cinta.classList.toggle('lejos', !si), '0px', false);
+    cinta.addEventListener('click', () => cinta.classList.toggle('parada'));
+  }
+
   /* ── 1 · Hero ── */
   $$('.hero .linea').forEach((l, n) => l.style.setProperty('--n', n));
   if (!quieto) {
@@ -68,8 +98,52 @@
     setTimeout(una, 1200);
   }
 
-  /* ── 2 · Lámpara de inspección: recorre el texto y cada línea aparece al pasar ── */
+  /* ── 2 · Lámpara de inspección: recorre el texto; el titular sube palabra a palabra ── */
   const taller = $('[data-lampara]');
+  const h1 = $('[data-palabras]');
+  if (h1 && !quieto) {
+    const palabras = h1.textContent.trim().split(/\s+/);
+    h1.textContent = '';
+    palabras.forEach((p, n) => {
+      const w = document.createElement('span'); w.className = 'w';
+      const i = document.createElement('span'); i.textContent = p; i.style.setProperty('--n', n);
+      w.append(i); h1.append(w);
+      if (n < palabras.length - 1) h1.append(' ');
+    });
+  }
+  /* El foco: la lámpara pasa una vez por las piezas al llegar; luego sigue al cursor (en el móvil, al tocar) */
+  const foco = $('[data-foco]');
+  if (foco && !quieto) {
+    const img = $('.foco__img', foco), lamp = $('.foco__lampara', foco), disco = $('.foco__disco', foco);
+    const barrido = () => {
+      const W = disco.offsetWidth;
+      lamp.animate([
+        { opacity: 0, transform: `translate(${-W * .42}px, ${W * .08}px)` },
+        { opacity: 1, offset: .2 }, { opacity: 1, offset: .75 },
+        { opacity: 0, transform: `translate(${W * .42}px, ${-W * .06}px)` },
+      ], { duration: 1900, easing: 'cubic-bezier(.45, 0, .25, 1)' });
+    };
+    vigila(foco, () => setTimeout(barrido, 1100), '0px 0px -30% 0px');
+    if (!tactil) {
+      let ox = 0, oy = 0, tx = 0, ty = 0, dentro = false, corre = 0;
+      const paso = () => {
+        ox += (tx - ox) * .12; oy += (ty - oy) * .12;
+        img.style.transform = `translate3d(${(-ox * 10).toFixed(2)}px, ${(-oy * 10).toFixed(2)}px, 0)`;
+        lamp.style.transform = `translate(${(ox * disco.offsetWidth * .36).toFixed(1)}px, ${(oy * disco.offsetWidth * .36).toFixed(1)}px)`;
+        if (dentro || Math.abs(tx - ox) + Math.abs(ty - oy) > .002) corre = requestAnimationFrame(paso); else corre = 0;
+      };
+      foco.addEventListener('pointermove', (e) => {
+        const b = disco.getBoundingClientRect();
+        tx = Math.max(-1, Math.min(1, (e.clientX - b.left) / b.width * 2 - 1));
+        ty = Math.max(-1, Math.min(1, (e.clientY - b.top) / b.height * 2 - 1));
+        if (!corre) corre = requestAnimationFrame(paso);
+      });
+      foco.addEventListener('pointerenter', () => { dentro = true; lamp.style.transition = 'opacity .4s ease'; lamp.style.opacity = '1'; });
+      foco.addEventListener('pointerleave', () => { dentro = false; tx = 0; ty = 0; lamp.style.opacity = '0'; if (!corre) corre = requestAnimationFrame(paso); });
+    } else {
+      foco.addEventListener('click', barrido);
+    }
+  }
   if (taller && !quieto) {
     vigila(taller, () => {
       const col = $('.taller__texto', taller);
@@ -99,7 +173,7 @@
     const pinta = (fila, retraso = 0) => {
       if (fila.classList.contains('pintada')) return;
       fila.classList.add('pintada');
-      const nombre = $('.pasada__nombre', fila);
+      const nombre = fila.matches('.pasada__nombre') ? fila : $('.pasada__nombre', fila);
       const dist = nombre.offsetWidth + 90;
       const op = { duration: 1100, delay: retraso, easing: 'cubic-bezier(.5, 0, .2, 1)', fill: 'backwards' };
       const a = $('.pasada__pintura', fila).animate([{ transform: `translateX(${-dist}px)` }, { transform: 'translateX(0)' }], op);
@@ -107,8 +181,38 @@
       $('.pasada__niebla', fila).animate([
         { opacity: 0, transform: 'translateX(0)' }, { opacity: 1, offset: .1 }, { opacity: .9, offset: .78 }, { opacity: 0, transform: `translateX(${dist}px)` },
       ], { ...op, fill: 'none' });
+      fila._pintando = a.finished.catch(() => {}).then(() => { fila._pintando = null; });
       return a;
     };
+    window.TVpinta = pinta;
+    /* Pasada de barniz: un brillo de oro recorre el nombre ya pintado (cursor encima o, en el móvil, al cruzar el centro) */
+    const barniz = (fila) => {
+      if (!fila.classList.contains('pintada') || fila.dataset.brilla) return;
+      if (fila._pintando) { if (!fila._espera) { fila._espera = 1; fila._pintando.then(() => { fila._espera = 0; setTimeout(() => barniz(fila), 120); }); } return; }
+      const nombre = $('.pasada__nombre', fila), capa = $('.pasada__barniz', fila), brillo = $('.pasada__brillo', fila);
+      const W = nombre.offsetWidth, banda = capa.offsetWidth;
+      brillo.style.setProperty('--w', W + 'px');
+      fila.dataset.brilla = '1';
+      const op = { duration: 950, easing: 'cubic-bezier(.45, 0, .3, 1)' };
+      capa.animate([{ opacity: 0, transform: `translateX(${-banda}px)` }, { opacity: 1, offset: .12 }, { opacity: 1, offset: .86 }, { opacity: 0, transform: `translateX(${W}px)` }], op)
+        .finished.then(() => { delete fila.dataset.brilla; });
+      brillo.animate([{ transform: `translateX(${banda}px)` }, { transform: `translateX(${-W}px)` }], op);
+    };
+    if (!quieto) filas.forEach((f) => {
+      if (!tactil) f.addEventListener('pointerenter', () => barniz(f));
+      else vigila(f, (si) => { if (si) setTimeout(() => barniz(f), 150); }, '-44% 0px -44% 0px', false);
+    });
+    /* Los tubos del techo parpadean cada uno a su aire y se quedan encendidos */
+    const tubos = $$('.tubo', cabina);
+    const parpadeo = () => tubos.forEach((t, n) => {
+      if (!t.animate) return;
+      try {
+        t.animate([
+          { opacity: 0 }, { opacity: 1, offset: .1 }, { opacity: .1, offset: .18 }, { opacity: .95, offset: .3 }, { opacity: 0, offset: .4 + n % 2 * .05 },
+          { opacity: 1, offset: .55 }, { opacity: .55, offset: .66 }, { opacity: 1 },
+        ], { duration: 620 + (n * 137) % 260, delay: (n * 83) % 170, easing: 'linear', fill: 'backwards', pseudoElement: '::after' });
+      } catch (e) {}
+    });
     let libre = 0;
     const enCola = (fila) => {
       const ahora = performance.now();
@@ -128,6 +232,7 @@
         $('.cabina__apagon', cabina).animate([
           { opacity: 1 }, { opacity: .08, offset: .13 }, { opacity: .82, offset: .22 }, { opacity: .2, offset: .4 }, { opacity: .62, offset: .5 }, { opacity: 0 },
         ], { duration: 720, easing: 'linear' });
+        parpadeo();
         cabina.classList.add('encendida');
         encendida = true;
         setTimeout(() => { filas.filter((f) => esperando.has(f)).forEach(enCola); esperando.clear(); }, 520);
@@ -149,10 +254,17 @@
     const n = botones.length;
     nave.style.setProperty('--paso', PASO + 'ms');
     let i = 0, t = null, inicio = 0, resta = PASO, visible = false, sobre = false, arrancada = false;
+    const pide = $('[data-pide-nave]', nave);
     const pon = (j) => {
+      const antes = i;
       i = (j + n) % n;
       botones.forEach((b, x) => b.setAttribute('aria-pressed', String(x === i)));
-      fotos.forEach((f, x) => f.classList.toggle('es', x === i));
+      if (antes !== i && fotos[antes].classList.contains('es')) {
+        const f = fotos[antes]; f.classList.add('sale');
+        clearTimeout(f._sale); f._sale = setTimeout(() => f.classList.remove('sale'), 900);
+      }
+      fotos.forEach((f, x) => { f.classList.toggle('es', x === i); if (x === i) { f.classList.remove('sale'); clearTimeout(f._sale); } });
+      if (pide) pide.dataset.pide = botones[i].dataset.servicio;
       textos.forEach((p, x) => { p.classList.toggle('es', x === i); if (x === i) p.removeAttribute('aria-hidden'); else p.setAttribute('aria-hidden', 'true'); });
     };
     const para = () => { clearTimeout(t); t = null; if (nave.classList.contains('corre')) resta -= performance.now() - inicio; nave.classList.add('pausa'); };
@@ -217,7 +329,10 @@
   const contacto = $('[data-contacto]');
   if (contacto) {
     $$('.campo__linea', contacto).forEach((l, n) => l.style.setProperty('--t', (.15 + n * .09).toFixed(2) + 's'));
-    if (!quieto) vigila(contacto, () => contacto.classList.add('visto'), '0px 0px -25% 0px');
+    $$('.contacto__datos > div', contacto).forEach((l, n) => l.style.setProperty('--t', (.45 + n * .12).toFixed(2) + 's'));
+    const titulo = $('[data-pinta].contacto__titulo', contacto);
+    if (quieto) { if (titulo) titulo.classList.add('pintada'); }
+    else vigila(contacto, () => { contacto.classList.add('visto'); if (titulo && window.TVpinta) window.TVpinta(titulo, 150); }, '0px 0px -25% 0px');
     let enC = false, enP = false;
     vigila(contacto, (si) => { enC = si; enContacto = enC || enP; alScroll(); }, '0px 0px -30% 0px', false);
     vigila($('.pie'), (si) => { enP = si; enContacto = enC || enP; alScroll(); }, '0px', false);

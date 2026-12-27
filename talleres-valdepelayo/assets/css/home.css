@@ -86,12 +86,30 @@ p { text-wrap: pretty; }
 .btn:focus-visible { border-color: var(--b-luz); color: var(--b-txt-luz); }
 .btn:focus-visible .btn__tubo { transform: none; }
 
+.btn__luz { position: absolute; inset: 0; z-index: 1; pointer-events: none; transition: opacity .2s ease;
+  filter: drop-shadow(0 0 2px oklch(from #F2BA00 l c h / .9)); }
+.btn__luz i { position: absolute; left: 0; top: 0; width: 5px; height: 5px; border-radius: 50%; background: var(--oro-claro);
+  offset-path: var(--ruta, none); offset-rotate: 0deg; offset-distance: 0%; opacity: calc(.1 + var(--k) * .075); transform: scale(calc(.4 + var(--k) * .055)); }
+.btn--tinta .btn__luz i { background: var(--oro); }
+.anima .btn--luz .btn__luz i { animation: recorre var(--vuelta, 4s) linear infinite; animation-delay: calc(var(--k) * -.03s); }
+@keyframes recorre { from { offset-distance: 0%; } to { offset-distance: 100%; } }
+@media (hover: hover) { .btn--luz:hover .btn__luz { opacity: 0; } }
+.btn--luz:focus-visible .btn__luz { opacity: 0; }
+@media (hover: hover) {
+  .btn[href^="tel:"]:hover .btn__ico, .cab__dato[href^="tel:"]:hover svg { animation: timbre .75s var(--sale) both; }
+  .btn[href*="wa.me"]:hover .btn__ico, .cab__dato[href*="wa.me"]:hover svg { animation: salta .55s var(--muelle) both; }
+}
+.barra.ve .btn[href^="tel:"] .btn__ico { animation: timbre .8s var(--sale) .45s both; }
+@keyframes timbre { 15% { transform: rotate(-16deg); } 30% { transform: rotate(13deg); } 45% { transform: rotate(-10deg); } 60% { transform: rotate(7deg); } 75% { transform: rotate(-3deg); } }
+@keyframes salta { 40% { transform: scale(1.22) rotate(-8deg); } }
+
 .enlace { position: relative; display: inline-flex; align-items: center; min-height: 44px; font: 600 14.5px/1.2 var(--f-ui); text-decoration: none; color: var(--tinta); white-space: nowrap; }
 .enlace::before, .enlace::after { content: ''; position: absolute; left: 0; right: 0; bottom: 10px; height: 1.5px; background: currentColor; }
 .enlace::before { opacity: .28; }
 .enlace::after { transform: scaleX(0); transform-origin: left; transition: transform .35s var(--sale); }
 @media (hover: hover) { .enlace:hover::after { transform: none; } }
 .enlace:focus-visible::after { transform: none; }
+.enlace--claro { color: var(--claro); }
 
 /* ── Cabecera fija ── */
 .cab { position: fixed; inset: 0 0 auto; z-index: 50; height: var(--cab-h); color: var(--claro); }
@@ -172,14 +190,19 @@ p { text-wrap: pretty; }
 .hero__llamadas { display: flex; flex-wrap: wrap; gap: 12px; margin-top: clamp(22px, 4svh, 40px); }
 .hero__datos { display: flex; flex-wrap: wrap; gap: 14px 44px; margin-top: clamp(26px, 5svh, 56px); padding-top: 18px; border-top: 1px solid var(--linea-osc);
   font: 500 14.5px/1.4 var(--f-ui); color: var(--claro-suave); }
-.hero__datos li { display: inline-flex; align-items: center; gap: 10px; }
+.hero__datos li { display: inline-flex; }
+.hero__datos a { display: inline-flex; align-items: center; gap: 10px; min-height: 32px; color: inherit; text-decoration: none; }
+.hero__datos a span { position: relative; }
+.hero__datos a span::after { content: ''; position: absolute; left: 0; right: 0; bottom: -3px; height: 1.5px; background: var(--oro); transform: scaleX(0); transform-origin: left; transition: transform .35s var(--sale); }
+@media (hover: hover) { .hero__datos a:hover { color: var(--claro); } .hero__datos a:hover span::after { transform: none; } }
+.hero__datos a:focus-visible span::after { transform: none; }
 .hero__datos svg { width: 19px; height: 19px; color: var(--oro); flex: none; }
 
 /* Entrada (una vez): la foto se revela despacio, las líneas suben, las llamadas detrás. Luego, deriva lenta y constante. */
 .anima .hero__foto { opacity: 0; transform: scale(1.07); transition: opacity 1.5s ease, transform 2.4s var(--sale); }
 .anima .hero.lista .hero__foto { opacity: 1; transform: none; }
-.anima .hero.lista .hero__deriva { animation: deriva 26s ease-in-out 2.2s infinite alternate; }
-@keyframes deriva { to { transform: scale(1.06) translateX(-1.2%); } }
+.anima .hero.lista .hero__deriva { animation: deriva 22s ease-in-out 2.2s infinite alternate; }
+@keyframes deriva { to { transform: scale(1.08) translateX(-1.6%); } }
 .anima .linea > span { transform: translateY(108%); transition: transform 1.05s var(--sale); transition-delay: calc(.35s + var(--n, 0) * .1s); }
 .anima .hero.lista .linea > span { transform: none; }
 .anima .hero__llamadas, .anima .hero__datos { opacity: 0; transform: translateY(14px); transition: opacity .8s ease, transform .9s var(--sale); }
@@ -187,31 +210,62 @@ p { text-wrap: pretty; }
 .anima .hero__datos { transition-delay: 1.05s; }
 .anima .hero.lista .hero__llamadas, .anima .hero.lista .hero__datos { opacity: 1; transform: none; }
 
+/* ── Cinta: sus servicios pasan a velocidad constante; se para bajo el cursor ── */
+.cinta { position: relative; overflow: hidden; background: var(--oro); color: var(--tinta); padding-block: clamp(13px, 1.5vw, 19px); }
+.cinta__pista { display: flex; width: max-content; }
+.cinta__grupo { display: flex; align-items: center; flex: none; font: 700 clamp(1.02rem, .82rem + .8vw, 1.45rem)/1.25 var(--f-display); white-space: nowrap; }
+.cinta__grupo span { padding-inline: clamp(16px, 1.8vw, 28px); }
+.cinta__grupo i { flex: none; width: clamp(22px, 2.2vw, 34px); height: 4px; border-radius: 4px; background: var(--tinta); }
+.anima .cinta__pista { animation: cinta var(--cinta, 40s) linear infinite; }
+@media (hover: hover) { .cinta:hover .cinta__pista { animation-play-state: paused; } }
+.cinta.lejos .cinta__pista, .cinta.parada .cinta__pista { animation-play-state: paused; }
+@keyframes cinta { to { transform: translateX(-50%); } }
+
 /* ── 2 · Quiénes somos: lámpara de inspección ── */
-.taller { padding-block: var(--seccion); background: var(--negro); }
+.taller { overflow-x: clip; padding-block: var(--seccion); background: var(--negro); }
 .taller__rejilla { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(32px, 6vw, 104px); align-items: stretch; }
 .taller__texto { position: relative; display: grid; gap: clamp(20px, 2.4vw, 30px); justify-items: start; align-content: center; padding-block: 24px; }
 .taller h1 { font-size: clamp(1.75rem, .95rem + 2.15vw, 3.05rem); line-height: 1.13; max-width: 21ch; font-weight: 700; }
 .taller p { color: var(--claro-suave); max-width: 58ch; }
-.taller__foto { position: relative; display: grid; place-items: center; overflow: hidden; border-radius: var(--radio); background: var(--papel); padding: clamp(20px, 3.2vw, 52px); }
-.taller__foto img { width: 100%; max-width: 620px; transition: transform .9s var(--sale); }
-@media (hover: hover) { .taller__foto:hover img { transform: scale(1.03); } }
+.taller__llamadas { display: flex; flex-wrap: wrap; gap: 12px; }
+.w { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: .12em; margin-bottom: -.12em; }
+.w > span { display: inline-block; }
+.foco { position: relative; align-self: center; justify-self: end; width: min(100%, 540px); aspect-ratio: 1; }
+.foco__orbita { position: absolute; inset: 0; border-radius: 50%; border: 1px solid oklch(from #F2BA00 l c h / .45); }
+.foco__giro { position: absolute; inset: -1px; border-radius: 50%; }
+.foco__luz { position: absolute; left: 50%; top: 0; width: 9px; height: 9px; margin: -5px 0 0 -4.5px; border-radius: 50%; background: var(--oro-claro); }
+.foco__luz::before { content: ''; position: absolute; inset: -16px; border-radius: 50%; background: radial-gradient(closest-side, oklch(from #F2BA00 l c h / .5), oklch(from #F2BA00 l c h / 0)); }
+.foco__disco { position: absolute; inset: clamp(14px, 2.2vw, 26px); isolation: isolate; overflow: hidden; display: grid; place-items: center; border-radius: 50%; background: var(--papel); }
+.foco__img { width: 80%; transform: translate3d(0, 0, 0); }
+.foco__lampara { position: absolute; left: 15%; top: 15%; width: 70%; height: 70%; border-radius: 50%; pointer-events: none; mix-blend-mode: multiply; opacity: 0;
+  background: radial-gradient(closest-side, oklch(from #F2BA00 l c h / .36), oklch(from #F2BA00 l c h / .12) 58%, oklch(from #F2BA00 l c h / 0)); }
+.anima .foco__giro { animation: gira 22s linear infinite; }
+@keyframes gira { to { transform: rotate(1turn); } }
 .lampara { position: absolute; left: -16px; right: -16px; top: 0; height: 1.5px; pointer-events: none; opacity: 0;
   background: linear-gradient(90deg, transparent, var(--oro) 14%, var(--oro-claro) 50%, var(--oro) 86%, transparent); }
 .lampara::before { content: ''; position: absolute; left: 6%; right: 6%; bottom: 1px; height: 70px;
   background: linear-gradient(0deg, oklch(from #F2BA00 l c h / .16), oklch(from #F2BA00 l c h / 0)); }
 .anima .taller [data-l] { opacity: 0; transform: translateY(10px); transition: opacity .7s ease, transform .9s var(--sale); transition-delay: var(--t, 0s); }
 .anima .taller.visto [data-l] { opacity: 1; transform: none; }
-.anima .taller__foto { opacity: 0; transition: opacity 1.1s ease .15s; }
-.anima .taller__foto img { transform: scale(1.07); transition: transform 1.8s var(--sale) .15s; }
-.anima .taller.visto .taller__foto { opacity: 1; }
-.anima .taller.visto .taller__foto img { transform: none; }
-@media (hover: hover) { .anima .taller.visto .taller__foto:hover img { transform: scale(1.03); transition-duration: .9s; transition-delay: 0s; } }
+.anima .taller .w > span { transform: translateY(110%); transition: transform .95s var(--sale); transition-delay: calc(.12s + var(--n, 0) * .045s); }
+.anima .taller.visto .w > span { transform: none; }
+.anima .foco__disco { opacity: 0; transform: scale(.86); transition: opacity .9s ease .15s, transform 1.4s var(--muelle) .15s; }
+.anima .foco__img { scale: 1.14; transition: scale 1.9s var(--sale) .15s; }
+.anima .foco__orbita { opacity: 0; transform: scale(.92) rotate(-60deg); transition: opacity 1s ease .55s, transform 1.8s var(--sale) .55s; }
+.anima .taller.visto .foco__disco, .anima .taller.visto .foco__orbita { opacity: 1; transform: none; }
+.anima .taller.visto .foco__img { scale: 1; }
 
 /* ── 3 · La cabina: se encienden los tubos y los servicios se pintan ── */
 .cabina { position: relative; overflow: clip; padding-block: var(--seccion) calc(var(--seccion) * .45); background: var(--cabina); color: var(--tinta); }
 .cabina__apagon { position: absolute; inset: 0; z-index: 4; background: var(--negro); pointer-events: none; opacity: 0; }
 .anima .cabina:not(.encendida) .cabina__apagon { opacity: 1; }
+.cabina__techo { position: absolute; z-index: 5; top: clamp(26px, 3.2vw, 46px); left: 50%; width: min(64%, 860px); transform: translateX(-50%);
+  display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: clamp(10px, 1.6vw, 24px); pointer-events: none; }
+.tubo { position: relative; height: 4px; border-radius: 4px; background: oklch(60% .006 90 / .38); }
+.tubo::after { content: ''; position: absolute; inset: 0; border-radius: inherit; background: var(--oro); opacity: 0; }
+.tubo::before { content: ''; position: absolute; left: -8%; right: -8%; top: 3px; height: 60px; opacity: 0; transition: opacity 1s ease .45s;
+  background: radial-gradient(60% 100% at 50% 0, oklch(from #F2BA00 l c h / .2), oklch(from #F2BA00 l c h / 0)); }
+.cabina.encendida .tubo::after, .cabina.encendida .tubo::before { opacity: 1; }
 .cabecera { display: grid; justify-items: center; gap: clamp(16px, 2vw, 24px); text-align: center; }
 .cabecera h2 { font-size: clamp(1.7rem, .95rem + 2.05vw, 2.95rem); max-width: 24ch; }
 .cabecera p { color: var(--tinta-suave); max-width: 64ch; }
@@ -222,30 +276,41 @@ p { text-wrap: pretty; }
 .pasada::after { content: ''; position: absolute; left: 0; right: 0; bottom: -1px; height: 3px; background: var(--oro); transform: scaleX(0); transform-origin: left; transition: transform .6s var(--sale); }
 @media (hover: hover) { .pasada:hover::after { transform: none; } }
 .pasada.cruza::after { transform: none; }
-.pasada__nombre { position: relative; font: 800 clamp(2.15rem, .8rem + 4.6vw, 5.5rem)/1.02 var(--f-display); letter-spacing: 0; }
+.pasada__nombre { position: relative; justify-self: start; width: fit-content; max-width: 100%; font: 800 clamp(2.15rem, .8rem + 4.6vw, 5.5rem)/1.02 var(--f-display); letter-spacing: 0; }
 .pasada__chapa { display: block; color: transparent; -webkit-text-stroke: 1.3px oklch(19% .01 85 / .42); }
 .pasada__pintura { position: absolute; top: -.2em; bottom: -.3em; left: 0; right: -90px; overflow: hidden; color: var(--tinta);
   -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 90px), transparent); mask-image: linear-gradient(90deg, #000 calc(100% - 90px), transparent); }
 .pasada__mano { position: absolute; top: .2em; left: 0; width: calc(100% - 90px); }
 .pasada__niebla { position: absolute; top: 50%; left: -60px; width: 120px; height: 1.6em; margin-top: -.8em; pointer-events: none; opacity: 0; border-radius: 50%;
   background: radial-gradient(closest-side, oklch(from #F2BA00 l c h / .55), oklch(from #F2BA00 l c h / .18) 55%, oklch(from #F2BA00 l c h / 0)); }
-.anima .pasada:not(.pintada) .pasada__pintura { transform: translateX(-120%); }
+.anima [data-pinta]:not(.pintada) .pasada__pintura { transform: translateX(-120%); }
+.pasada__barniz { position: absolute; top: -.2em; bottom: -.3em; left: 0; width: 2.6em; overflow: hidden; pointer-events: none; opacity: 0;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 42%, #000 58%, transparent); mask-image: linear-gradient(90deg, transparent, #000 42%, #000 58%, transparent); }
+.pasada__brillo { position: absolute; top: .2em; left: 0; width: var(--w, 100%); color: var(--oro); }
+.cabina__llamadas { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: clamp(24px, 3vw, 34px); }
 .pasada__para { font-size: clamp(1rem, .95rem + .3vw, 1.18rem); line-height: 1.45; color: var(--tinta-suave); }
 .cabina__cierre { margin: clamp(36px, 4.5vw, 60px) auto 0; max-width: 62ch; text-align: center; color: var(--tinta-suave); }
-.anima .cabina .cabecera > *, .anima .cabina__incluyen, .anima .pasada__para, .anima .pasada .enlace, .anima .cabina__cierre { opacity: 0; transition: opacity .9s ease; }
-.anima .cabina.encendida .cabecera > *, .anima .cabina.encendida .cabina__incluyen, .anima .cabina.encendida .cabina__cierre,
-.anima .pasada.pintada .pasada__para, .anima .pasada.pintada .enlace { opacity: 1; }
+.anima .cabina .cabecera > *, .anima .cabina__incluyen, .anima .pasada__para, .anima .pasada .btn, .anima .cabina__cierre, .anima .cabina__llamadas { opacity: 0; transition: opacity .9s ease; }
+.anima .cabina.encendida .cabecera > *, .anima .cabina.encendida .cabina__incluyen, .anima .cabina.encendida .cabina__cierre, .anima .cabina.encendida .cabina__llamadas,
+.anima .pasada.pintada .pasada__para, .anima .pasada.pintada .btn { opacity: 1; }
+.anima .cabina.encendida .cabina__llamadas { transition-delay: .3s; }
 .anima .cabina.encendida .cabecera p { transition-delay: .15s; }
 .anima .pasada.pintada .pasada__para { transition-delay: .25s; }
-.anima .pasada.pintada .enlace { transition-delay: .4s; }
+.anima .pasada.pintada .btn { transition-delay: .4s; }
 
 /* ── 4 · Las naves (sobre el suelo claro, naves oscuras) ── */
 .naves { padding-block: clamp(28px, 3.4vw, 48px) calc(var(--seccion) * .72); background: var(--cabina); }
 .naves__rejilla { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(16px, 2.2vw, 30px); align-items: stretch; }
 .nave { display: grid; grid-template-rows: auto 1fr; background: var(--negro); color: var(--claro); border-radius: var(--radio); overflow: hidden; box-shadow: var(--sombra); }
 .nave__fotos { position: relative; aspect-ratio: 16 / 10; overflow: hidden; background: var(--negro-2); }
-.nave__fotos img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transform: scale(1.07); transition: opacity .8s ease, transform 1.6s var(--sale); }
-.nave__fotos img.es { opacity: 1; transform: none; }
+.nave__fotos img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .8s ease, transform .9s var(--sale); }
+.nave__fotos img.es { opacity: 1; }
+.anima .nave.corre .nave__fotos img.es, .anima .nave__fotos img.sale { animation: acerca var(--paso, 5s) linear both; }
+.anima .nave__fotos img.sale, .anima .nave.pausa .nave__fotos img.es { animation-play-state: paused; }
+@keyframes acerca { from { scale: 1; } to { scale: 1.08; } }
+.nave__cuerpo { container-type: inline-size; }
+.nave__llamadas { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 26px; }
+@container (max-width: 470px) { .nave__llamadas { flex-direction: column; align-items: flex-start; gap: 2px; } }
 .nave__cuerpo { display: grid; grid-template-rows: auto auto 1fr auto; gap: clamp(18px, 2vw, 24px); align-content: start; justify-items: start; padding: clamp(22px, 2.6vw, 40px); }
 .nave h2 { font-size: clamp(1.25rem, .9rem + .95vw, 1.72rem); line-height: 1.2; font-weight: 650; max-width: 26ch; min-height: 2.4em; }
 .nave__lista { width: 100%; border-top: 1px solid var(--linea-osc); }
@@ -285,9 +350,10 @@ p { text-wrap: pretty; }
 .anima .seguro__texto, .anima .seguro__llamadas { opacity: 0; transform: translateY(12px); transition: opacity .8s ease .55s, transform .9s var(--sale) .55s; }
 .anima .seguro__llamadas { transition-delay: .7s; }
 .anima .seguro.visto .seguro__texto, .anima .seguro.visto .seguro__llamadas { opacity: 1; transform: none; }
+.anima .seguro.visto .seguro__deriva { animation: deriva 24s ease-in-out .3s infinite alternate; }
 
 /* ── 6 · Contacto (capítulo oro) ── */
-.contacto { padding-block: var(--seccion); background: var(--oro); color: var(--tinta); }
+.contacto { overflow-x: clip; padding-block: var(--seccion); background: var(--oro); color: var(--tinta); }
 .contacto__rejilla { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(32px, 5vw, 88px); align-items: stretch; }
 .contacto h2 { font-size: clamp(2rem, 1rem + 2.7vw, 3.7rem); line-height: 1.04; font-weight: 750; margin-bottom: clamp(24px, 3vw, 40px); }
 .form { display: grid; gap: clamp(18px, 2vw, 24px); }
@@ -322,13 +388,14 @@ p { text-wrap: pretty; }
 .contacto__mapa { position: relative; border-radius: var(--radio); overflow: hidden; background: var(--cabina); box-shadow: 0 0 0 1.5px var(--tinta); }
 .contacto__mapa iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
 .contacto__datos { display: grid; border-bottom: 1.5px solid var(--tinta); }
-.contacto__datos div { display: grid; grid-template-columns: 7.5rem minmax(0, 1fr); column-gap: 16px; align-items: baseline; padding-block: 12px; border-top: 1.5px solid var(--tinta); }
+.contacto__datos div { position: relative; display: grid; grid-template-columns: 7.5rem minmax(0, 1fr); column-gap: 16px; align-items: baseline; padding-block: 12px; }
 .contacto__datos .nw { white-space: nowrap; }
 .contacto__datos dt { font: 750 14px/1.3 var(--f-ui); }
 .contacto__datos dd { font-size: 14.5px; line-height: 1.6; }
 .contacto__datos a { text-decoration-thickness: 1px; text-underline-offset: 3px; }
-.anima .contacto h2 { opacity: 0; transform: translateY(18px); transition: opacity .8s ease, transform 1s var(--sale); }
-.anima .contacto.visto h2 { opacity: 1; transform: none; }
+.contacto__datos div::before { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 1.5px; background: var(--tinta); transform-origin: left; }
+.anima .contacto__datos div::before { transform: scaleX(0); transition: transform .9s var(--sale); transition-delay: var(--t, 0s); }
+.anima .contacto.visto .contacto__datos div::before { transform: none; }
 
 /* ── Pie: tres líneas finas ── */
 .pie { background: var(--negro); color: var(--claro-suave); padding-block: 28px 30px; font: 500 14px/1.5 var(--f-ui); }
@@ -367,7 +434,7 @@ p { text-wrap: pretty; }
 /* ── Tableta y móvil ── */
 @media (max-width: 899px) {
   .taller__rejilla, .naves__rejilla, .contacto__rejilla { grid-template-columns: minmax(0, 1fr); }
-  .taller__foto { max-width: 560px; justify-self: center; width: 100%; }
+  .foco { justify-self: center; width: min(100%, 460px); }
   .pasada { grid-template-columns: minmax(0, 1fr) auto; row-gap: 4px; }
   .pasada__nombre { grid-column: 1 / -1; }
   .contacto__lugar { grid-template-rows: 300px auto; }
@@ -389,7 +456,11 @@ p { text-wrap: pretty; }
   .taller { padding-block: 72px 64px; }
   .taller__rejilla { gap: 28px; }
   .pasada { grid-template-columns: minmax(0, 1fr); }
-  .pasada .enlace { justify-self: start; margin-top: -6px; }
+  .pasada .btn { justify-self: start; margin-top: 2px; }
+  .cabina__techo { width: 82%; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .tubo:nth-child(n+4) { display: none; }
+  .hero__datos a { min-height: 44px; }
+  .taller__llamadas .btn, .cabina__llamadas .btn { width: 100%; }
   .form__par { grid-template-columns: minmax(0, 1fr); gap: 18px; }
   .form__par .campo:first-child::after { display: none; }
   .form .btn { justify-self: stretch; width: 100%; }
@@ -423,5 +494,5 @@ p { text-wrap: pretty; }
 
 /* ── Quieto: «reducir movimiento» o ?ss: nada se mueve y todo se ve ── */
 .quieto *, .quieto *::before, .quieto *::after { animation: none !important; transition: none !important; }
-.quieto .nave__tiempo { display: none; }
+.quieto .nave__tiempo, .quieto .btn__luz { display: none; }
 .captura .cookies { display: none !important; }
