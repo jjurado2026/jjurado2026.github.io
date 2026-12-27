@@ -1,125 +1,126 @@
-/* Lo que comparten las dos propuestas: cabecera, entradas, vídeos y formulario */
+/* Lo que comparten las dos propuestas */
 export const $ = (s, r = document) => r.querySelector(s);
 export const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 export const quieto = matchMedia('(prefers-reduced-motion: reduce)');
 export const espera = ms => new Promise(r => setTimeout(r, ms));
-
-/* Entra una vez: añade .ve al llegar a pantalla */
-export function alEntrar(els, fn, margen = '0px 0px -18% 0px') {
-  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { io.unobserve(e.target); fn(e.target); } }), { rootMargin: margen });
-  [].concat(els).forEach(e => e && io.observe(e));
+export function mientras(el, fn, margen = '0px', umbral = 0) { new IntersectionObserver(e => fn(e.at(-1).isIntersecting), { rootMargin: margen, threshold: umbral }).observe(el); }
+export function alEntrar(els, fn, margen = '0px 0px -12% 0px') {
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { io.unobserve(e.target); fn(e.target); } }), { rootMargin: margen }); els.forEach(e => io.observe(e));
 }
 
-/* Mientras se ve: útil para lo que se repite */
-export function mientras(el, fn, margen = '0px') {
-  new IntersectionObserver(es => fn(es.at(-1).isIntersecting), { rootMargin: margen }).observe(el);
-}
-
-export function cabecera() {
-  const cab = $('.cab'), menu = $('.menu'), temas = $$('main > [data-tema]');
-  let antes = scrollY;
+function cabecera() {
+  const cab = $('.cab'), menu = $('.menu'), temas = $$('[data-tema]'), enl = $$('.cab nav a');
   const mira = () => {
-    const y = scrollY, h = cab.offsetHeight;
-    const s = temas.filter(e => { const r = e.getBoundingClientRect(); return r.top <= h / 2 && r.bottom > h / 2; }).at(-1);
-    if (s) { cab.dataset.en = s.dataset.cab || s.dataset.tema; cab.classList.toggle('en-hero', s.classList.contains('hero')); }
-    cab.classList.toggle('fuera', y > 40);
-    if (Math.abs(y - antes) > 6) { cab.classList.toggle('baja', y > antes && y > 160 && !cab.classList.contains('abierta')); antes = y; }
+    const m = cab.offsetHeight / 2; cab.classList.toggle('fuera', scrollY > 24);
+    const s = temas.filter(e => { const r = e.getBoundingClientRect(); return r.top <= m && r.bottom > m; }).at(-1); if (s) cab.dataset.en = s.dataset.tema;
+    let aqui = null; for (const a of enl) { const d = $(a.hash); if (d && d.getBoundingClientRect().top < innerHeight * .4) aqui = a; } if ($('#contacto').getBoundingClientRect().top < innerHeight * .4) aqui = null;
+    for (const a of enl) a === aqui ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current');
   };
-  let pide = 0; addEventListener('scroll', () => { pide ||= requestAnimationFrame(() => { pide = 0; mira(); }); }, { passive: true });
-  addEventListener('resize', mira); mira();
-  const abre = si => {
-    cab.classList.toggle('abierta', si); menu.setAttribute('aria-expanded', si); menu.textContent = si ? 'Cerrar' : 'Menú';
-    document.documentElement.style.overflow = si ? 'hidden' : ''; for (const e of $$('main, .pie')) e.inert = si;
-  };
+  let p = 0; const pide = () => { p ||= requestAnimationFrame(() => { p = 0; mira(); }); }; addEventListener('scroll', pide, { passive: true }); addEventListener('resize', pide); mira();
+  const abre = si => { cab.classList.toggle('abierta', si); menu.setAttribute('aria-expanded', si); $('.oculto', menu).textContent = si ? 'Cerrar el menú' : 'Menú'; document.documentElement.style.overflow = si ? 'hidden' : ''; for (const e of $$('main, .pie')) e.inert = si; };
   menu.addEventListener('click', () => abre(!cab.classList.contains('abierta')));
   cab.addEventListener('click', e => { if (e.target.closest('a')) abre(false); });
   addEventListener('keydown', e => { if (e.key === 'Escape' && cab.classList.contains('abierta')) { abre(false); menu.focus(); } });
   matchMedia('(min-width: 1021px)').addEventListener('change', e => { if (e.matches) abre(false); });
 }
 
-/* Vídeos: se cargan al acercarse y solo corren a la vista. data-src, y data-src-m en móvil. En una pestaña cerrada, ni cargan */
-export function videos() {
-  const peq = matchMedia('(max-width: 700px)').matches;
-  for (const v of $$('video[data-src]')) {
-    let cerca = false; const panel = v.closest('[role="tabpanel"]'); v.muted = true;
-    const va = () => {
-      const si = cerca && (!panel || panel.classList.contains('es'));
-      if (si && !v.src) { v.src = peq && v.dataset.srcM || v.dataset.src; v.load(); }
-      if (quieto.matches) return;
-      si ? v.play().catch(() => {}) : v.pause();
-    };
-    mientras(v, si => { cerca = si; va(); }, '120px'); panel?.parentNode.addEventListener('cambia', va);
-  }
-  for (const b of $$('[data-sonido]')) {
-    const v = $(b.dataset.sonido);
-    b.addEventListener('click', () => { v.muted = !v.muted; if (!v.muted) { v.currentTime = 0; v.play().catch(() => {}); } pinta(); });
-    const pinta = () => { $('span', b).textContent = v.muted ? 'Activar el sonido' : 'Quitar el sonido'; };
-    mientras(v, si => { if (!si && !v.muted) { v.muted = true; pinta(); } });
-  }
+/* Un turno que se repite mientras se ve. fn recibe `vale()`: falso si hay que dejarlo */
+export function turno(el, fn, umbral = .25) {
+  let ve = false, n = 0; const arranca = async () => { const yo = ++n, vale = () => ve && yo === n; while (vale()) await fn(vale); };
+  mientras(el, si => { if (si === ve) return; ve = si; si ? arranca() : n++; }, '0px', umbral);
+  return { otra: () => { n++; if (ve) arranca(); } };
 }
 
-/* El mensaje crece con lo que se escribe, también donde no hay field-sizing */
-const crece = c => { if (CSS.supports('field-sizing', 'content')) return; c.style.height = 'auto'; c.style.height = c.scrollHeight + 2 + 'px'; };
-
-/* «¿Te suena?»: lo marcado llega al formulario */
-export function suena() {
-  const marcas = $$('[data-suena]'), boton = $('[data-quiero]'), msg = $('#mensaje'), serv = $$('[name="servicio"]');
-  if (!marcas.length) return;
-  let mio = '';
-  const pinta = () => {
-    const m = marcas.filter(c => c.checked), n = m.length, toca = new Set(m.map(c => c.dataset.suena));
-    if (boton) $('span', boton).textContent = n === 0 ? 'Cuéntame qué necesitas' : n === 1 ? 'Quiero arreglar esto' : `Quiero arreglar estas ${n} cosas`;
-    for (const s of serv) if (s.dataset.auto || toca.has(s.value)) { s.checked = toca.has(s.value); s.dataset.auto = s.checked ? '1' : ''; }
-    const t = n ? 'Me pasa esto: ' + m.map(c => c.dataset.yo).join('; ') + '. ' : '';
-    if (!msg.value.trim() || msg.value === mio) { msg.value = t; mio = t; crece(msg); }
-  };
-  marcas.forEach(c => c.addEventListener('change', pinta)); pinta();
-}
-
-/* Formulario: valida de verdad. En la propuesta no envía, y lo dice */
-export function formulario(alAcabar) {
-  const f = $('.form'); if (!f) return;
-  const aviso = $('.aviso', f), serv = $$('[name="servicio"]', f);
-  const revisa = () => [[serv[0], !serv.some(s => s.checked), 'servicio'], ...['nombre', 'email', 'mensaje'].map(n => {
-    const c = f.elements[n]; return [c, !c.value.trim() || !c.checkValidity() || (n === 'email' && !/@[^@\s]+\.[^@\s.]{2,}$/.test(c.value.trim())), n];
-  })];
-  const pon = ([el, mal, id]) => { $('#e-' + id).hidden = !mal; if (id !== 'servicio') el.setAttribute('aria-invalid', mal); };
-  let tocado = false; f.elements.mensaje.addEventListener('input', e => crece(e.target));
-  f.addEventListener('submit', e => {
-    e.preventDefault(); tocado = true; const r = revisa(); r.forEach(pon); aviso.textContent = '';
-    const p = r.find(q => q[1]); if (p) return p[0].focus();
-    aviso.textContent = 'Dalo por hecho. (Esto es una propuesta y aún no envía: en la web publicada llegará a jjuradogarciadelrio@gmail.com.)';
-    alAcabar?.(f);
+/* La tarjeta de la portada: cada paso se cumple y se pasa al siguiente servicio */
+function ejemplos(el) {
+  const s = $$('.eje__s', el), t = $$('[role="tab"]', el), L = s.map(p => $$('ol li', p)), V = s.map(p => $('.ver', p)), S = 2800, dura = e => +e.dataset.ms || 640, D = L.map((l, k) => V[k] ? 8200 : l.length ? l.reduce((a, e) => a + dura(e) + 240, 420) + S : 7000); let i = 0, fijo = false, encima = false;
+  const pon = k => { i = k; s.forEach((e, j) => { e.classList.toggle('es', j === k); }); t.forEach((e, j) => { e.setAttribute('aria-selected', j === k); e.tabIndex = j === k ? 0 : -1; }); };
+  if (quieto.matches) { L.forEach((l, k) => V[k] ? crecida(V[k]) : l.forEach(e => e.classList.add('hecho'))); t.forEach((b, k) => b.addEventListener('click', () => pon(k))); return teclas(t, pon); }
+  const r = turno(el, async vale => {
+    const l = L[i], d = D[i]; if (!V[i]) l.forEach(e => e.classList.remove('va', 'hecho')); el.classList.remove('corre'); el.style.setProperty('--dura', d / 1000 + 's'); void el.offsetWidth; el.classList.toggle('corre', !fijo);
+    if (V[i]) await version(V[i], vale, 3200);
+    else { await espera(420); for (const e of l) { if (!vale()) return; e.classList.add('va'); await espera(dura(e)); if (!vale()) return; e.classList.replace('va', 'hecho'); await espera(240); } await espera(l.length ? S : d - 420); }
+    while (vale() && (encima || fijo)) await espera(300); if (vale()) pon((i + 1) % s.length);
   });
-  f.addEventListener('input', () => { if (tocado) revisa().forEach(r => { if (!r[1]) pon(r); }); });
+  const elige = k => { fijo = true; el.classList.remove('corre'); pon(k); r.otra(); };
+  t.forEach((b, k) => b.addEventListener('click', () => elige(k))); teclas(t, elige);
+  el.addEventListener('pointerenter', e => { encima = e.pointerType === 'mouse'; }); el.addEventListener('pointerleave', () => { encima = false; });
+  el.addEventListener('focusin', () => { encima = true; }); el.addEventListener('focusout', () => { encima = false; });
+}
+export function teclas(t, elige) { t.forEach((b, k) => b.addEventListener('keydown', e => { const d = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key]; if (!d) return; e.preventDefault(); const j = (k + d + t.length) % t.length; elige(j); t[j].focus(); })); }
+
+/* Entra un mensaje, pasa por el punto y sale hecho. Los tres, uno detrás de otro */
+function flujo(el) {
+  const ent = $$('.flujo__e li', el), sal = $$('.flujo__s li', el), centro = $('.flujo__c', el); if (quieto.matches) return sal.forEach(e => e.classList.add('hecho'));
+  const viaja = (c, ms, vale) => new Promise(fin => {
+    const w = c.ownerSVGElement.viewBox.baseVal.width, L = c.getTotalLength(), b = document.createElement('i'); b.className = 'pulso'; el.append(b); const t0 = performance.now();
+    const f = t => { const q = Math.min(1, (t - t0) / ms), e = q < .5 ? 2 * q * q : 1 - (2 - 2 * q) ** 2 / 2, pt = c.getPointAtLength(L * e), z = el.clientWidth / w; b.style.transform = `translate(${pt.x * z}px,${pt.y * z}px)`; if (q < 1 && vale()) requestAnimationFrame(f); else { b.remove(); fin(); } }; requestAnimationFrame(f);
+  });
+  turno(el, async vale => {
+    const c = $$('path', $$('svg', el).find(s => getComputedStyle(s).display !== 'none')); sal.forEach(e => e.classList.remove('hecho')); await espera(700);
+    for (let k = 0; k < 3; k++) {
+      if (!vale()) return; ent[k].classList.add('toca'); await espera(260); await viaja(c[k], 620, vale); if (!vale()) return ent[k].classList.remove('toca');
+      centro.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.16)' }, { transform: 'scale(1)' }], { duration: 560, easing: 'cubic-bezier(.16,1,.3,1)' }); ent[k].classList.remove('toca');
+      await espera(140); await viaja(c[3 + k], 620, vale); if (!vale()) return; sal[k].classList.add('hecho'); await espera(420);
+    }
+    await espera(3400);
+  });
 }
 
-/* Algo que pasa solo: se para con el ratón encima, con el foco y fuera de pantalla. Si alguien elige a mano, ya no se mueve más */
-export function pasaSolo(zona, dura, sigue, { para = [zona], margen = '-25% 0px' } = {}) {
-  let raton = false, foco = false, visto = false, fijo = false, reloj = 0;
-  const pon = () => { clearTimeout(reloj); if (raton || foco || fijo || !visto || quieto.matches) return; reloj = setTimeout(sigue, typeof dura === 'function' ? dura() : dura); };
-  for (const z of para) {
-    z.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') { raton = true; pon(); } });
-    z.addEventListener('pointerleave', () => { raton = false; pon(); });
-    z.addEventListener('focusin', e => { if (e.target.matches(':focus-visible')) { foco = true; pon(); } });
-    z.addEventListener('focusout', () => { foco = false; pon(); });
+/* El montaje se mueve con el vídeo de verdad */
+function montaje(el) {
+  const v = $('video', el), cab = $('.cabezal', el), fr = $$('[data-t]', el), pista = $('.pista__c', el), b = $('.son', el); let ve = false, D = 32;
+  const marca = () => { const t = v.currentTime || 0; cab.style.transform = `translateX(${pista.clientWidth * t / D}px)`; let k = 0; fr.forEach((f, i) => { if (t >= +f.dataset.t) k = i; }); fr.forEach((f, i) => f.classList.toggle('es', i === k)); };
+  const f = () => { marca(); if (ve) requestAnimationFrame(f); };
+  mientras($('.mont__v', el), si => { ve = si; if (si) { if (!v.src) { v.src = v.dataset.src; v.muted = true; } if (!quieto.matches) { v.play().catch(() => {}); requestAnimationFrame(f); } } else { v.pause(); if (!v.muted) suena(false); } }, '80px'); marca();
+  const suena = si => { v.muted = !si; b.setAttribute('aria-pressed', si); b.setAttribute('aria-label', si ? 'Quitar el sonido' : 'Activar el sonido'); };
+  b.addEventListener('click', () => { const si = v.muted; suena(si); if (si) { v.currentTime = 0; v.play().catch(() => {}); if (quieto.matches) { ve = true; requestAnimationFrame(f); } } });
+}
+
+/* Escalado: cuatro versiones de un anuncio; se apagan las que no venden y la que sí, crece */
+const dice = (el, k) => $$('.ver__t span', el).forEach((e, i) => e.classList.toggle('es', i === k)), crecida = el => { el.classList.add('crece'); $$('li:not(.gana)', el).forEach(e => e.classList.add('no')); dice(el, 2); };
+async function version(el, vale, fin) {
+  const l = $$('li:not(.gana)', el); el.classList.remove('crece'); l.forEach(e => e.classList.remove('no')); dice(el, 0); await espera(1700); if (!vale()) return; dice(el, 1);
+  for (const e of l) { if (!vale()) return; e.classList.add('no'); await espera(560); }
+  await espera(700); if (!vale()) return; dice(el, 2); el.classList.add('crece'); await espera(fin);
+}
+function versiones(el) { quieto.matches ? crecida(el) : turno(el, vale => version(el, vale, 4600)); }
+
+function formulario() {
+  const f = $('.form'), r = $('.form__r'); if (!f) return;
+  // quien llega desde «También» trae marcado «Otro servicio» y cuál es, ya escrito
+  let nota = ''; $$('[data-serv]').forEach(a => a.addEventListener('click', () => { const m = $('textarea', f); $('[value="Otro servicio"]', f).checked = true; if (!m.value.trim() || m.value === nota) m.value = nota = `Me interesa: ${a.dataset.serv}. `; }));
+  const mira = c => { const mal = !c.checkValidity() || !c.value.trim(), e = $('#' + c.getAttribute('aria-describedby')); c.setAttribute('aria-invalid', mal); e.hidden = !mal; return !mal; }, C = $$('[required]', f);
+  C.forEach(c => c.addEventListener('blur', () => { if (c.value) mira(c); })); C.forEach(c => c.addEventListener('input', () => { if (c.getAttribute('aria-invalid') === 'true') mira(c); }));
+  f.addEventListener('submit', e => { e.preventDefault(); const mal = C.filter(c => !mira(c)); if (mal.length) { r.textContent = ''; return mal[0].focus(); } r.textContent = 'Todo correcto. En esta propuesta el formulario todavía no envía: en la web publicada, el mensaje me llega al correo.'; });
+}
+
+/* El cristal se aparta: la palabra se ve partida en lamas y se enfoca */
+const parte = el => { if (el.classList.contains('foco')) return; const t = el.textContent.split(/(\s+)/); el.textContent = ''; for (const x of t) { if (!x.trim()) { el.append(x); continue; } const p = document.createElement('span'), r = document.createElement('span'); p.className = 'pal'; r.className = 'pal__r'; r.textContent = x; p.append(r); el.append(p); } el.classList.add('foco'); };
+export function enfoca(el, { ms = 1300, paso = 24, lama = 24 } = {}) {
+  parte(el); if (quieto.matches || el.dataset.enfocada) { el.classList.add('nitida'); return; } el.dataset.enfocada = 1; const fines = []; let k = 0;
+  for (const p of $$('.pal', el)) {
+    const r = $('.pal__r', p), em = parseFloat(getComputedStyle(p).fontSize), ex = em * .14, W = r.offsetWidth + 2 * ex, n = Math.max(5, Math.round(W / Math.max(lama, em * .3))), w = W / n, c = document.createElement('span'); c.className = 'lamas'; c.setAttribute('aria-hidden', 'true');
+    for (let i = 0; i < n; i++, k++) {
+      const a = document.createElement('i'), b = document.createElement('i'), o = (i + .5) * w - ex; a.style.left = i * w + 'px'; a.style.width = w + .6 + 'px'; b.style.left = ex - i * w + 'px'; b.style.transformOrigin = `${o}px 50%`; b.textContent = r.textContent; a.append(b); c.append(a);
+      fines.push(b.animate([{ transform: 'scaleX(.3)', opacity: 0 }, { opacity: 1, offset: .3 }, { transform: 'none', opacity: 1 }], { duration: ms, delay: k * paso, easing: 'cubic-bezier(.16,1,.3,1)', fill: 'both' }).finished);
+    }
+    p.append(c);
   }
-  mientras(zona, si => { visto = si; pon(); }, margen);
-  pon.fija = () => { fijo = true; pon(); };
-  return pon;
+  Promise.all(fines).catch(() => {}).then(() => { el.classList.add('nitida'); for (const l of $$('.lamas', el)) l.remove(); });
 }
 
-/* Pestañas: clic, flechas y, si se pide, solas */
-export function pestanas(zona, { dura, alPoner, raton }) {
-  const t = $$('[role="tab"]', zona), p = $$('[role="tabpanel"]', zona); let n = 0;
-  const pon = (i, foco) => {
-    const antes = n; n = (i + t.length) % t.length;
-    t.forEach((e, j) => { e.setAttribute('aria-selected', j === n); e.tabIndex = j === n ? 0 : -1; });
-    alPoner?.(p[n], p[antes]); p.forEach((e, j) => e.classList.toggle('es', j === n));
-    p[n].parentNode.dispatchEvent(new Event('cambia')); if (foco) t[n].focus(); sigue();
-  };
-  const sigue = pasaSolo(zona, dura, () => pon(n + 1));
-  t.forEach((e, i) => { e.addEventListener('click', () => { sigue.fija(); pon(i); }); if (raton) e.addEventListener('pointerenter', v => { if (v.pointerType === 'mouse' && i !== n) pon(i); }); });
-  $('[role="tablist"]', zona).addEventListener('keydown', e => { const d = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key]; if (d) { e.preventDefault(); sigue.fija(); pon(n + d, true); } });
-  return pon;
+/* En el móvil, las filas se deslizan. Avanzan solas hasta que las tocas */
+function desliza(ul) {
+  if (quieto.matches) return; const m = matchMedia('(max-width: 700px)'); let suya = false, ve = false; for (const e of ['pointerdown', 'focusin', 'wheel']) ul.addEventListener(e, () => { suya = true; }, { passive: true, once: true });
+  mientras(ul, si => { ve = si; }, '0px', .6);
+  setInterval(() => { if (suya || !ve || !m.matches || document.hidden) return; const x = parseFloat(getComputedStyle(ul).paddingLeft), h = [...ul.children].map(e => e.offsetLeft - ul.firstElementChild.offsetLeft), s = h.find(v => v > ul.scrollLeft + 12); ul.scrollTo({ left: s === undefined || ul.scrollLeft + ul.clientWidth > ul.scrollWidth - 8 ? 0 : s, behavior: 'smooth' }); }, 4800);
+}
+
+export function base() {
+  $$('.desliza[data-solo]').forEach(desliza);
+  cabecera(); alEntrar($$('.en, .enc'), e => e.classList.add('ve'), '0px 0px -22% 0px'); 
+  const focos = $$('h1 em, h2 em, .foc'); focos.forEach(parte); (document.fonts?.ready ?? Promise.resolve()).then(() => alEntrar(focos, e => enfoca(e, e.closest('h1') ? { ms: 1600, paso: 34 } : {}), '0px'));
+  $$('[data-eje]').forEach(ejemplos); $$('[data-flujo]').forEach(flujo); $$('[data-mont]').forEach(montaje); $$('[data-ver]').forEach(versiones);
+  $$('.webs').forEach(e => mientras(e, si => e.classList.toggle('anda', si))); formulario();
 }
