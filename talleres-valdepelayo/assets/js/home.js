@@ -209,7 +209,9 @@
       if (!marco) marco = requestAnimationFrame(() => { marco = 0; filas.filter((x) => juntas.has(x)).forEach(enCola); juntas.clear(); });
     };
     if (!quieto) {
-      filas.forEach((f) => vigila(f, () => { if (encendida) aLaCola(f); else esperando.add(f); }, '0px 0px -16% 0px'));
+      // hasta la primera tanda, todo espera: así se pintan siempre de arriba abajo aunque se llegue de golpe
+      let listo = false;
+      filas.forEach((f) => vigila(f, () => { if (listo) aLaCola(f); else esperando.add(f); }, '0px 0px -16% 0px'));
       vigila(cabina, () => {
         $('.cabina__apagon', cabina).animate([
           { opacity: 1 }, { opacity: .08, offset: .13 }, { opacity: .82, offset: .22 }, { opacity: .2, offset: .4 }, { opacity: .62, offset: .5 }, { opacity: 0 },
@@ -217,7 +219,7 @@
         parpadeo();
         cabina.classList.add('encendida');
         encendida = true;
-        setTimeout(() => { filas.filter((f) => esperando.has(f)).forEach(enCola); esperando.clear(); }, 520);
+        setTimeout(() => { listo = true; filas.filter((f) => esperando.has(f)).forEach(enCola); esperando.clear(); }, 520);
       }, '0px 0px -40% 0px');
     } else {
       filas.forEach((f) => f.classList.add('pintada'));
