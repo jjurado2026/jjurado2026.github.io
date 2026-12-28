@@ -43,7 +43,9 @@ button { font: inherit; color: inherit; }
 .nw { white-space: nowrap; }
 
 .saltar { position: fixed; left: 16px; top: 16px; z-index: 100; padding: 15px 22px; background: var(--negro); color: var(--oro); border-radius: 999px; font: 700 15px/1 var(--ui); text-decoration: none; transform: translateY(-200%); }
+.saltar:hover, .saltar:focus-visible { color: var(--oro); }
 .saltar:focus-visible { transform: none; outline-color: var(--oro); }
+.saltar:active { color: var(--papel); }
 
 /* ── Botones: píldora con borde; al pasar, un círculo se expande desde el punto de entrada ── */
 .btn {
@@ -350,7 +352,7 @@ button { font: inherit; color: inherit; }
 @media (hover: hover) { .pie a:hover { color: var(--papel); } }
 
 /* ── Barra baja del móvil, aviso de cookies, menú y cursor ── */
-.barra { display: none; }
+.barra { display: none; padding: 6px; background: var(--negro); border-radius: 999px; }
 .cookies {
   position: fixed; z-index: 60; left: 50%; bottom: 16px; transform: translateX(-50%);
   width: min(620px, calc(100% - 24px)); display: flex; align-items: center; gap: 16px; padding: 10px 10px 10px 24px;
