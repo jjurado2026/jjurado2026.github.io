@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Juan Jurado | Consultor de IA y automatización para empresas</title>
+<meta name="description" content="Integro la IA en tu negocio: automatización de tareas, vídeo y contenido, webs y campañas. Un solo consultor que diseña el plan y lo ejecuta.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="media/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fuentes/garamond-500.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="media/lawyer-desk.webp" as="image">
+<link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+<a class="skip" href="#sign">Ir al contacto</a>
+<header class="nav" id="nav">
+  <a class="brand" href="#top" data-to="0" aria-label="jjurado, inicio">jjurado<i>.</i></a>
+  <nav aria-label="Principal"><a href="#terms" data-to="3.75">Servicios</a><a href="#partners" data-to="7.55">Clientes</a><a href="#cases" data-to="10.65">Proyectos</a><a href="#leaving" data-to="13.7">Por qué yo</a></nav>
+  <a class="cta" href="#sign" data-to="16.7">Hablemos</a>
+</header>
+
+<main id="stage">
+  <div class="desk" id="desk"></div>
+
+  <section class="scene" id="terms" aria-label="Servicios">
+    <div class="page" id="page2"></div>
+    <div class="legal" id="legal" aria-hidden="true"></div>
+    <h2 class="plain" id="plain"></h2>
+    <p class="fee" id="fee"></p>
+    <div class="tabs" id="tabs" role="tablist" aria-label="Elige un servicio"></div>
+  </section>
+
+  <section class="scene" id="top" aria-label="IA sin humo">
+    <div class="sheet" id="sheet">
+      <h1>IA sin humo.</h1>
+      <div class="line" id="line"></div>
+      <p class="for">Juan Jurado, consultor</p>
+      <p class="intro">Automatizo tareas, creo vídeo y contenido con IA y la integro en el día a día de tu empresa. Un solo consultor que diseña el plan y lo ejecuta.</p>
+      <button class="hint" id="hint" type="button">Arrastra la pluma para firmar</button>
+      <canvas id="ink" aria-hidden="true"></canvas>
+    </div>
+    <canvas id="curl" aria-hidden="true"></canvas>
+  </section>
+
+  <section class="scene" id="partners" aria-label="Quienes han trabajado conmigo">
+    <div class="cover" id="cover">
+      <h2>Quienes han trabajado conmigo.</h2>
+      <p>Más de 60 proyectos y más de 30 webs entregadas en más de 6 años de marketing digital.</p>
+    </div>
+    <div class="dividers" id="dividers"></div>
+  </section>
+
+  <section class="scene" id="cases" aria-label="Proyectos"><div class="redsheet"></div><div id="exhibits"></div></section>
+
+  <section class="scene" id="leaving" aria-label="Por qué yo">
+    <div class="under"><h2 id="offyougo">Soy tu socio digital.</h2><p>Diseño el plan y también lo implemento. Decisiones basadas en datos y rentabilidad, no en opiniones ni tendencias. Si algo no necesita IA, te lo digo.</p></div>
+    <canvas id="tear" aria-hidden="true"></canvas>
+    <div class="over" id="over"><h2>No soy una agencia.</h2><p id="tearhint">Sin intermediarios, sin ruido. Si vienes buscando una, rompe esta página.</p></div>
+  </section>
+
+  <section class="scene" id="sign" aria-label="Contacto">
+    <img class="witness" id="witness" src="media/cliente-jurado.webp" alt="Juan Jurado, detrás del contrato">
+    <form class="contract" id="contract" novalidate>
+      <h2>¿Hablamos de tu proyecto?</h2>
+      <p class="blanks">Soy <input name="name" aria-label="Tu nombre" placeholder="tu nombre" autocomplete="name"> y necesito ayuda con <input class="long" name="matter" aria-label="Con qué necesitas ayuda" placeholder="los presupuestos, un vídeo, la web"><span class="pu">. </span>Escríbeme a <input class="medio" name="email" type="email" aria-label="Tu email" placeholder="tu email" autocomplete="email"> o llámame al <input name="phone" type="tel" aria-label="Tu teléfono, opcional" placeholder="tu teléfono" autocomplete="tel"><span class="pu">.</span></p>
+      <div class="signs">
+        <div><svg class="ours" viewBox="0 0 2289 1010" aria-hidden="true"><path id="ours"/></svg><span>Juan Jurado, consultor</span></div>
+        <div class="yours"><canvas id="pad" aria-label="Firma aquí con la pluma"></canvas><span id="padnote">Tú. Firma aquí, como quieras</span></div>
+      </div>
+      <button class="sealbtn" type="submit">Sellar y enviar</button>
+      <img class="seal" id="seal" src="media/sello.webp" alt="">
+      <p class="done" id="done" role="status"></p>
+    </form>
+    <footer><a href="mailto:jjuradogarciadelrio@gmail.com">jjuradogarciadelrio@gmail.com</a><a href="tel:+34646114717">+34 646 114 717</a><a href="https://www.linkedin.com/in/jjuradogarciadelrio/" target="_blank" rel="noopener">LinkedIn</a><span>© 2026 Juan Jurado García Del Río</span></footer>
+  </section>
+
+  <div class="light" id="light" aria-hidden="true"></div>
+  <div class="pen" id="pen" aria-hidden="true"><img class="sh" src="media/pen.webp" alt=""><img src="media/pen.webp" alt=""><i id="nib"></i></div>
+</main>
+<div id="track" aria-hidden="true"></div>
+<script src="firma.js"></script>
+<script src="escenas.js"></script>
+</body>
+</html>
