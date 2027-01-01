@@ -1,46 +1,67 @@
 <!doctype html>
-<html lang="es">
+<html lang="es" data-portada="1">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Juan Jurado | Consultor de IA y automatización para empresas</title>
-<meta name="description" content="Integro la IA en tu negocio: automatización de tareas, vídeo y contenido, webs y campañas. Un solo consultor que diseña el plan y lo ejecuta.">
+<meta name="description" content="Automatizo tareas, creo vídeo y hago webs con IA. Un solo consultor que diseña el plan y lo ejecuta.">
 <meta name="robots" content="noindex, nofollow">
 <link rel="icon" href="media/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="fuentes/garamond-500.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="media/lawyer-desk.webp" as="image">
+<script>{const n=new URLSearchParams(location.search).get("portada");if(/^[123]$/.test(n))document.documentElement.dataset.portada=n}</script>
 <link rel="stylesheet" href="estilos.css">
 </head>
 <body>
 <a class="skip" href="#sign">Ir al contacto</a>
 <header class="nav" id="nav">
-  <a class="brand" href="#top" data-to="0" aria-label="jjurado, inicio">jjurado<i>.</i></a>
-  <nav aria-label="Principal"><a href="#terms" data-to="3.75">Servicios</a><a href="#partners" data-to="7.55">Clientes</a><a href="#cases" data-to="10.65">Proyectos</a><a href="#leaving" data-to="13.7">Por qué yo</a></nav>
-  <a class="cta" href="#sign" data-to="16.7">Hablemos</a>
+  <a class="brand" href="#top" data-to="inicio" aria-label="jjurado, inicio">jjurado<i>.</i></a>
+  <nav aria-label="Principal"><a href="#servicios" data-to="servicios">Servicios</a><a href="#partners" data-to="clientes">Clientes</a><a href="#leaving" data-to="socio">Por qué yo</a><a href="#proyectos" data-to="proyectos">Proyectos</a></nav>
+  <a class="cta" href="#sign" data-to="contacto">Hablemos</a>
 </header>
 
 <main id="stage">
   <div class="desk" id="desk"></div>
 
-  <section class="scene" id="terms" aria-label="Servicios">
+  <section class="scene" id="terms" aria-label="Lo que hago por tu negocio">
     <div class="page" id="page2"></div>
     <div class="legal" id="legal" aria-hidden="true"></div>
     <h2 class="plain" id="plain"></h2>
-    <p class="fee" id="fee"></p>
-    <div class="tabs" id="tabs" role="tablist" aria-label="Elige un servicio"></div>
+    <p class="fee" id="fee">Sin intermediarios, sin humo: un solo consultor que diseña el plan y lo ejecuta.</p>
+    <div class="raya" id="raya" aria-hidden="true"></div>
   </section>
 
-  <section class="scene" id="top" aria-label="IA sin humo">
-    <div class="sheet" id="sheet">
-      <h1>IA sin humo.</h1>
-      <div class="line" id="line"></div>
-      <p class="for">Juan Jurado, consultor</p>
-      <p class="intro">Automatizo tareas, creo vídeo y contenido con IA y la integro en el día a día de tu empresa. Un solo consultor que diseña el plan y lo ejecuta.</p>
-      <button class="hint" id="hint" type="button">Arrastra la pluma para firmar</button>
-      <canvas id="ink" aria-hidden="true"></canvas>
+  <section class="scene" id="top" aria-label="Quién soy y qué hago">
+    <div class="portada orden" data-portada="1">
+      <canvas class="lienzo" aria-hidden="true"></canvas>
+      <div class="texto">
+        <h1><span><i>Automatizo</i></span> <span><i>tu negocio</i></span> <span><i>con IA.</i></span></h1>
+        <p>Soy Juan Jurado, consultor de IA para empresas. Las tareas repetidas, el vídeo y la web: diseño el plan y lo ejecuto.</p>
+        <div class="acciones"><a class="boton" href="#sign" data-to="contacto">Hablemos de tu proyecto</a><a class="enlace" href="#servicios" data-to="servicios">Ver servicios</a></div>
+      </div>
     </div>
-    <canvas id="curl" aria-hidden="true"></canvas>
+    <div class="portada maquina" data-portada="2">
+      <div class="caja"></div>
+      <canvas class="lienzo" aria-hidden="true"></canvas>
+      <div class="texto">
+        <h1><span><i>Consultor</i></span> <span><i>de IA para</i></span> <span><i>empresas.</i></span></h1>
+        <p>Soy Juan Jurado. Diseño el plan y lo ejecuto.</p>
+        <ul class="oficios"><li><a href="#servicios" data-to="s1" data-cara="1">Automatizo tareas</a></li><li><a href="#servicios" data-to="s2" data-cara="2">Creo vídeo y contenido</a></li><li><a href="#servicios" data-to="s3" data-cara="3">Hago webs</a></li></ul>
+        <div class="acciones"><a class="boton" href="#sign" data-to="contacto">Hablemos de tu proyecto</a></div>
+      </div>
+    </div>
+    <div class="portada tiras" data-portada="3">
+      <div class="libro"></div>
+      <canvas class="lienzo" aria-hidden="true"></canvas>
+      <div class="asas"><a href="#servicios" data-to="s1" aria-label="Automatizo tareas: ver el servicio"></a><a href="#servicios" data-to="s2" aria-label="Creo vídeo y contenido: ver el servicio"></a><a href="#servicios" data-to="s3" aria-label="Hago webs: ver el servicio"></a></div>
+      <div class="texto">
+        <h1><span><i>Un solo consultor</i></span> <span><i>para toda la IA</i></span> <span><i>de tu negocio.</i></span></h1>
+        <p>Soy Juan Jurado. Automatizo tareas, creo vídeo y contenido y hago webs. Diseño el plan y lo ejecuto.</p>
+        <div class="acciones"><a class="boton" href="#sign" data-to="contacto">Hablemos de tu proyecto</a><a class="enlace" href="#servicios" data-to="servicios">Ver servicios</a></div>
+      </div>
+    </div>
   </section>
+
+  <section class="scene" id="servicios" aria-label="Servicios"><div class="redsheet"></div><div id="exhibits"></div><nav class="tabs" id="tabs" aria-label="Los cuatro servicios"></nav></section>
 
   <section class="scene" id="partners" aria-label="Quienes han trabajado conmigo">
     <div class="cover" id="cover">
@@ -50,16 +71,24 @@
     <div class="dividers" id="dividers"></div>
   </section>
 
-  <section class="scene" id="cases" aria-label="Proyectos"><div class="redsheet"></div><div id="exhibits"></div></section>
-
   <section class="scene" id="leaving" aria-label="Por qué yo">
     <div class="under"><h2 id="offyougo">Soy tu socio digital.</h2><p>Diseño el plan y también lo implemento. Decisiones basadas en datos y rentabilidad, no en opiniones ni tendencias. Si algo no necesita IA, te lo digo.</p></div>
     <canvas id="tear" aria-hidden="true"></canvas>
-    <div class="over" id="over"><h2>No soy una agencia.</h2><p id="tearhint">Sin intermediarios, sin ruido. Si vienes buscando una, rompe esta página.</p></div>
+    <div class="over" id="over"><h2><span>No soy una agencia.</span></h2><p id="tearhint">Sin intermediarios, sin ruido. Si vienes buscando una, rompe esta página.</p></div>
+  </section>
+
+  <section class="scene" id="proyectos" aria-label="Proyectos">
+    <div class="mantel" id="mantel"><div class="interior" id="interior">
+      <h2>Proyectos que hablan por&nbsp;sí&nbsp;solos.</h2>
+      <article class="proyecto"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" data-src="media/plato.webp" width="840" height="840" alt="Un plato de Artema" style="--a:31"><div><h3><a href="https://artema.club" target="_blank" rel="noopener">Artema</a></h3><p>Comida a domicilio en Madrid. El sistema elige los platos de cada cliente, evita sus alérgenos y le avisa por email.</p></div></article>
+      <article class="proyecto"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" data-src="media/caja.webp" width="1300" height="1099" alt="La caja de LIT Hydration" style="--a:30"><div><h3><a href="https://litsalt.com" target="_blank" rel="noopener">LIT Hydration</a></h3><p>Electrolitos en polvo, sin azúcar. Emails que salen solos e imágenes y vídeos para anuncios creados con IA.</p></div></article>
+      <article class="proyecto"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" data-src="media/guitarra.webp" width="880" height="1062" alt="Una guitarra en un concierto de Nauw Urban" style="--a:37"><div><h3>Nauw Urban</h3><p>Circuito de eventos de música urbana. Web y estrategia 360°.</p></div></article>
+      <article class="proyecto"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" data-src="media/vaso.webp" width="640" height="1256" alt="El vaso de Noticias para llevar" style="--a:54"><div><h3><a href="https://www.youtube.com/@noticiasparallevar_es" target="_blank" rel="noopener">Noticias para llevar</a></h3><p>Un proyecto mío: las noticias de España en unos cinco minutos, escritas, dibujadas y locutadas con IA.</p></div></article>
+    </div></div>
   </section>
 
   <section class="scene" id="sign" aria-label="Contacto">
-    <img class="witness" id="witness" src="media/cliente-jurado.webp" alt="Juan Jurado, detrás del contrato">
+    <img class="witness" id="witness" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" data-src="media/cliente-jurado.webp" alt="Juan Jurado, detrás del contrato">
     <form class="contract" id="contract" novalidate>
       <h2>¿Hablamos de tu proyecto?</h2>
       <p class="blanks">Soy <input name="name" aria-label="Tu nombre" placeholder="tu nombre" autocomplete="name"> y necesito ayuda con <input class="long" name="matter" aria-label="Con qué necesitas ayuda" placeholder="los presupuestos, un vídeo, la web"><span class="pu">. </span>Escríbeme a <input class="medio" name="email" type="email" aria-label="Tu email" placeholder="tu email" autocomplete="email"> o llámame al <input name="phone" type="tel" aria-label="Tu teléfono, opcional" placeholder="tu teléfono" autocomplete="tel"><span class="pu">.</span></p>
@@ -68,17 +97,19 @@
         <div class="yours"><canvas id="pad" aria-label="Firma aquí con la pluma"></canvas><span id="padnote">Tú. Firma aquí, como quieras</span></div>
       </div>
       <button class="sealbtn" type="submit">Sellar y enviar</button>
-      <img class="seal" id="seal" src="media/sello.webp" alt="">
+      <img class="seal" id="seal" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" data-src="media/sello.webp" alt="">
       <p class="done" id="done" role="status"></p>
     </form>
-    <footer><a href="mailto:jjuradogarciadelrio@gmail.com">jjuradogarciadelrio@gmail.com</a><a href="tel:+34646114717">+34 646 114 717</a><a href="https://www.linkedin.com/in/jjuradogarciadelrio/" target="_blank" rel="noopener">LinkedIn</a><span>© 2026 Juan Jurado García Del Río</span></footer>
+    <footer><a href="mailto:jjuradogarciadelrio@gmail.com">jjuradogarciadelrio@gmail.com</a><a href="tel:+34646114717">+34 646 114 717</a><a href="https://www.linkedin.com/in/jjuradogarciadelrio/" target="_blank" rel="noopener">LinkedIn</a><span>© 2027 Juan Jurado García Del Río</span></footer>
   </section>
 
   <div class="light" id="light" aria-hidden="true"></div>
   <div class="pen" id="pen" aria-hidden="true"><img class="sh" src="media/pen.webp" alt=""><img src="media/pen.webp" alt=""><i id="nib"></i></div>
 </main>
+<div class="elige" id="elige" role="group" aria-label="Elegir portada"><span>Portada</span><button type="button" data-n="1">1</button><button type="button" data-n="2">2</button><button type="button" data-n="3">3</button></div>
 <div id="track" aria-hidden="true"></div>
 <script src="firma.js"></script>
+<script src="portadas.js"></script>
 <script src="escenas.js"></script>
 </body>
 </html>
