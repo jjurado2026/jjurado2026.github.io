@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="es" data-portada="1">
+<html lang="es">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -8,7 +8,6 @@
 <meta name="robots" content="noindex, nofollow">
 <link rel="icon" href="media/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="fuentes/garamond-500.woff2" as="font" type="font/woff2" crossorigin>
-<script>{const n=new URLSearchParams(location.search).get("portada");if(/^[123]$/.test(n))document.documentElement.dataset.portada=n}</script>
 <link rel="stylesheet" href="estilos.css">
 </head>
 <body>
@@ -31,31 +30,11 @@
   </section>
 
   <section class="scene" id="top" aria-label="Quién soy y qué hago">
-    <div class="portada orden" data-portada="1">
+    <div class="portada" id="portada">
       <canvas class="lienzo" aria-hidden="true"></canvas>
       <div class="texto">
         <h1><span><i>Automatizo</i></span> <span><i>tu negocio</i></span> <span><i>con IA.</i></span></h1>
         <p>Soy Juan Jurado, consultor de IA para empresas. Las tareas repetidas, el vídeo y la web: diseño el plan y lo ejecuto.</p>
-        <div class="acciones"><a class="boton" href="#sign" data-to="contacto">Hablemos de tu proyecto</a><a class="enlace" href="#servicios" data-to="servicios">Ver servicios</a></div>
-      </div>
-    </div>
-    <div class="portada maquina" data-portada="2">
-      <div class="caja"></div>
-      <canvas class="lienzo" aria-hidden="true"></canvas>
-      <div class="texto">
-        <h1><span><i>Consultor</i></span> <span><i>de IA para</i></span> <span><i>empresas.</i></span></h1>
-        <p>Soy Juan Jurado. Diseño el plan y lo ejecuto.</p>
-        <ul class="oficios"><li><a href="#servicios" data-to="s1" data-cara="1">Automatizo tareas</a></li><li><a href="#servicios" data-to="s2" data-cara="2">Creo vídeo y contenido</a></li><li><a href="#servicios" data-to="s3" data-cara="3">Hago webs</a></li></ul>
-        <div class="acciones"><a class="boton" href="#sign" data-to="contacto">Hablemos de tu proyecto</a></div>
-      </div>
-    </div>
-    <div class="portada tiras" data-portada="3">
-      <div class="libro"></div>
-      <canvas class="lienzo" aria-hidden="true"></canvas>
-      <div class="asas"><a href="#servicios" data-to="s1" aria-label="Automatizo tareas: ver el servicio"></a><a href="#servicios" data-to="s2" aria-label="Creo vídeo y contenido: ver el servicio"></a><a href="#servicios" data-to="s3" aria-label="Hago webs: ver el servicio"></a></div>
-      <div class="texto">
-        <h1><span><i>Un solo consultor</i></span> <span><i>para toda la IA</i></span> <span><i>de tu negocio.</i></span></h1>
-        <p>Soy Juan Jurado. Automatizo tareas, creo vídeo y contenido y hago webs. Diseño el plan y lo ejecuto.</p>
         <div class="acciones"><a class="boton" href="#sign" data-to="contacto">Hablemos de tu proyecto</a><a class="enlace" href="#servicios" data-to="servicios">Ver servicios</a></div>
       </div>
     </div>
@@ -106,10 +85,9 @@
   <div class="light" id="light" aria-hidden="true"></div>
   <div class="pen" id="pen" aria-hidden="true"><img class="sh" src="media/pen.webp" alt=""><img src="media/pen.webp" alt=""><i id="nib"></i></div>
 </main>
-<div class="elige" id="elige" role="group" aria-label="Elegir portada"><span>Portada</span><button type="button" data-n="1">1</button><button type="button" data-n="2">2</button><button type="button" data-n="3">3</button></div>
 <div id="track" aria-hidden="true"></div>
 <script src="firma.js"></script>
-<script src="portadas.js"></script>
+<script src="portada.js"></script>
 <script src="escenas.js"></script>
 </body>
 </html>

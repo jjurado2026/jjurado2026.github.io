@@ -34,25 +34,15 @@ function movePen(dt) {
   pen.shade.style.transform = `translate(${16 + up * 1.5}px,${14 + up * 1.5}px)`;
 }
 
-/* ───── 1. Portada: tres versiones; ?portada=1, 2 o 3 ───── */
+/* ───── 1. Portada: qué hago, a la vista ───── */
 const strokes = window.SIGNATURE.map(s => { const a = []; for (let i = 0; i < s.length; i += 3) a.push([s[i], s[i + 1], s[i + 2]]); return a; });
-const desk = $('desk'), elige = $('elige'), portadas = [...document.querySelectorAll('.portada')], hechas = {};
-let cual = +root.dataset.portada, hero = null, puesta = null;
-function ponPortada(n) {
-  cual = n; puesta = portadas[n - 1]; const primera = !(n in hechas);
-  if (primera) { hechas[n] = window.PORTADAS[n](puesta.querySelector('.lienzo'), ASSET_DIR, puesta.querySelector('.caja,.libro')); if (!hechas[n]) puesta.classList.add('sin-gl'); }
-  hero = hechas[n]; for (const p of portadas) p.classList.remove('lista');
-  for (const b of elige.querySelectorAll('button')) b.setAttribute('aria-pressed', +b.dataset.n === n); desk.classList.add('mesa'); desk.classList.toggle('lisa', !!(hero && hero.lisa)); root.dataset.portada = n;
-  if (n === 2 && hero && primera) { const a = [...puesta.querySelectorAll('.oficios a')]; hero.ver(i => a.forEach(x => x.classList.toggle('va', +x.dataset.cara === i))); for (const x of a) { const f = i => () => hero.elige(i); x.addEventListener('pointerenter', f(+x.dataset.cara)); x.addEventListener('pointerleave', f(null)); x.addEventListener('focus', f(+x.dataset.cara)); x.addEventListener('blur', f(null)); } }
-  if (n === 3 && hero && primera) puesta.querySelectorAll('.asas a').forEach((x, i) => { for (const [e, v] of [['pointerenter', i], ['pointerleave', -1], ['focus', i], ['blur', -1]]) x.addEventListener(e, () => hero.sobre(v)); });
-  if (W && hero) hero.mide(W, H, dpr); const abre = () => requestAnimationFrame(() => requestAnimationFrame(() => puesta.classList.add('lista'))); if (hero) hero.listo.then(abre, abre); else abre();
-}
-elige.addEventListener('click', e => { const n = +e.target.dataset?.n; if (!n || n === cual) return; if (hero && hero.duerme) hero.duerme(); ponPortada(n); const u = new URL(location.href); u.searchParams.set('portada', n); history.replaceState(null, '', u); });
+const puesta = $('portada'), lema = puesta.querySelector('.texto'), hero = window.PORTADA(puesta.querySelector('.lienzo'), ASSET_DIR), TARDE = .89; // a partir de aquí, el papel ya es la página siguiente
+{ const abre = () => requestAnimationFrame(() => requestAnimationFrame(() => puesta.classList.add('lista'))); if (hero) hero.listo.then(abre, abre); else abre(); }
 function portadaAt(t, dt) {
-  const c = span(t, AT.curl, AT.terms), q = puesta.querySelector('.texto'), f = calm ? +(c < .5) : 1 - span(c, .03, .3);
-  q.style.opacity = f; q.style.transform = calm ? 'none' : `translate3d(0,${-soft(span(c, 0, .5)) * H * .09}px,0)`; q.style.visibility = f ? '' : 'hidden'; if (cual === 1) puesta.style.setProperty('--m', (calm ? 0 : span(c, 0, .5) * 22) + 'svh');
-  const l = puesta.querySelector('.libro'); if (l) l.style.visibility = c > 0 ? 'hidden' : ''; if (hero) hero.cuadro(t, calm ? 0 : c, dt, calm);
-  puesta.style.visibility = calm && c >= .5 ? 'hidden' : ''; puesta.style.opacity = hero && hero.tarde && !calm ? 1 - span(c, hero.tarde, 1) : 1;
+  const c = span(t, AT.curl, AT.terms), f = calm ? +(c < .5) : 1 - span(c, .03, .3);
+  lema.style.opacity = f; lema.style.transform = calm ? 'none' : `translate3d(0,${-soft(span(c, 0, .5)) * H * .09}px,0)`; lema.style.visibility = f ? '' : 'hidden';
+  puesta.style.setProperty('--m', (calm ? 0 : span(c, 0, .5) * 22) + 'svh'); if (hero) hero.cuadro(t, calm ? 0 : c, dt, calm);
+  puesta.style.visibility = calm && c >= .5 ? 'hidden' : ''; puesta.style.opacity = calm ? 1 : 1 - span(c, TARDE, 1);
 }
 
 /* Draws the words of an element on a canvas exactly where the browser put them */
@@ -366,15 +356,13 @@ function follow(dt) { // T persigue al scroll sin pasar nunca del ritmo de cada 
 function frame(now) {
   const dt = Math.min(.05, (now - last) / 1000 || .016); last = now; follow(dt); const t = T;
   stage(scenes.top, t < AT.terms); stage(scenes.terms, t > AT.curl - .05 && t < AT.serv - .08); stage(scenes.services, t >= AT.serv - .16 && t < AT.people); stage(scenes.partners, t > AT.close && t < AT.leave); stage(scenes.leaving, t > AT.red + .3 && t < AT.laid); stage(scenes.cases, t > AT.cases && t < AT.sign + .65); stage(scenes.sign, t > AT.sign - .02);
-  light.style.opacity = mix(hero ? hero.luz : 1, 1, span(t, AT.curl, AT.terms)) * (1 - .45 * span(t, AT.terms, AT.terms + .4)) * (1 - span(t, AT.flood, AT.serv)) + .5 * span(t, AT.cases + .2, AT.laid);
-  const cloth0 = t > AT.cases + .52 && t < AT.sign + .32; nav.classList.toggle('on-desk', (!hero || hero.oscura) && t < (hero && hero.cambia || .84)); elige.classList.toggle('fuera', t > .3); nav.classList.toggle('light-text', t > AT.flood + .2 && !cloth0); nav.classList.toggle('on-card', t > AT.close + .5 && t < AT.red + .25);
+  light.style.opacity = mix(.42, 1, span(t, AT.curl, AT.terms)) * (1 - .45 * span(t, AT.terms, AT.terms + .4)) * (1 - span(t, AT.flood, AT.serv)) + .5 * span(t, AT.cases + .2, AT.laid);
+  const cloth0 = t > AT.cases + .52 && t < AT.sign + .32; nav.classList.toggle('on-desk', t < 1.08); nav.classList.toggle('light-text', t > AT.flood + .2 && !cloth0); nav.classList.toggle('on-card', t > AT.close + .5 && t < AT.red + .25);
 
   if (t < AT.terms) { portadaAt(t, dt); aim(W * (small ? 1.1 : .96), t > AT.curl + .7 ? H * .97 : H * 1.35, 1.2, 10, .62, .09); }
-  else if (hero && hero.duerme) hero.duerme();
 
   if (t > AT.curl - .05 && t < AT.serv) {
-    const c = span(t, AT.curl, AT.terms), libre = hero && hero.origen && !calm, e = libre ? soft(span(c, .34, .96)) : 1, [x0, y0, w0, h0] = libre ? hero.origen() : [0, 0, W, H], m = -.02;
-    legal.style.opacity = span(c, libre ? .78 : .86, 1); page2.style.cssText = `left:${mix(x0, W * m, e)}px;width:${mix(w0, W * (1 - 2 * m), e)}px;top:${mix(y0, H * m, e)}px;height:${mix(h0, H * 1.04, e)}px;visibility:${libre && c > 0 || !libre && c >= (calm ? .5 : hero ? hero.tarde : 0) ? 'visible' : 'hidden'}`;
+    const c = span(t, AT.curl, AT.terms); legal.style.opacity = span(c, .86, 1); page2.style.visibility = c >= (calm ? .5 : TARDE) ? 'visible' : 'hidden';
     if (calm) clauseAt(1, 0, +(t > 2.8)); else clauseAt(span(t, AT.strike, AT.struck), span(t, AT.fall, 3.95), span(t, AT.plain, AT.joined));
     if (calm) legal.style.opacity = +(c >= .5 && t <= 2.8);
     const sx = soft(span(t, AT.line, AT.flood)), sy = span(t, AT.flood, AT.serv - .1) ** 3; raya.style.transform = `scale(${sx},${mix(5 / H, 1, sy)})`;
@@ -405,7 +393,7 @@ const whenReady = () => scrollY > 40 ? rest() : setTimeout(rest, 250);
 document.readyState === 'complete' ? whenReady() : addEventListener('load', whenReady); addEventListener('scroll', () => { if (!root.classList.contains('todo')) rest(); }, { once: true });
 const loaded = Promise.all([document.fonts.load("500 60px 'EB Garamond'"), document.fonts.load("700 20px 'Courier Prime'"), document.fonts.load("60px 'Herr Von Muellerhoff'"), paper.decode()]).catch(() => {});
 Promise.race([loaded, new Promise(r => setTimeout(r, 2500))]).then(() => {
-  ponPortada(cual); layout(); pen.x = W * 1.1; pen.y = H * 1.3; last = performance.now(); T = at2(); requestAnimationFrame(frame); root.dataset.intro = 'done';
+  layout(); pen.x = W * 1.1; pen.y = H * 1.3; last = performance.now(); T = at2(); requestAnimationFrame(frame); root.dataset.intro = 'done';
   let wait; addEventListener('resize', () => { if (touch && innerWidth === W) return; // el teclado o la barra del navegador no descolocan nada
     clearTimeout(wait); wait = setTimeout(relayout, 120); });
 });
