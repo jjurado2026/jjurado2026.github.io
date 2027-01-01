@@ -15,12 +15,12 @@ let W, H, U, dpr, T = 0, small = false;
 /* Línea de tiempo, en pantallas de scroll. STOP son las paradas: cada gesto lleva de una a la siguiente */
 const AT = {}, STOP = {}, SERVICE = i => AT.serv + (i + .66) * AT.each; let STOPS = [];
 function times(pan) {
-  Object.assign(AT, { curl: .04, terms: 1.3, strike: 1.62, struck: 2.95, fall: 3.08, plain: 3.35, joined: 4.1, line: 4.3, flood: 4.62, serv: 5, each: 1.15, close: 9.42, people: 10.1, red: 12.75, full: 13.4, leave: 13.72, rip: 13.8, ripped: 14.7, cases: 15.05, laid: 15.95, pan, sign: 16.05 + pan, end: 17.05 + pan });
-  Object.assign(STOP, { inicio: 0, jerga: 1.5, frase: 4.2, servicios: SERVICE(0), s1: SERVICE(1), s2: SERVICE(2), s3: SERVICE(3), clientes: 10.2, c1: 11, c2: 11.8, c3: 12.6, porque: 13.74, socio: 14.95, proyectos: 15.97, contacto: AT.end });
+  Object.assign(AT, { curl: .04, terms: 1.3, line: 1.95, flood: 2.22, serv: 2.6, each: 1.15, close: 7.02, people: 7.7, red: 10.2, full: 10.85, leave: 11.15, rip: 11.25, ripped: 12.15, cases: 12.5, laid: 13.4, pan, steps: 13.5 + pan, sign: 14.62 + pan, end: 15.6 + pan });
+  Object.assign(STOP, { inicio: 0, servicios: 1.75, s0: SERVICE(0), s1: SERVICE(1), s2: SERVICE(2), s3: SERVICE(3), clientes: 7.8, c1: 8.6, c2: 9.4, porque: 11.17, socio: 12.4, proyectos: 13.42, proceso: 14.56 + pan, contacto: AT.end });
   STOPS = [...new Set([...Object.values(STOP), STOP.proyectos + pan])].sort((a, b) => a - b);
 }
 /* Ritmo máximo de cada tramo, en pantallas por segundo: por mucho que se empuje, nada pasa más deprisa */
-const PACE = [[1.5, .75], [3.02, .3], [4.2, .5], [5.76, .68], [9.3, .62], [12.62, .78], [13.75, .7], [14.95, .62], [99, .72]];
+const PACE = [[1.75, .8], [3.36, .74], [6.9, .68], [9.45, .76], [11.17, .8], [12.4, .62], [99, .74]];
 const pace = t => PACE.find(p => t < p[0])[1];
 
 /* ───── The pen: one object that travels through the whole page ───── */
@@ -58,42 +58,114 @@ function paintText(el, ctx) {
 }
 function paperFill(ctx, w, h, tint) { const p = ctx.createPattern(paper, 'repeat'); ctx.fillStyle = p; ctx.fillRect(0, 0, w, h); if (tint) { ctx.globalCompositeOperation = 'multiply'; ctx.fillStyle = tint; ctx.fillRect(0, 0, w, h); ctx.globalCompositeOperation = 'source-over'; } }
 
-/* ───── 2. La jerga se tacha una vez y se cae; lo que queda es la frase ───── */
-const JARGON = 'Como partner estratégico 360, [hago|Hago] converger sinergias disruptivas para [que la IA] generativa y multiagente [funcione] como palanca de innovación end-to-end sobre una única fuente [de verdad] corporativa, orquestando [en] tiempo real [tu] roadmap de adopción y el core del [negocio.] Todo con un enfoque holístico, omnicanal y best-in-class.';
-const legal = $('legal'), plain = $('plain'), fee = $('fee'), raya = $('raya'); let words = [], kept = [];
-function layClause() {
-  const rnd = random(11); legal.textContent = ''; plain.textContent = ''; words = []; kept = [];
-  for (const raw of JARGON.match(/\[[^\]]+\]|\S+/g)) {
-    const keep = raw[0] === '[', [low, up] = keep ? raw.slice(1, -1).split('|') : [raw], s = document.createElement('span'); s.textContent = low; legal.append(s, ' ');
-    if (keep) { s.className = 'keep'; const p = document.createElement('span'); p.textContent = up || low; plain.append(p, ' '); kept.push({ from: s, el: p }); }
-    else { const bar = document.createElement('i'); s.append(bar); words.push({ el: s, bar }); }
-  }
-  const L = legal.offsetLeft, Y = legal.offsetTop, floor = new Float32Array(Math.ceil(W / 16) + 2);
-  for (const o of words) { o.x = L + o.el.offsetLeft; o.y = Y + o.el.offsetTop; o.w = o.el.offsetWidth; o.h = o.el.offsetHeight; }
-  const rows = [...new Set([...legal.children].map(s => Y + s.offsetTop))].sort((a, b) => a - b), width = legal.offsetWidth;
-  for (const o of words) o.t = (rows.indexOf(o.y) + (o.x - L) / width) / rows.length; // en orden de lectura, línea a línea
-  const size = parseFloat(getComputedStyle(legal).fontSize);
-  for (const o of [...words].sort((a, b) => b.y - a.y || rnd() - .5)) { // el montón, al pie de la página
-    let tx = 0, top = 1e9, a = 0, b = 0;
-    for (let n = 0; n < 14; n++) { const x = clamp(o.x + (rnd() - .5) * W * .7, 6, W - o.w - 10), f = Math.floor(x / 16), g = Math.min(floor.length - 1, Math.ceil((x + o.w) / 16)); let t = 0; for (let i = f; i <= g; i++) t = Math.max(t, floor[i]); if (t < top) [tx, top, a, b] = [x, t, f, g]; }
-    o.rot = (rnd() - .5) * 22; const up = size * .6 + Math.abs(Math.sin(o.rot * .0174)) * o.w * .12; for (let i = a; i <= b; i++) floor[i] = top + up;
-    o.dx = tx - o.x; o.dy = H - top - size * 1.5 - o.y; o.when = rnd() * .42 + (1 - o.t) * .12; o.spin = (rnd() - .5) * 300;
-  }
-  const px = plain.offsetLeft, py = plain.offsetTop, big = parseFloat(getComputedStyle(plain).fontSize);
-  kept.forEach((k, i) => { k.s = size * 1.25 / big; k.dx = L + k.from.offsetLeft - px - k.el.offsetLeft; k.dy = Y + k.from.offsetTop - py - k.el.offsetTop + size * .3; k.when = i / kept.length * .45; });
-  raya.y = fee.offsetTop - H * .035; raya.style.transformOrigin = `0 ${raya.y}px`;
+/* ───── 2. Los cuatro servicios, de un vistazo ───── */
+const SERVICES = [
+  { id: 'ia', name: 'IA en tu negocio', si: 'Si sabes que la IA puede ayudarte, pero no por dónde empezar.', pide: 'la IA en mi negocio', thumb: 'vista-ia',
+    text: 'Miro cómo trabaja tu empresa, te digo dónde merece la pena la IA y dónde no, y la dejo funcionando con tu equipo.',
+    list: ['Diagnóstico: qué hacer con IA y en qué orden', 'Propuesta con alcance, acciones y presupuesto', 'Puesta en marcha y revisión continua'], pie: 'Ejemplo de diagnóstico' },
+  { id: 'automatizacion', name: 'Automatización', si: 'Si tu equipo pierde horas en tareas que podrían estar automatizadas.', pide: 'automatizar tareas', thumb: 'vista-auto',
+    text: 'Conecto las herramientas que ya usas para que el trabajo repetido salga solo. Menos tareas manuales y más tiempo para lo que importa.',
+    list: ['Mensajes de WhatsApp, web y email, contestados', 'Citas, pedidos y recordatorios, apuntados', 'Facturas y documentos, leídos y guardados', 'Informes que llegan hechos'], pie: 'Ejemplo de lo que puede salir solo' },
+  { id: 'video', name: 'Vídeo y contenido', si: 'Si necesitas vídeo y contenido cada semana y no llegas a todo.', pide: 'vídeo y contenido con IA', thumb: 'npl-poster',
+    text: 'Vídeos, anuncios y publicaciones con el estilo de tu marca, hechos con IA: guion, imagen, voz y montaje. Sin organizar un rodaje.',
+    list: ['Vídeos para redes y para tu web', 'Imágenes y vídeos para tus anuncios', 'Un formato propio que se repite cada semana'], pie: '<a href="https://www.youtube.com/@noticiasparallevar_es" target="_blank" rel="noopener">Noticias para llevar</a>, un proyecto mío' },
+  { id: 'web', name: 'Web y marketing', si: 'Si tu web tiene años y no convierte como debería.', pide: 'mi web y mis campañas', thumb: 'web-lit-poster',
+    text: 'Una web a medida que carga rápido, posiciona bien y convierte visitas en clientes. Y las campañas para llenarla.',
+    list: ['Diseño y desarrollo web', 'Campañas en Google, Meta y LinkedIn', 'SEO y analítica, para saber qué te trae clientes', 'CRM y email marketing'], pie: 'Anuncio y web de LIT, y web de Artema' }
+];
+const indice = $('indice'), raya = $('raya');
+const filas = SERVICES.map((s, n) => {
+  const li = document.createElement('li'); li.className = 'fila ' + s.id;
+  li.innerHTML = `<i class="regla"></i><a href="#${s.id}"><b><span>${s.name}</span></b><img data-src="${ASSET_DIR}${s.thumb}.webp" alt=""><em>${s.si}</em></a>`;
+  li.lastElementChild.addEventListener('click', e => { e.preventDefault(); go(SERVICE(n)); }); $('filas').append(li);
+  return { li, a: li.lastElementChild, regla: li.firstElementChild, name: li.querySelector('span'), img: li.querySelector('img'), si: li.querySelector('em') };
+});
+const lema2 = indice.querySelector('h2 span');
+function indiceAt(t) {
+  const e = (a, d = .4) => calm ? +(t > 1) : expo(span(t, a, a + d)), sx = calm ? 0 : soft(span(t, AT.line, AT.flood)), sy = span(t, AT.flood, AT.serv - .1) ** 2.4;
+  lema2.style.transform = `translateY(${(1 - e(1.08)) * 115}%)`;
+  filas.forEach((f, i) => {
+    const d = 1.14 + i * .055, p = e(d + .1, .42);
+    f.regla.style.transform = `scaleX(${e(d)})`; f.name.style.transform = `translateY(${(1 - e(d + .04)) * 115}%)`; f.si.style.opacity = clamp(p * 1.6 - .6) * (i ? 1 : 1 - span(sx, .5, 1));
+    f.img.style.setProperty('--p', 1 - p); f.img.style.opacity = clamp(p * 2) * (i ? 1 : 1 - span(sx, .6, 1));
+  });
+  filas[0].a.classList.toggle('roja', sx > .1); raya.style.transform = `scale(${sx},${mix(raya.h / H, 1, sy)})`;
 }
-const drop = t => t < .72 ? (t / .72) ** 2 : 1 - .07 * Math.sin((t - .72) / .28 * Math.PI) * (1 - t) / .28;
-let strikeHead = null;
-function clauseAt(strike, fall, join) {
-  strikeHead = null;
-  for (const o of words) {
-    const k = clamp((strike * 1.04 - o.t) / (o.w / legal.offsetWidth / 6 + .004)), f = clamp((fall - o.when) / .46), d = f ? drop(f) : 0;
-    o.bar.style.transform = `scaleX(${k})`; if (k > 0 && k < 1) strikeHead = [o.x + o.w * k, o.y + o.h * .5];
-    o.el.style.transform = f ? `translate3d(${o.dx * f}px,${o.dy * d}px,0) perspective(600px) rotateX(${o.spin * Math.sin(f * Math.PI)}deg) rotate(${o.rot * f}deg)` : 'none';
-  }
-  for (const k of kept) { const t = clamp((join - k.when) / .5), e = soft(t); k.el.style.transform = `translate3d(${k.dx * (1 - e)}px,${k.dy * (1 - e) - Math.sin(e * Math.PI) * H * .06}px,0) scale(${mix(k.s, 1, e)})`; k.el.style.opacity = clamp(t * 6); k.from.style.opacity = 1 - clamp(t * 6); }
-  const f = span(join, .8, 1); fee.style.opacity = f; fee.style.transform = `translateY(${(1 - f) * 20}px)`;
+function layIndice() { const r = filas[0].li, y = r.offsetTop + r.parentElement.offsetTop; raya.h = r.offsetHeight; raya.style.transformOrigin = `0 ${y / (1 - r.offsetHeight / H)}px`; }
+
+/* ───── 3. Cada servicio: a la izquierda qué es, a la derecha una sola demostración ───── */
+const TAREAS = [['Contestar lo de siempre', 1], ['Pasar facturas a una hoja', 1], ['Comer con un cliente', 0], ['Encontrar un documento', 1], ['Preparar el informe del mes', 1], ['Decidir los precios', 0]];
+const ENTRADAS = [['Te escriben por WhatsApp: «¿Tenéis hueco el jueves?»', 'Cita apuntada'], ['Llega una factura por email', 'Leída y guardada'], ['Alguien rellena el formulario de tu web', 'Contestado'], ['Un cliente tiene cita mañana', 'Recordatorio enviado'], ['Entra un pedido en tu tienda', 'Pedido registrado'], ['Se acaba el mes', 'Informe hecho']];
+const ARO = 'M24 7C52 -2 92 4 97 27C101 50 62 61 33 57C8 54 -2 38 4 23C9 9 34 2 62 5', TIC = 'M4 24C8 27 13 35 16 41C23 25 35 10 50 3';
+const film = (f, label) => `<video data-src="${ASSET_DIR}${f}.mp4" poster="${ASSET_DIR}${f}-poster.webp" muted loop playsinline preload="none" aria-label="${label}"></video>`;
+const DEMO = {
+  ia: () => `<div class="semana"><h4>Un lunes cualquiera</h4><ul>${TAREAS.map(([t, ia]) => `<li>${t}<b class="${ia ? 'ia' : ''}">${ia ? `IA<svg viewBox="0 0 100 60" aria-hidden="true"><path pathLength="1" d="${ARO}"/></svg>` : 'Tú'}</b></li>`).join('')}</ul></div>`,
+  automatizacion: () => `<i class="ranura"></i><div class="cinta" aria-hidden="true">${ENTRADAS.map(([a, b]) => `<div class="entrada"><p>${a}</p><h4>${b}<svg viewBox="0 0 54 44"><path pathLength="1" d="${TIC}"/></svg></h4></div>`).join('')}</div><i class="ranura"></i>`,
+  video: () => `<div class="baraja">${['serie', 'pib', 'basket', 'tenis'].map(f => `<img class="tapa" data-src="${ASSET_DIR}tapa-${f}.webp" alt="">`).join('')}${film('npl', 'Un vídeo de Noticias para llevar')}</div>`,
+  web: () => `<div class="pantalla uno">${film('web-lit', 'La web de LIT Hydration')}</div><div class="pantalla dos">${film('web-artema', 'La web de Artema')}</div><div class="pantalla tres"><img data-src="${ASSET_DIR}ev-agua.webp" alt="Un anuncio de LIT Hydration"></div>`
+};
+const contactar = matter => { const f = $('contract').elements.matter; f.value = matter; go(STOP.contacto); };
+const services = SERVICES.map((c, n) => {
+  const el = document.createElement('article'); el.className = 'servicio'; el.id = c.id;
+  el.innerHTML = `<h3>${c.name}</h3><p>${c.text}</p><div class="demo d-${c.id}">${DEMO[c.id]()}</div><p class="pie">${c.pie}</p><ul class="incluye">${c.list.map(l => `<li>${l}</li>`).join('')}</ul><button class="boton" type="button">Lo quiero para mi negocio</button>`;
+  $('exhibits').append(el); el.querySelector('button').addEventListener('click', () => contactar(c.pide));
+  const all = s => [...el.querySelectorAll(s)], o = { c, el, h: el.querySelector('h3'), parts: [el.children[1], ...all('.incluye li'), el.querySelector('button')], pie: el.querySelector('.pie'), demo: el.querySelector('.demo'), vids: all('video'), marks: all('.semana b').map(b => ({ b, path: b.querySelector('path') })), rows: all('.entrada').map(r => ({ r, h: r.lastElementChild, tic: r.querySelector('path') })), tapas: all('.tapa'), pages: all('.pantalla'), time: 0 };
+  const b = document.createElement('button'); b.type = 'button'; b.innerHTML = `<span>${c.name}</span>`; b.addEventListener('click', () => go(SERVICE(n))); $('tabs').append(b); o.tab = b;
+  return o;
+});
+let ringTip = null, nameFrom = 0;
+function layServices() { const a = filas[0].name.parentElement, r = filas[0].li; nameFrom = r.parentElement.offsetTop + r.offsetTop + a.offsetTop - services[0].h.offsetTop; for (const o of services) { o.H = o.demo.offsetHeight; if (o.tapas.length) { const w = o.demo.firstElementChild.offsetWidth; o.abre = clamp(((o.demo.offsetWidth - w) / 2 - o.H * .085) / (w * .86) * 50, 5, 24); } o.E = o.rows.length ? o.rows[0].r.offsetHeight - 1 : 0; } }
+
+const PLAY = {
+  /* El diagnóstico: la pluma recorre la lista y rodea lo que puede hacer la IA */
+  ia(o, s) {
+    o.demo.firstElementChild.style.transform = `translate3d(0,${(1 - s.come) * H * 1.05 - s.gone * H * 1.1}px,0) rotate(${mix(9, 1.6, s.come) - s.gone * 9}deg)`;
+    let t = calm ? 99 : o.time - .95;
+    for (const m of o.marks) { const d = m.path ? .62 : .3, k = clamp(t / d); m.b.style.opacity = clamp(k * 5); if (m.path) { m.path.style.strokeDashoffset = 1 - soft(k); if (k > 0 && k < 1 && !s.leave) { const p = m.path.getPointAtLength(m.path.getTotalLength() * soft(k)).matrixTransform(m.path.getScreenCTM()); ringTip = [p.x, p.y]; } } t -= d + .05; }
+  },
+  /* La cinta sale sola: entra algo por arriba y queda hecho */
+  automatizacion(o, s) {
+    const beat = 2.3, t = calm ? 0 : o.time, n = Math.floor(t / beat), ph = 2 + n + expo(clamp((t - n * beat) / .8)), top = Math.ceil(ph - 1e-4), E = o.E, drop = (1 - s.come) * -o.H * 1.02 + s.gone * o.H * 1.02;
+    o.rows.forEach((r, j) => { const m = top - ((top - j) % 6 + 6) % 6, done = calm || m < 3 ? 1 : clamp((t - (m - 3) * beat - .95) / .4); r.r.style.transform = `translate3d(0,${(ph - m) * E + drop}px,0)`; r.h.style.opacity = clamp(done * 3); r.tic.style.strokeDashoffset = 1 - soft(done); });
+  },
+  /* El vídeo sube y reparte las portadas como cartas */
+  video(o, s) {
+    o.demo.firstElementChild.style.transform = `translate3d(0,${(1 - s.come) * H * .95 + s.gone * H * 1.1}px,0)`;
+    o.tapas.forEach((el, i) => { const k = [-1, 1, -2, 2][i], p = (calm ? 1 : expo(span(s.l, .2 + i * .05, .56 + i * .03))) * (1 - s.leave); el.style.transform = `translate3d(${k * o.abre * p}%,${Math.abs(k) * 1.8 * p}%,0) rotate(${k * 4.4 * p}deg) scale(${mix(.86, 1, p)})`; el.style.zIndex = -Math.abs(k); });
+  },
+  /* Del anuncio a la web: las piezas reales entran una sobre otra */
+  web(o, s) { o.pages.forEach((el, i) => { const p = calm ? 1 : expo(span(s.l, .02 + i * .1, .48 + i * .07)); el.style.transform = `translate3d(${(1 - p) * W * .6}px,${(1 - p) * H * .06}px,0) rotate(${(1 - p) * 9 + [0, 0, -4][i]}deg)`; }); }
+};
+function servicesAt(t, dt) {
+  ringTip = null; const now = clamp(Math.round(t - .5), 0, 3); $('tabs').style.opacity = span(t, .25, .5);
+  services.forEach((o, i) => {
+    const l = t - i, end = i === 3, on = l > -.07 && (end || l < 1.04); show(o.el, on); o.el.style.zIndex = i === now ? 1 : 0;
+    if (i === now) o.tab.setAttribute('aria-current', 'true'); else o.tab.removeAttribute('aria-current');
+    for (const v of o.vids) if (!calm && on === v.paused && !v.dataset.src) on ? v.play().catch(() => {}) : v.pause();
+    if (!on) { o.time = 0; return; }
+    if (l > 0) o.time += dt; else o.time = 0;
+    const leave = end ? 0 : span(l, .8, 1.02), off = span(leave, 0, .55), s = { l, leave, gone: leave * leave, come: calm ? 1 : expo(span(l, -.04, .5)) }, up = calm ? 0 : off * H * -.05;
+    const inn = a => calm ? +(l > .1) : expo(span(l, a, a + .32));
+    if (i) { o.h.style.opacity = inn(.05) * (1 - off); o.h.style.transform = `translateY(${(calm ? 0 : (1 - inn(.05)) * H * .11) + up}px)`; }
+    else { o.h.style.opacity = 1 - off; o.h.style.transform = `translateY(${nameFrom * (1 - soft(span(l, calm ? -.1 : 0, calm ? -.05 : .24))) + up}px)`; }
+    o.parts.forEach((p, k) => { const q = inn((i ? .13 : .2) + k * .025); p.style.opacity = q * (1 - off); p.style.transform = `translateY(${calm ? 0 : (1 - q) * 26 + up}px)`; });
+    o.pie.style.opacity = inn(.24) * (1 - off); o.demo.style.opacity = calm ? inn(0) * (1 - off) : 1;
+    PLAY[o.c.id](o, s, dt);
+  });
+}
+
+/* ───── Cómo se empieza: la pluma une los tres pasos ───── */
+const proceso = $('proceso'), hilo = $('hilo'), pasos = [...proceso.querySelectorAll('li')], titulo = proceso.querySelector('h2 span'), seguro = proceso.querySelector('.seguro');
+const ONDA = x => 30 + 13 * Math.sin(x * 9.2 + .6) * (1 - x * .5) + 5 * Math.sin(x * 23);
+const layHilo = () => { hilo.setAttribute('viewBox', small ? '0 0 60 1200' : '0 0 1200 60'); hilo.firstElementChild.setAttribute('d', 'M' + Array.from({ length: 121 }, (_, i) => (small ? [ONDA(i / 120), i * 10] : [i * 10, ONDA(i / 120)]).map(v => v.toFixed(1)).join(' ')).join('L')); };
+function pasosAt(t) {
+  const e = (a, d = .4) => calm ? +(t > AT.steps + .3) : expo(span(t, AT.steps + a, AT.steps + a + d)), line = calm ? 1 : soft(span(t, AT.steps + .36, AT.steps + .98)), off = span(t, AT.sign + .05, AT.sign + .42);
+  show(proceso, off < 1); proceso.style.opacity = 1 - off; proceso.style.transform = calm ? 'none' : `translateY(${-off * 14}svh)`;
+  titulo.style.transform = `translateY(${(1 - e(.24)) * 115}%)`; seguro.style.opacity = e(.5);
+  hilo.style.clipPath = small ? `inset(0 -20px ${(1 - line) * 100}% -20px)` : `inset(-20px ${(1 - line) * 100}% -20px 0)`;
+  pasos.forEach((li, i) => { const p = calm ? 1 : expo(clamp((line - i * .36) / .3)); li.style.opacity = clamp(p * 1.4); li.style.transform = `translateY(${(1 - p) * 34}px)`; });
+  if (line > 0 && line < 1 && !small) { const b = hilo.getBoundingClientRect(); return [b.left + b.width * line, b.top + b.height * ONDA(line) / 60]; }
+  return null;
 }
 
 /* ───── 4. Testimonios ───── */
@@ -101,14 +173,14 @@ const PEOPLE = [
   { id: 'gracia', name: 'Juan Gracia', cargo: 'CEO de Performanze', sig: 'Performanze', tone: 'var(--blue)', h: 57, say: '«Estratégico, capaz, creativo y con una capacidad muy alta para entender al cliente. Un perfil 360º que quieres tener siempre a tu lado.»' },
   { id: 'gonzalez', name: 'Francisco González', cargo: 'CEO de Velarque', sig: 'Velarque', tone: 'var(--ink)', h: 62, say: '«Juan nos está ayudando a montar toda la estrategia digital de muchos de nuestros clientes desde cero. Profesional, directo y resolutivo.»' },
   { id: 'collantes', name: 'Miguel Collantes', cargo: 'CEO & Project Manager de Whiteblock Agency', sig: 'Whiteblock', tone: 'var(--blue)', h: 63, say: '«Es un perfil resolutivo, metódico y con criterio. Una visión estratégica muy clara del entorno digital.»' },
-  { id: 'jurado', name: 'Juan Jurado', cargo: '', sig: 'J Jurado', tone: 'var(--red)', h: 68, say: 'Cada proveedor ve solo su parte. Yo veo todas las piezas del tablero. Y la IA que te propongo ya la uso en mis proyectos.' }
+  { tone: 'var(--red)', say: '', sig: '' } // la última carpeta no es un cliente: se abre y es la página siguiente
 ];
-const dividers = $('dividers'), PERSON = ['clientes', 'c1', 'c2', 'c3']; let openAt = 0;
+const dividers = $('dividers'), PERSON = ['clientes', 'c1', 'c2', 'porque']; let openAt = 0;
 const folk = PEOPLE.map((p, i) => {
   const d = document.createElement('article'); d.className = 'divider'; d.style.setProperty('--tone', p.tone); d.style.setProperty('--tab', `${10 + i * 20}svh`);
-  d.innerHTML = `<div class="window"></div><button class="tab" type="button" aria-label="${p.name}">${p.name.split(' ').pop()}</button><div class="who"><img style="--alto:${p.h}" data-src="${ASSET_DIR}cliente-${p.id}.webp" alt="${p.name}${p.cargo ? ', ' + p.cargo : ''}"></div><blockquote>${p.say}${p.cargo ? `<b>${p.name}, ${p.cargo}</b>` : ''}</blockquote><div class="sig" aria-hidden="true">${p.sig}</div>`;
+  d.innerHTML = `<div class="window"></div><button class="tab" type="button" aria-label="${p.name || 'Por qué yo'}">${p.name ? p.name.split(' ').pop() : 'Por qué yo'}</button><div class="who">${p.id ? `<img style="--alto:${p.h}" data-src="${ASSET_DIR}cliente-${p.id}.webp" alt="${p.name}, ${p.cargo}">` : '<i></i>'}</div><blockquote>${p.say}${p.cargo ? `<b>${p.name}, ${p.cargo}</b>` : ''}</blockquote><div class="sig" aria-hidden="true">${p.sig}</div>`;
   d.addEventListener('click', () => go(STOP[PERSON[i]])); dividers.append(d);
-  return { el: d, tab: d.children[1], win: d.children[0], img: d.querySelector('img'), say: d.querySelector('blockquote'), sig: d.querySelector('.sig'), ink: 0, x: 0 };
+  return { el: d, tab: d.children[1], win: d.children[0], img: d.querySelector('.who').firstElementChild, say: d.querySelector('blockquote'), sig: d.querySelector('.sig'), name: p.name, ink: 0, x: 0 };
 });
 function peopleAt(enter, o, red, dt) {
   const base = small ? W * .13 : W * .31, shut = small ? W * .1 : W * .095, wide = W - base - shut * 3; let x = base;
@@ -120,105 +192,6 @@ function peopleAt(enter, o, red, dt) {
     p.el.style.transform = `translate3d(${px}px,0,0)`;
     const on = near > .86 && enter > .97; p.ink = calm ? +on : clamp(p.ink + (on ? dt / .85 : -dt / .25)); p.sig.style.clipPath = `inset(0 ${100 - soft(p.ink) * 100}% 0 0)`;
     x += mix(shut, wide, near);
-  });
-}
-
-/* ───── 3. Servicios: cuatro objetos sobre el rojo, cada uno se monta a su manera ───── */
-const SERVICES = [
-  { tipo: 'mitades', tab: 'IA en tu negocio', a: 'La IA,|donde', b: 'te ahorra|tiempo.', h: 66, r: 899 / 1200, k: .96, gap: [32, 33.5], out: [35, 57], cut: [55, 44],
-    ev: [['semana', 3.5, 44, 44, -6], ['magnifier', 21, 68, 26, 12], ['folder-stained', 80, 82, 40, 9], ['sticky-notes', 83, 8, 16, 8]],
-    text: 'Miro cómo trabaja tu empresa, te digo dónde merece la pena la IA y dónde no, y la dejo funcionando con tu equipo.' },
-  { tipo: 'pila', tab: 'Automatización', a: 'El trabajo|repetido', b: 'sale|solo.', h: 52, r: .82, gap: [28, 30], out: [31, 60],
-    ev: [['letters', 4, 48, 30, -9], ['receipt', 20, 60, 35, 7], ['coffee-file', 84, 68, 38, 8]],
-    text: 'Conecto las herramientas que ya usas. Menos tareas manuales y más tiempo para lo que importa.',
-    hojas: [['Mensajes', 'WhatsApp, web y email, contestados al momento.'], ['Citas', 'Citas, pedidos y recordatorios, apuntados sin copiar y pegar.'], ['Facturas', 'Facturas y documentos, leídos y guardados en su sitio.'], ['Informes', 'Los informes de siempre, que ahora llegan hechos.']] },
-  { tipo: 'baraja', tab: 'Vídeo y contenido', a: 'Publicas|a menudo', b: 'sin|organizar|un rodaje.', h: 64, r: 540 / 960, k: .81, gap: [37, 38], out: [39, 56],
-    ev: [['guion', 3, 56, 32, -7], ['voz', 16, 83, 15, 5], ['sticky-notes', 82, 84, 17, -8]], tapas: ['serie', 'pib', 'basket', 'tenis'],
-    text: 'Vídeos, anuncios y publicaciones con el estilo de tu marca, hechos con IA: guion, imagen, voz y montaje. Este es <a href="https://www.youtube.com/@noticiasparallevar_es" target="_blank" rel="noopener">Noticias para llevar</a>, un proyecto mío.' },
-  { tipo: 'web', tab: 'Web y marketing', a: 'Tu web|convierte', b: 'visitas|en clientes.', h: 72, r: 1100 / 1480, k: .84, gap: [32, 33], out: [35, 54],
-    ev: [['oro', 3, 45, 38, -7], ['agua', 17, 71, 30, 6], ['padel', 80, 80, 34, -7]],
-    text: 'Webs a medida que cargan rápido y posicionan bien. Campañas en Google, Meta y LinkedIn para llenarlas, y CRM y analítica para saber qué te trae clientes.' }
-];
-const lines = (s, f) => s.split('|').map((t, i) => `<span class="ln">${f ? f(t, i) : t}</span>`).join(' ');
-const TYPED = { mitades: null, pila: t => [...t].map(c => `<i>${c === ' ' ? '&nbsp;' : c}</i>`).join(''), baraja: t => t.split(' ').map(w => `<i>${w}</i>`).join(' '), web: t => `<i>${t}</i>` };
-const services = SERVICES.map((c, n) => {
-  const el = document.createElement('article'); el.className = `exhibit ${c.tipo}`; el.style.cssText = `--h:calc(${c.h}*var(--v));--r:${c.r};--k:${c.k || 1};--gapa:calc(${c.gap[0]}*var(--v));--gapb:calc(${c.gap[1]}*var(--v));--outx:calc(${c.out[0]}*var(--v));--outy:${c.out[1]}svh`;
-  let obj = '';
-  if (c.tipo === 'mitades') {
-    const rnd = random(31), edge = []; for (let i = 0; i <= 22; i++) edge.push(`${mix(c.cut[0], c.cut[1], i / 22) + (rnd() - .5) * 2.6}% ${-8 + i / 22 * 116}%`);
-    obj = [`polygon(-30% -8%,${edge.join()},-30% 108%)`, `polygon(130% -8%,${edge.join()},130% 108%)`].map(p => `<div class="half"><img style="clip-path:${p}" data-src="${ASSET_DIR}reloj.webp" alt="" draggable="false"></div>`).join('') + '<svg class="ring" aria-hidden="true"><path pathLength="1"/></svg>';
-  }
-  if (c.tipo === 'pila') obj = `<div class="obj">${c.hojas.map(h => `<div class="hoja"><h3>${h[0]}</h3><p>${h[1]}</p><img data-src="${ASSET_DIR}hecho.webp" alt="Hecho"></div>`).join('')}</div>`;
-  if (c.tipo === 'baraja') obj = `<div class="obj">${c.tapas.map(f => `<img class="tapa" data-src="${ASSET_DIR}tapa-${f}.webp" alt="">`).join('')}<video data-src="${ASSET_DIR}npl.mp4" poster="${ASSET_DIR}npl-poster.webp" muted loop playsinline preload="none" aria-label="Un vídeo de Noticias para llevar"></video></div>`;
-  if (c.tipo === 'web') obj = `<div class="obj">${[0, 1, 2, 3, 4].map(i => `<div class="tira" style="--i:${i}"></div>`).join('')}<svg class="ring" aria-hidden="true"><path pathLength="1"/></svg></div>`;
-  el.innerHTML = `${c.ev.map(([f, x, y, h, r]) => `<img class="ev" data-src="${ASSET_DIR}ev-${f}.webp" alt="" style="left:${x}vw;top:${y}svh;height:calc(${h}*var(--v));--r:${r}deg" draggable="false">`).join('')}${c.tipo === 'mitades' ? '' : obj}<h2 aria-label="${(c.a + ' ' + c.b).replaceAll('|', ' ')}"><span class="a" aria-hidden="true">${lines(c.a, TYPED[c.tipo])}</span> <span class="b" aria-hidden="true">${lines(c.b, TYPED[c.tipo])}</span></h2>${c.tipo === 'mitades' ? obj : ''}<p class="outcome"><b>${c.tab}</b>${c.text}</p>`;
-  $('exhibits').append(el);
-  const all = s => [...el.querySelectorAll(s)], o = { c, el, half: all('.half'), hojas: all('.hoja'), tapas: all('.tapa'), tiras: all('.tira'), units: all('h2 i'), ev: all('.ev').map((im, k) => ({ im, k, side: c.ev[k][1] < 50 ? -1 : 1 })), a: el.querySelector('.a'), b: el.querySelector('.b'), obj: el.querySelector('.obj'), box: el.querySelector('svg'), ring: el.querySelector('path'), text: el.querySelector('.outcome'), vid: el.querySelector('video'), pull: 0, ink: 0, time: 0 };
-  o.half.forEach((side, h) => { const dir = h ? -1 : 1; let s = null; side.addEventListener('pointerdown', e => { s = e.clientX; side.setPointerCapture(e.pointerId); }); side.addEventListener('pointermove', e => { if (s !== null) { o.pull = clamp(o.pull + (e.clientX - s) * dir / (W * .12)); s = e.clientX; } }); for (const k of ['pointerup', 'pointercancel']) side.addEventListener(k, () => { s = null; if (o.pull > .55) o.pull = 1; }); });
-  const b = document.createElement('button'); b.type = 'button'; b.textContent = c.tab; b.addEventListener('click', () => go(SERVICE(n))); $('tabs').append(b); o.tab = b;
-  return o;
-});
-const RING = [22, 8, 60, -10, 101, 14, 100, 52, 99, 92, 70, 103, 44, 100, 8, 96, -3, 66, 1, 42, 5, 14, 34, -4, 70, 4];
-const layRings = () => services.forEach(o => { if (!o.ring) return; const b = getComputedStyle(o.box), w = parseFloat(b.width), h = parseFloat(b.height), n = RING.map((v, i) => (v / 100 * (i % 2 ? h : w)).toFixed(1)); o.ring.setAttribute('d', `M${n[0]} ${n[1]}C${n.slice(2).join(' ')}`); });
-const jitter = (m, k) => { const v = Math.sin(m * 12.9898 + k * 78.233) * 43758.5453; return (v - Math.floor(v)) * 2 - 1; };
-let ringTip = null;
-
-const PLAY = {
-  /* Dos mitades que encajan, y la pluma lo da por bueno */
-  mitades(o, s, dt) {
-    const j = Math.max(s.j, o.pull), snap = j >= 1 ? 0 : 1 - j, open = snap * (small ? W * .1 : W * .105) + (1 - out(s.come)) * W * .75 + s.gone * W * .9;
-    o.half.forEach((el, i) => { const d = i ? 1 : -1; el.style.transform = `translate(-50%,-50%) translate3d(${d * open}px,${d * snap * H * .05}px,0) rotate(${d * (snap * 7 + s.gone * 16)}deg)`; });
-    const far = s.come < 1 || s.gone ? open * 1.3 : open * .25; o.a.style.transform = `translateX(${-far}px)`; o.b.style.transform = `translateX(${far}px)`;
-    return drawRing(o, j > .995 && s.leave < .05, dt);
-  },
-  /* Las hojas caen y se sellan sin que nadie toque nada; el titular se escribe a máquina */
-  pila(o, s) {
-    const t = calm ? 99 : o.time, beat = 1.55, n = calm ? 3 : Math.floor(t / beat);
-    o.obj.style.transform = `translate(-50%,-50%) translate3d(0,${-s.gone * H * 1.15}px,0) rotate(${s.gone * -9}deg)`;
-    o.hojas.forEach((el, i) => {
-      const m = n - ((n - i) % 4 + 4) % 4; if (m < 0) { el.style.visibility = 'hidden'; return; }
-      const age = calm ? 9 : t - m * beat, p = expo(clamp(age / .75)), q = clamp((age - .5) / .15), r = jitter(m, 1) * 6, left = (m + 4) * beat - t;
-      el.style.visibility = ''; el.style.zIndex = m + 1; el.style.opacity = calm ? 1 : clamp(left / .2);
-      el.style.transform = `translate3d(${jitter(m, 2) * H * .022}px,${mix(-H * 1.05, jitter(m, 3) * H * .016, p)}px,0) rotate(${mix(r + 16, r, p)}deg)`;
-      el.lastElementChild.style.opacity = q; el.lastElementChild.style.transform = `rotate(-11deg) scale(${mix(2, 1, q * q)})`;
-    });
-    const typed = calm ? 99 : Math.floor((t - .25) / .048); o.units.forEach((u, i) => { u.style.opacity = +(i < typed); u.classList.toggle('aqui', i === typed - 1 && t < .25 + o.units.length * .048 + 1.2); });
-    fly(o, s); return span(t, 1.7, 2.2);
-  },
-  /* El vídeo sube y reparte las portadas como cartas; el titular entra como los subtítulos */
-  baraja(o, s) {
-    const t = calm ? 99 : o.time, v = small ? H * .0062 : Math.min(H, W * .625) / 100;
-    o.obj.style.transform = `translate(-50%,-50%) translate3d(0,${(1 - out(s.come)) * H * .95 + s.gone * H * 1.1}px,0)`;
-    o.tapas.forEach((el, i) => { const k = [-1, 1, -2, 2][i], p = expo(span(s.j, i * .13, i * .13 + .6)) * (1 - s.leave); el.style.transform = `translate3d(${k * 6.6 * p * v}px,${Math.abs(k) * 1.5 * p * v}px,0) rotate(${k * 4.8 * p}deg) scale(${mix(.86, 1, p)})`; el.style.zIndex = -Math.abs(k); });
-    const word = Math.floor((t - .45) / .27); o.units.forEach((u, i) => { const q = clamp((t - .45 - i * .27) / .14); u.style.opacity = +(q > 0); u.style.transform = `scale(${mix(.8, 1, out(q))})`; u.classList.toggle('dice', i === word); });
-    fly(o, s); return span(t, 2.3, 2.8);
-  },
-  /* La página se monta por bloques y la pluma rodea el botón que importa */
-  web(o, s, dt) {
-    o.obj.style.transform = 'translate(-50%,-50%) rotate(-1.6deg)';
-    o.tiras.forEach((el, i) => { const p = expo(span(s.p, .02 + i * .1, .48 + i * .1)); el.style.transform = `translate3d(${(i % 2 ? 1 : -1) * (1 - p) * W * .95}px,0,0) rotate(${(i % 2 ? 1 : -1) * (1 - p) * 5}deg)`; });
-    o.units.forEach((u, i) => { u.style.transform = `translateY(${(1 - expo(span(s.p, .2 + i * .13, .72 + i * .1))) * 112}%)`; });
-    return drawRing(o, s.p >= 1, dt);
-  }
-};
-const fly = (o, s) => { o.a.style.transform = `translateX(${-s.gone * W * .8}px)`; o.b.style.transform = `translateX(${s.gone * W * .8}px)`; };
-function drawRing(o, won, dt) {
-  o.ink = calm ? +won : clamp(o.ink + (won ? dt / .8 : -dt / .2)); o.ring.style.strokeDashoffset = 1 - soft(o.ink); o.box.style.opacity = +(o.ink > 0);
-  if (won && o.ink < 1) { const p = o.ring.getPointAtLength(o.ring.getTotalLength() * soft(o.ink)).matrixTransform(o.ring.getScreenCTM()); ringTip = [p.x, p.y]; }
-  return span(o.ink, .35, .9);
-}
-function servicesAt(t, dt) {
-  ringTip = null; const now = clamp(Math.round(t - .5), 0, 3);
-  services.forEach((o, i) => {
-    const l = t - i, end = i === 3, on = l > -.14 && (end || l < 1.03); show(o.el, on); o.el.style.zIndex = i === now ? 1 : 0;
-    if (i === now) o.tab.setAttribute('aria-current', 'true'); else o.tab.removeAttribute('aria-current');
-    if (o.vid && !calm && on === o.vid.paused) on ? o.vid.play().catch(() => {}) : o.vid.pause();
-    if (!on) { o.pull = o.ink = o.time = 0; return; }
-    if (l > 0) o.time += dt; else o.time = 0;
-    const leave = end ? 0 : span(l, .8, 1), s = { l, come: span(l, -.14, .14), p: span(l, -.1, .56), j: soft(span(l, .14, .56)), leave, gone: leave * leave };
-    const said = PLAY[o.c.tipo](o, s, dt) * (1 - span(leave, 0, .3));
-    o.text.style.opacity = said; o.text.style.visibility = said > .05 ? '' : 'hidden'; o.text.style.transform = `translateY(${(1 - said) * 22}px)`;
-    for (const e of o.ev) { const p = expo(span(s.p, .1 + e.k * .09, .62 + e.k * .09)), far = (1 - p) * W * .5 + s.gone * W * .6; e.im.style.transform = `translate3d(${e.side * far}px,${(1 - p) * H * .12}px,0) rotate(calc(var(--r) + ${e.side * ((1 - p) * 26 + s.gone * 20)}deg))`; }
   });
 }
 
@@ -260,7 +233,7 @@ const tear = (() => {
 const cloth = $('mantel'), inner = $('interior'), jobs = [...document.querySelectorAll('.proyecto')].map(el => ({ el, img: el.querySelector('img') }));
 let panPx = 0;
 function projectsAt(t) {
-  const e = out(span(t, AT.cases, AT.laid - .22)), off = soft(span(t, AT.sign, AT.sign + .6));
+  const e = out(span(t, AT.cases, AT.laid - .22)), off = soft(span(t, AT.steps, AT.steps + .6));
   cloth.style.transform = `translate3d(0,${(1 - e) * 108 - off * 112}%,0) rotate(${(1 - e) * 2.5 - off * 2.5}deg)`;
   inner.style.transform = `translate3d(0,${-panPx * span(t, AT.laid, AT.laid + AT.pan)}px,0)`;
   jobs.forEach((o, i) => { const p = calm ? 1 : expo(span(t, AT.cases + .3 + i * .07, AT.laid - .08 + i * .02)); o.img.style.transform = `translate3d(0,${(1 - p) * -H * .3}px,0) rotate(${(1 - p) * (i % 2 ? 14 : -14)}deg) scale(${mix(1.18, 1, p)})`; o.img.style.opacity = clamp(p * 3); });
@@ -294,7 +267,7 @@ function layout() {
   W = innerWidth; H = innerHeight; U = ruler.offsetHeight || H; dpr = Math.min(devicePixelRatio || 1, 1.75); small = W <= 820;
   panPx = Math.max(0, inner.scrollHeight - H); if (panPx < 24) panPx = 0; times(panPx / U);
   track.style.height = (AT.end + 1) * U + 'px';
-  hero && hero.mide(W, H, dpr); layClause(); layPad(); layRings(); tear.reset();
+  hero && hero.mide(W, H, dpr); layIndice(); layServices(); layHilo(); layPad(); tear.reset();
 }
 
 function relayout() { // conserva la parada en la que estaba quien mira
@@ -344,7 +317,7 @@ if (!calm) {
 document.querySelector('.skip').addEventListener('click', e => { e.preventDefault(); scrollTo(0, AT.end * U); T = AT.end; setTimeout(() => contract.elements.name.focus({ preventScroll: true }), 80); });
 document.querySelectorAll('[data-to]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); go(STOP[a.dataset.to]); }));
 
-const scenes = { top: $('top'), terms: $('terms'), services: $('servicios'), partners: $('partners'), leaving: $('leaving'), cases: $('proyectos'), sign: $('sign') }, page2 = $('page2'), light = $('light'), nav = $('nav'), cover = $('cover'), witness = $('witness'), under = $('offyougo').parentElement;
+const scenes = { top: $('top'), terms: $('indice'), services: $('servicios'), partners: $('partners'), leaving: $('leaving'), cases: $('proyectos'), steps: proceso, sign: $('sign') }, page2 = $('page2'), light = $('light'), nav = $('nav'), cover = $('cover'), witness = $('witness'), under = $('offyougo').parentElement, pieza = document.querySelector('#sign footer');
 let last = 0;
 function follow(dt) { // T persigue al scroll sin pasar nunca del ritmo de cada tramo
   const goal = at2(), lag = goal - T;
@@ -355,35 +328,33 @@ function follow(dt) { // T persigue al scroll sin pasar nunca del ritmo de cada 
 }
 function frame(now) {
   const dt = Math.min(.05, (now - last) / 1000 || .016); last = now; follow(dt); const t = T;
-  stage(scenes.top, t < AT.terms); stage(scenes.terms, t > AT.curl - .05 && t < AT.serv - .08); stage(scenes.services, t >= AT.serv - .16 && t < AT.people); stage(scenes.partners, t > AT.close && t < AT.leave); stage(scenes.leaving, t > AT.red + .3 && t < AT.laid); stage(scenes.cases, t > AT.cases && t < AT.sign + .65); stage(scenes.sign, t > AT.sign - .02);
-  light.style.opacity = mix(.42, 1, span(t, AT.curl, AT.terms)) * (1 - .45 * span(t, AT.terms, AT.terms + .4)) * (1 - span(t, AT.flood, AT.serv)) + .5 * span(t, AT.cases + .2, AT.laid);
-  const cloth0 = t > AT.cases + .52 && t < AT.sign + .32; nav.classList.toggle('on-desk', t < 1.08); nav.classList.toggle('light-text', t > AT.flood + .2 && !cloth0); nav.classList.toggle('on-card', t > AT.close + .5 && t < AT.red + .25);
+  stage(scenes.top, t < AT.terms); stage(scenes.terms, t > AT.curl - .05 && t < AT.serv - .06); stage(scenes.services, t >= AT.serv - .08 && t < AT.people); stage(scenes.partners, t > AT.close && t < AT.leave); stage(scenes.leaving, t > AT.red + .3 && t < AT.laid); stage(scenes.cases, t > AT.cases && t < AT.steps + .65); stage(scenes.steps, t > AT.steps && t < AT.sign + .45); stage(scenes.sign, t > AT.steps - .02);
+  light.style.opacity = mix(.42, 1, span(t, AT.curl, AT.terms)) * (1 - .45 * span(t, AT.terms, AT.terms + .4)) * (1 - .7 * span(t, AT.flood, AT.serv)) * (1 - span(t, AT.close, AT.people)) + .5 * span(t, AT.cases + .2, AT.laid);
+  const cloth0 = t > AT.cases + .52 && t < AT.steps + .32; nav.classList.toggle('on-desk', t < 1.08); nav.classList.toggle('light-text', t > AT.flood + .2 && !cloth0); nav.classList.toggle('on-card', t > AT.close + .5 && t < AT.red + .25);
 
   if (t < AT.terms) { portadaAt(t, dt); aim(W * (small ? 1.1 : .96), t > AT.curl + .7 ? H * .97 : H * 1.35, 1.2, 10, .62, .09); }
 
   if (t > AT.curl - .05 && t < AT.serv) {
-    const c = span(t, AT.curl, AT.terms); legal.style.opacity = span(c, .86, 1); page2.style.visibility = c >= (calm ? .5 : TARDE) ? 'visible' : 'hidden';
-    if (calm) clauseAt(1, 0, +(t > 2.8)); else clauseAt(span(t, AT.strike, AT.struck), span(t, AT.fall, 3.95), span(t, AT.plain, AT.joined));
-    if (calm) legal.style.opacity = +(c >= .5 && t <= 2.8);
-    const sx = soft(span(t, AT.line, AT.flood)), sy = span(t, AT.flood, AT.serv - .1) ** 3; raya.style.transform = `scale(${sx},${mix(5 / H, 1, sy)})`;
-    if (t > AT.terms) { if (strikeHead) aim(...strikeHead, 0, 0, .62, .5); else if (sx > 0 && sx < 1) aim(W * sx, raya.y, 0, 4, .62, .6); else if (sx >= 1) aim(W * 1.1, H * .3, 1.6, 10, .62, .1); else aim(W * (small ? .7 : .9), H * .97, .8, 10, .62, .09); }
+    page2.style.visibility = span(t, AT.curl, AT.terms) >= (calm ? .5 : TARDE) ? 'visible' : 'hidden'; indiceAt(t);
+    if (t > AT.terms) aim(W * 1.1, H * .9, 1.6, 10, .62, .08);
   }
-  if (t >= AT.serv - .16 && t < AT.people) { servicesAt(Math.min((t - AT.serv) / AT.each, 3.8), dt); if (ringTip) aim(...ringTip, 0, 0, .6, .7); else aim(W * 1.02, H * .24, 1.6, 12, .6, .07); }
-  else if (services[2].vid && !services[2].vid.paused) services[2].vid.pause();
+  if (t >= AT.serv - .08 && t < AT.people) { servicesAt(Math.min((t - AT.serv) / AT.each, 3.8), dt); if (ringTip) aim(...ringTip, 0, 0, .6, .6); else aim(W * 1.06, H * .3, 1.6, 12, .6, .07); }
+  else for (const o of services) for (const v of o.vids) if (!v.paused) v.pause();
   if (t > AT.close && t < AT.leave) {
-    const e = span(t, AT.close, AT.people), way = span(t, STOP.clientes, STOP.c3) * 3, w = Math.min(2, Math.floor(way)); cover.style.transform = `translate3d(${(1 - out(clamp(e * 1.7))) * 101}%,0,0)`;
+    const e = span(t, AT.close, AT.people), way = span(t, STOP.clientes, AT.red) * 3, w = Math.min(2, Math.floor(way)); cover.style.transform = `translate3d(${(1 - out(clamp(e * 1.7))) * 101}%,0,0)`;
     openAt = way >= 3 ? 3 : w + soft(span(way - w, .06, .94)); peopleAt(e, openAt, span(t, AT.red, AT.full), dt);
-    const p = folk.find(f => f.ink > 0 && f.ink < 1 && Math.abs(openAt - folk.indexOf(f)) < .2), k = folk[Math.round(openAt)], r = k.sig.getBoundingClientRect();
+    const p = folk.find(f => f.name && f.ink > 0 && f.ink < 1 && Math.abs(openAt - folk.indexOf(f)) < .2), k = folk[Math.round(openAt)], r = k.sig.getBoundingClientRect();
     if (t > AT.red) aim(W * 1.1, H * .2, 2, 10, .7, .08); else if (p) { const b = p.sig.getBoundingClientRect(), u = soft(p.ink); aim(b.left + b.width * u, b.top + b.height * (.52 + .13 * Math.sin(u * 38)), 0, Math.sin(u * 30) * 2, .6, .6); } else if (e > .3) aim(Math.min(r.right + W * .015, W * .9), r.top + r.height * .72, .7, 9, .6, .1);
   }
   if (t > AT.red + .3 && t < AT.laid) {
     const w = expo(span(t, AT.red + .42, AT.leave)); $('over').firstElementChild.firstElementChild.style.transform = w < 1 ? `translateY(${(1 - w) * 110}%)` : 'none'; $('tearhint').style.opacity = span(t, AT.full, AT.leave); show(under, t >= AT.leave);
     if (t >= AT.leave) tear.take(); const s = tear.at(span(t, AT.rip, AT.ripped), dt); under.style.transform = `translateY(${(1 - out(clamp((s - .15) / .85))) * 7}svh)`; if (t >= AT.leave) aim(W * 1.1, H * .1, 2, 12, .6, .08);
   }
-  if (t > AT.cases && t < AT.sign + .65) { projectsAt(t); aim(W * 1.1, H * .1, 2, 12, .6, .08); }
-  if (t > AT.sign - .02) {
-    const e = out(span(t, AT.sign + .12, AT.end - .1)); witness.style.transform = `translateY(${(1 - e) * 90}svh)`; contract.style.transform = `translateY(${(1 - e) * 80}svh) rotate(${mix(3, -1, e)}deg)`;
-    const b = pad.getBoundingClientRect(); if (writing || over) aim(...over, writing ? 0 : .35, 0, .62, .85); else aim(sealed ? W * .97 : b.left + b.width * (signed ? 1.02 : .3), b.top + b.height * .7, .5, 6, .62, .1);
+  if (t > AT.cases && t < AT.steps + .65) { projectsAt(t); aim(W * 1.1, H * .1, 2, 12, .6, .08); }
+  if (t > AT.steps) {
+    const hilada = pasosAt(t);
+    const e = out(span(t, AT.sign + .12, AT.end - .1)); witness.style.transform = `translateY(${(1 - e) * 104}svh)`; pieza.style.opacity = span(t, AT.sign + .35, AT.sign + .7); pieza.style.visibility = t > AT.sign + .35 ? '' : 'hidden'; contract.style.transform = `translateY(${(1 - e) * 80}svh) rotate(${mix(3, -1, e)}deg)`;
+    const b = pad.getBoundingClientRect(); if (t < AT.sign + .1) { if (hilada) aim(...hilada, 0, 0, .6, .6); else aim(W * (small ? 1.2 : 1.02), H * .62, 1.4, 10, .6, .08); } else if (writing || over) aim(...over, writing ? 0 : .35, 0, .62, .85); else aim(sealed ? W * .97 : b.left + b.width * (signed ? 1.02 : .3), b.top + b.height * .7, .5, 6, .62, .1);
   }
   movePen(dt); requestAnimationFrame(frame);
 }
